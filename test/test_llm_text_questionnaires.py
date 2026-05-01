@@ -4,7 +4,11 @@ import json
 import unittest
 
 from llm_sim.likert import get_likert_profile, ordinal_to_unit_interval
-from llm_sim.text_prompts import render_issue_questionnaire_prompt, render_trust_questionnaire_prompt
+from llm_sim.text_prompts import (
+    render_agent_prompt_template,
+    render_issue_questionnaire_prompt,
+    render_trust_questionnaire_prompt,
+)
 from llm_sim.text_questionnaires import (
     aggregate_issue_scores,
     aggregate_trust_scores,
@@ -45,6 +49,32 @@ class TextQuestionnaireTests(unittest.TestCase):
         ], 7)
         self.assertGreater(issue["issue_mean"], 0)
         self.assertGreater(trust["trust_mean"], 0)
+
+    def test_agent_prompt_template_sections(self) -> None:
+        prompt = render_agent_prompt_template(
+            agent_profile={
+                "identity": {"agent_id": 1, "name": "Lina Voss", "group": "A"},
+                "social_context": {"community": "abstract_local_forum", "role": "participant"},
+                "persona": {"persona_id": "p001"},
+                "issue_stances": [{"issue_id": "i1", "stance_label": "mixed"}],
+                "trust_map": [{"target_agent_id": 2, "trust_label": "uncertain"}],
+                "interaction_history": [{"with_agent_id": 2, "summary": "Discussed i1"}],
+            },
+            task="Complete issue self-ratings",
+            output_schema={"type": "object"},
+        )
+        for section in (
+            "Identity",
+            "Group & social context",
+            "Persona",
+            "Current issue stances",
+            "Current trust map subset",
+            "Interaction history",
+            "Task",
+            "Output schema",
+            "Behavioral guardrails",
+        ):
+            self.assertIn(section, prompt)
 
 
 if __name__ == "__main__":

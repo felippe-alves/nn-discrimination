@@ -1,0 +1,487 @@
+{
+  "version": "ideology-realistic-v1-60",
+  "description": "Fixed 60-item high-level ideological questionnaire derived from llm_issues_realistic_v1 concepts.",
+  "question_count": 60,
+  "questions": [
+    {
+      "question_id": "iq_001",
+      "question_text": "When public institutions face trade-offs on cities should allow denser housing near transit even when some current residents oppose neighborhood change, they should prioritize transparent justification over rapid closure.",
+      "concept_cluster": "institutional_trust",
+      "source_issue_ids": [
+        "issue_1"
+      ]
+    },
+    {
+      "question_id": "iq_002",
+      "question_text": "On cities should allow denser housing near transit even when some current residents oppose neighborhood change, policy should prioritize reducing structural inequities even at short-term administrative cost.",
+      "concept_cluster": "equity_priority",
+      "source_issue_ids": [
+        "issue_1"
+      ]
+    },
+    {
+      "question_id": "iq_003",
+      "question_text": "On cities should allow denser housing near transit even when some current residents oppose neighborhood change, decision makers should require stronger evidence before irreversible actions are taken.",
+      "concept_cluster": "procedural_caution",
+      "source_issue_ids": [
+        "issue_1"
+      ]
+    },
+    {
+      "question_id": "iq_004",
+      "question_text": "On cities should allow denser housing near transit even when some current residents oppose neighborhood change, government should play a stronger coordinating role than decentralized private actors.",
+      "concept_cluster": "state_capacity",
+      "source_issue_ids": [
+        "issue_1"
+      ]
+    },
+    {
+      "question_id": "iq_005",
+      "question_text": "On cities should allow denser housing near transit even when some current residents oppose neighborhood change, protecting individual rights should take priority over maximizing collective order.",
+      "concept_cluster": "rights_vs_order",
+      "source_issue_ids": [
+        "issue_1"
+      ]
+    },
+    {
+      "question_id": "iq_006",
+      "question_text": "When public institutions face trade-offs on police departments should release body-camera footage quickly unless doing so would clearly compromise an investigation, they should prioritize transparent justification over rapid closure.",
+      "concept_cluster": "institutional_trust",
+      "source_issue_ids": [
+        "issue_2"
+      ]
+    },
+    {
+      "question_id": "iq_007",
+      "question_text": "On police departments should release body-camera footage quickly unless doing so would clearly compromise an investigation, policy should prioritize reducing structural inequities even at short-term administrative cost.",
+      "concept_cluster": "equity_priority",
+      "source_issue_ids": [
+        "issue_2"
+      ]
+    },
+    {
+      "question_id": "iq_008",
+      "question_text": "On police departments should release body-camera footage quickly unless doing so would clearly compromise an investigation, decision makers should require stronger evidence before irreversible actions are taken.",
+      "concept_cluster": "procedural_caution",
+      "source_issue_ids": [
+        "issue_2"
+      ]
+    },
+    {
+      "question_id": "iq_009",
+      "question_text": "On police departments should release body-camera footage quickly unless doing so would clearly compromise an investigation, government should play a stronger coordinating role than decentralized private actors.",
+      "concept_cluster": "state_capacity",
+      "source_issue_ids": [
+        "issue_2"
+      ]
+    },
+    {
+      "question_id": "iq_010",
+      "question_text": "On police departments should release body-camera footage quickly unless doing so would clearly compromise an investigation, protecting individual rights should take priority over maximizing collective order.",
+      "concept_cluster": "rights_vs_order",
+      "source_issue_ids": [
+        "issue_2"
+      ]
+    },
+    {
+      "question_id": "iq_011",
+      "question_text": "When public institutions face trade-offs on public schools should restrict student phone use during class time, they should prioritize transparent justification over rapid closure.",
+      "concept_cluster": "institutional_trust",
+      "source_issue_ids": [
+        "issue_3"
+      ]
+    },
+    {
+      "question_id": "iq_012",
+      "question_text": "On public schools should restrict student phone use during class time, policy should prioritize reducing structural inequities even at short-term administrative cost.",
+      "concept_cluster": "equity_priority",
+      "source_issue_ids": [
+        "issue_3"
+      ]
+    },
+    {
+      "question_id": "iq_013",
+      "question_text": "On public schools should restrict student phone use during class time, decision makers should require stronger evidence before irreversible actions are taken.",
+      "concept_cluster": "procedural_caution",
+      "source_issue_ids": [
+        "issue_3"
+      ]
+    },
+    {
+      "question_id": "iq_014",
+      "question_text": "On public schools should restrict student phone use during class time, government should play a stronger coordinating role than decentralized private actors.",
+      "concept_cluster": "state_capacity",
+      "source_issue_ids": [
+        "issue_3"
+      ]
+    },
+    {
+      "question_id": "iq_015",
+      "question_text": "On public schools should restrict student phone use during class time, protecting individual rights should take priority over maximizing collective order.",
+      "concept_cluster": "rights_vs_order",
+      "source_issue_ids": [
+        "issue_3"
+      ]
+    },
+    {
+      "question_id": "iq_016",
+      "question_text": "When public institutions face trade-offs on governments should spend more on climate adaptation infrastructure even if that means delaying other capital projects, they should prioritize transparent justification over rapid closure.",
+      "concept_cluster": "institutional_trust",
+      "source_issue_ids": [
+        "issue_4"
+      ]
+    },
+    {
+      "question_id": "iq_017",
+      "question_text": "On governments should spend more on climate adaptation infrastructure even if that means delaying other capital projects, policy should prioritize reducing structural inequities even at short-term administrative cost.",
+      "concept_cluster": "equity_priority",
+      "source_issue_ids": [
+        "issue_4"
+      ]
+    },
+    {
+      "question_id": "iq_018",
+      "question_text": "On governments should spend more on climate adaptation infrastructure even if that means delaying other capital projects, decision makers should require stronger evidence before irreversible actions are taken.",
+      "concept_cluster": "procedural_caution",
+      "source_issue_ids": [
+        "issue_4"
+      ]
+    },
+    {
+      "question_id": "iq_019",
+      "question_text": "On governments should spend more on climate adaptation infrastructure even if that means delaying other capital projects, government should play a stronger coordinating role than decentralized private actors.",
+      "concept_cluster": "state_capacity",
+      "source_issue_ids": [
+        "issue_4"
+      ]
+    },
+    {
+      "question_id": "iq_020",
+      "question_text": "On governments should spend more on climate adaptation infrastructure even if that means delaying other capital projects, protecting individual rights should take priority over maximizing collective order.",
+      "concept_cluster": "rights_vs_order",
+      "source_issue_ids": [
+        "issue_4"
+      ]
+    },
+    {
+      "question_id": "iq_021",
+      "question_text": "When public institutions face trade-offs on social-media platforms should be required to provide public explanations for major moderation decisions, they should prioritize transparent justification over rapid closure.",
+      "concept_cluster": "institutional_trust",
+      "source_issue_ids": [
+        "issue_5"
+      ]
+    },
+    {
+      "question_id": "iq_022",
+      "question_text": "On social-media platforms should be required to provide public explanations for major moderation decisions, policy should prioritize reducing structural inequities even at short-term administrative cost.",
+      "concept_cluster": "equity_priority",
+      "source_issue_ids": [
+        "issue_5"
+      ]
+    },
+    {
+      "question_id": "iq_023",
+      "question_text": "On social-media platforms should be required to provide public explanations for major moderation decisions, decision makers should require stronger evidence before irreversible actions are taken.",
+      "concept_cluster": "procedural_caution",
+      "source_issue_ids": [
+        "issue_5"
+      ]
+    },
+    {
+      "question_id": "iq_024",
+      "question_text": "On social-media platforms should be required to provide public explanations for major moderation decisions, government should play a stronger coordinating role than decentralized private actors.",
+      "concept_cluster": "state_capacity",
+      "source_issue_ids": [
+        "issue_5"
+      ]
+    },
+    {
+      "question_id": "iq_025",
+      "question_text": "On social-media platforms should be required to provide public explanations for major moderation decisions, protecting individual rights should take priority over maximizing collective order.",
+      "concept_cluster": "rights_vs_order",
+      "source_issue_ids": [
+        "issue_5"
+      ]
+    },
+    {
+      "question_id": "iq_026",
+      "question_text": "When public institutions face trade-offs on universities should give more weight to socioeconomic disadvantage in admissions decisions, they should prioritize transparent justification over rapid closure.",
+      "concept_cluster": "institutional_trust",
+      "source_issue_ids": [
+        "issue_6"
+      ]
+    },
+    {
+      "question_id": "iq_027",
+      "question_text": "On universities should give more weight to socioeconomic disadvantage in admissions decisions, policy should prioritize reducing structural inequities even at short-term administrative cost.",
+      "concept_cluster": "equity_priority",
+      "source_issue_ids": [
+        "issue_6"
+      ]
+    },
+    {
+      "question_id": "iq_028",
+      "question_text": "On universities should give more weight to socioeconomic disadvantage in admissions decisions, decision makers should require stronger evidence before irreversible actions are taken.",
+      "concept_cluster": "procedural_caution",
+      "source_issue_ids": [
+        "issue_6"
+      ]
+    },
+    {
+      "question_id": "iq_029",
+      "question_text": "On universities should give more weight to socioeconomic disadvantage in admissions decisions, government should play a stronger coordinating role than decentralized private actors.",
+      "concept_cluster": "state_capacity",
+      "source_issue_ids": [
+        "issue_6"
+      ]
+    },
+    {
+      "question_id": "iq_030",
+      "question_text": "On universities should give more weight to socioeconomic disadvantage in admissions decisions, protecting individual rights should take priority over maximizing collective order.",
+      "concept_cluster": "rights_vs_order",
+      "source_issue_ids": [
+        "issue_6"
+      ]
+    },
+    {
+      "question_id": "iq_031",
+      "question_text": "When public institutions face trade-offs on states should expand mail voting even if some people worry it will reduce confidence in election results, they should prioritize transparent justification over rapid closure.",
+      "concept_cluster": "institutional_trust",
+      "source_issue_ids": [
+        "issue_7"
+      ]
+    },
+    {
+      "question_id": "iq_032",
+      "question_text": "On states should expand mail voting even if some people worry it will reduce confidence in election results, policy should prioritize reducing structural inequities even at short-term administrative cost.",
+      "concept_cluster": "equity_priority",
+      "source_issue_ids": [
+        "issue_7"
+      ]
+    },
+    {
+      "question_id": "iq_033",
+      "question_text": "On states should expand mail voting even if some people worry it will reduce confidence in election results, decision makers should require stronger evidence before irreversible actions are taken.",
+      "concept_cluster": "procedural_caution",
+      "source_issue_ids": [
+        "issue_7"
+      ]
+    },
+    {
+      "question_id": "iq_034",
+      "question_text": "On states should expand mail voting even if some people worry it will reduce confidence in election results, government should play a stronger coordinating role than decentralized private actors.",
+      "concept_cluster": "state_capacity",
+      "source_issue_ids": [
+        "issue_7"
+      ]
+    },
+    {
+      "question_id": "iq_035",
+      "question_text": "On states should expand mail voting even if some people worry it will reduce confidence in election results, protecting individual rights should take priority over maximizing collective order.",
+      "concept_cluster": "rights_vs_order",
+      "source_issue_ids": [
+        "issue_7"
+      ]
+    },
+    {
+      "question_id": "iq_036",
+      "question_text": "When public institutions face trade-offs on large employers should be required to disclose salary ranges in job postings, they should prioritize transparent justification over rapid closure.",
+      "concept_cluster": "institutional_trust",
+      "source_issue_ids": [
+        "issue_8"
+      ]
+    },
+    {
+      "question_id": "iq_037",
+      "question_text": "On large employers should be required to disclose salary ranges in job postings, policy should prioritize reducing structural inequities even at short-term administrative cost.",
+      "concept_cluster": "equity_priority",
+      "source_issue_ids": [
+        "issue_8"
+      ]
+    },
+    {
+      "question_id": "iq_038",
+      "question_text": "On large employers should be required to disclose salary ranges in job postings, decision makers should require stronger evidence before irreversible actions are taken.",
+      "concept_cluster": "procedural_caution",
+      "source_issue_ids": [
+        "issue_8"
+      ]
+    },
+    {
+      "question_id": "iq_039",
+      "question_text": "On large employers should be required to disclose salary ranges in job postings, government should play a stronger coordinating role than decentralized private actors.",
+      "concept_cluster": "state_capacity",
+      "source_issue_ids": [
+        "issue_8"
+      ]
+    },
+    {
+      "question_id": "iq_040",
+      "question_text": "On large employers should be required to disclose salary ranges in job postings, protecting individual rights should take priority over maximizing collective order.",
+      "concept_cluster": "rights_vs_order",
+      "source_issue_ids": [
+        "issue_8"
+      ]
+    },
+    {
+      "question_id": "iq_041",
+      "question_text": "When public institutions face trade-offs on the government should subsidize domestic semiconductor manufacturing for strategic reasons, they should prioritize transparent justification over rapid closure.",
+      "concept_cluster": "institutional_trust",
+      "source_issue_ids": [
+        "issue_9"
+      ]
+    },
+    {
+      "question_id": "iq_042",
+      "question_text": "On the government should subsidize domestic semiconductor manufacturing for strategic reasons, policy should prioritize reducing structural inequities even at short-term administrative cost.",
+      "concept_cluster": "equity_priority",
+      "source_issue_ids": [
+        "issue_9"
+      ]
+    },
+    {
+      "question_id": "iq_043",
+      "question_text": "On the government should subsidize domestic semiconductor manufacturing for strategic reasons, decision makers should require stronger evidence before irreversible actions are taken.",
+      "concept_cluster": "procedural_caution",
+      "source_issue_ids": [
+        "issue_9"
+      ]
+    },
+    {
+      "question_id": "iq_044",
+      "question_text": "On the government should subsidize domestic semiconductor manufacturing for strategic reasons, government should play a stronger coordinating role than decentralized private actors.",
+      "concept_cluster": "state_capacity",
+      "source_issue_ids": [
+        "issue_9"
+      ]
+    },
+    {
+      "question_id": "iq_045",
+      "question_text": "On the government should subsidize domestic semiconductor manufacturing for strategic reasons, protecting individual rights should take priority over maximizing collective order.",
+      "concept_cluster": "rights_vs_order",
+      "source_issue_ids": [
+        "issue_9"
+      ]
+    },
+    {
+      "question_id": "iq_046",
+      "question_text": "When public institutions face trade-offs on cities should replace some parking spaces with protected bike lanes in dense commercial areas, they should prioritize transparent justification over rapid closure.",
+      "concept_cluster": "institutional_trust",
+      "source_issue_ids": [
+        "issue_10"
+      ]
+    },
+    {
+      "question_id": "iq_047",
+      "question_text": "On cities should replace some parking spaces with protected bike lanes in dense commercial areas, policy should prioritize reducing structural inequities even at short-term administrative cost.",
+      "concept_cluster": "equity_priority",
+      "source_issue_ids": [
+        "issue_10"
+      ]
+    },
+    {
+      "question_id": "iq_048",
+      "question_text": "On cities should replace some parking spaces with protected bike lanes in dense commercial areas, decision makers should require stronger evidence before irreversible actions are taken.",
+      "concept_cluster": "procedural_caution",
+      "source_issue_ids": [
+        "issue_10"
+      ]
+    },
+    {
+      "question_id": "iq_049",
+      "question_text": "On cities should replace some parking spaces with protected bike lanes in dense commercial areas, government should play a stronger coordinating role than decentralized private actors.",
+      "concept_cluster": "state_capacity",
+      "source_issue_ids": [
+        "issue_10"
+      ]
+    },
+    {
+      "question_id": "iq_050",
+      "question_text": "On cities should replace some parking spaces with protected bike lanes in dense commercial areas, protecting individual rights should take priority over maximizing collective order.",
+      "concept_cluster": "rights_vs_order",
+      "source_issue_ids": [
+        "issue_10"
+      ]
+    },
+    {
+      "question_id": "iq_051",
+      "question_text": "When public institutions face trade-offs on health insurers should face stricter limits on prior-authorization requirements, they should prioritize transparent justification over rapid closure.",
+      "concept_cluster": "institutional_trust",
+      "source_issue_ids": [
+        "issue_11"
+      ]
+    },
+    {
+      "question_id": "iq_052",
+      "question_text": "On health insurers should face stricter limits on prior-authorization requirements, policy should prioritize reducing structural inequities even at short-term administrative cost.",
+      "concept_cluster": "equity_priority",
+      "source_issue_ids": [
+        "issue_11"
+      ]
+    },
+    {
+      "question_id": "iq_053",
+      "question_text": "On health insurers should face stricter limits on prior-authorization requirements, decision makers should require stronger evidence before irreversible actions are taken.",
+      "concept_cluster": "procedural_caution",
+      "source_issue_ids": [
+        "issue_11"
+      ]
+    },
+    {
+      "question_id": "iq_054",
+      "question_text": "On health insurers should face stricter limits on prior-authorization requirements, government should play a stronger coordinating role than decentralized private actors.",
+      "concept_cluster": "state_capacity",
+      "source_issue_ids": [
+        "issue_11"
+      ]
+    },
+    {
+      "question_id": "iq_055",
+      "question_text": "On health insurers should face stricter limits on prior-authorization requirements, protecting individual rights should take priority over maximizing collective order.",
+      "concept_cluster": "rights_vs_order",
+      "source_issue_ids": [
+        "issue_11"
+      ]
+    },
+    {
+      "question_id": "iq_056",
+      "question_text": "When public institutions face trade-offs on public universities should guarantee debt-free tuition for lower-income students, they should prioritize transparent justification over rapid closure.",
+      "concept_cluster": "institutional_trust",
+      "source_issue_ids": [
+        "issue_12"
+      ]
+    },
+    {
+      "question_id": "iq_057",
+      "question_text": "On public universities should guarantee debt-free tuition for lower-income students, policy should prioritize reducing structural inequities even at short-term administrative cost.",
+      "concept_cluster": "equity_priority",
+      "source_issue_ids": [
+        "issue_12"
+      ]
+    },
+    {
+      "question_id": "iq_058",
+      "question_text": "On public universities should guarantee debt-free tuition for lower-income students, decision makers should require stronger evidence before irreversible actions are taken.",
+      "concept_cluster": "procedural_caution",
+      "source_issue_ids": [
+        "issue_12"
+      ]
+    },
+    {
+      "question_id": "iq_059",
+      "question_text": "On public universities should guarantee debt-free tuition for lower-income students, government should play a stronger coordinating role than decentralized private actors.",
+      "concept_cluster": "state_capacity",
+      "source_issue_ids": [
+        "issue_12"
+      ]
+    },
+    {
+      "question_id": "iq_060",
+      "question_text": "On public universities should guarantee debt-free tuition for lower-income students, protecting individual rights should take priority over maximizing collective order.",
+      "concept_cluster": "rights_vs_order",
+      "source_issue_ids": [
+        "issue_12"
+      ]
+    }
+  ]
+}

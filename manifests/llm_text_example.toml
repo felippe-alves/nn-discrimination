@@ -46,6 +46,14 @@ bank_path = "../data/llm_issues_balanced_v1.json"
 bank_version = "balanced-v1"
 likert_profile = 7
 
+[discrimination]
+group_salience_label = "moderate"
+
+[ideology_questionnaire]
+mode = "post_run"
+bank_path = "../data/ideology_questionnaire_realistic_v1_60.json"
+bank_version = "ideology-realistic-v1-60"
+
 [runtime]
 repetitions = 1
 base_seed = 42

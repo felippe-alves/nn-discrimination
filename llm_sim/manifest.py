@@ -6,6 +6,7 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
 import hashlib
+from .likert import get_likert_profile
 
 try:
     import tomllib
@@ -69,6 +70,18 @@ class RuntimeConfig:
 
 
 @dataclass(frozen=True)
+class DiscriminationConfig:
+    group_salience_label: str
+
+
+@dataclass(frozen=True)
+class IdeologyQuestionnaireConfig:
+    mode: str
+    bank_path: str
+    bank_version: str
+
+
+@dataclass(frozen=True)
 class LLMSimManifest:
     path: str
     manifest_hash: str
@@ -80,6 +93,8 @@ class LLMSimManifest:
     llm: LLMConfig
     issues: IssuesConfig
     runtime: RuntimeConfig
+    discrimination: DiscriminationConfig
+    ideology_questionnaire: IdeologyQuestionnaireConfig
     names_dataset_path: str
     persona_dataset_path: str
 
@@ -116,6 +131,8 @@ def load_manifest(path: str | Path) -> LLMSimManifest:
     llm = parsed["llm"]
     issues = parsed["issues"]
     runtime = parsed["runtime"]
+    discrimination = parsed.get("discrimination", {})
+    ideology_questionnaire = parsed.get("ideology_questionnaire", {})
 
     points_raw = sweep.get("points", [])
     if not points_raw:
@@ -169,8 +186,38 @@ def load_manifest(path: str | Path) -> LLMSimManifest:
             parallelism=runtime.get("parallelism", 1),
             replay_mode=str(runtime.get("replay_mode", "off")),
         ),
-        names_dataset_path=str((resolved.parent / str(parsed.get("names_dataset_path", "../data/llm_fake_names_v1.json"))).resolve()),
-        persona_dataset_path=str((resolved.parent / str(parsed.get("persona_dataset_path", "../data/llm_persona_cards_v1.json"))).resolve()),
+        discrimination=DiscriminationConfig(
+            group_salience_label=str(discrimination.get("group_salience_label", "moderate")),
+        ),
+        ideology_questionnaire=IdeologyQuestionnaireConfig(
+            mode=str(ideology_questionnaire.get("mode", "post_run")),
+            bank_path=str(
+                (
+                    resolved.parent
+                    / str(
+                        ideology_questionnaire.get(
+                            "bank_path",
+                            "../data/ideology_questionnaire_realistic_v1_60.json",
+                        )
+                    )
+                ).resolve()
+            ),
+            bank_version=str(
+                ideology_questionnaire.get("bank_version", "ideology-realistic-v1-60")
+            ),
+        ),
+        names_dataset_path=str(
+            (
+                resolved.parent
+                / str(parsed.get("names_dataset_path", runtime.get("names_dataset_path", "../data/llm_fake_names_v1.json")))
+            ).resolve()
+        ),
+        persona_dataset_path=str(
+            (
+                resolved.parent
+                / str(parsed.get("persona_dataset_path", runtime.get("persona_dataset_path", "../data/llm_persona_cards_v1.json")))
+            ).resolve()
+        ),
     )
     return validate_manifest(manifest)
 
@@ -182,6 +229,16 @@ def validate_manifest(manifest: LLMSimManifest) -> LLMSimManifest:
         raise ValueError("num_agents_A must be <= num_agents")
     if manifest.issues.likert_profile not in {5, 7, 9}:
         raise ValueError("issues.likert_profile must be one of 5, 7, 9")
+    d_labels = {level.label for level in get_likert_profile(manifest.issues.likert_profile).d_levels}
+    if manifest.discrimination.group_salience_label not in d_labels:
+        raise ValueError(
+            f"discrimination.group_salience_label must be one of {sorted(d_labels)!r} "
+            f"for likert_profile={manifest.issues.likert_profile}"
+        )
+    if manifest.ideology_questionnaire.mode not in {"post_run", "pre_post", "per_macro_step"}:
+        raise ValueError(
+            "ideology_questionnaire.mode must be one of post_run, pre_post, per_macro_step"
+        )
     if not manifest.sweep.points:
         raise ValueError("sweep.points must be non-empty")
     return manifest

@@ -237,7 +237,16 @@ def render_summary(db: LLMSimDatabase, manifest: LLMSimManifest) -> str:
             """,
             (exp_id,),
         ).fetchall()
-    lines = [f"Experiment: {manifest.experiment.name}", f"Database: {manifest.experiment.sqlite_path}", ""]
+    lines = [
+        f"Experiment: {manifest.experiment.name}",
+        f"Database: {manifest.experiment.sqlite_path}",
+        (
+            "Ideology questionnaire: "
+            f"{manifest.ideology_questionnaire.bank_version} "
+            f"(mode={manifest.ideology_questionnaire.mode})"
+        ),
+        "",
+    ]
     for row in rows:
         lines.append(
             f"{row['label']}: total={row['total_runs']} completed={row['completed_runs']} failed={row['failed_runs']} "
