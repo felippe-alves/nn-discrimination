@@ -1,0 +1,1206 @@
+{
+  "version": "fake-names-v1",
+  "provenance": "synthetic_local_generation",
+  "entries": [
+    {
+      "name": "Lina Voss",
+      "style_group": "neutral_modern",
+      "rarity_tier": "common",
+      "token_length_band": "short"
+    },
+    {
+      "name": "Tarin Mercer",
+      "style_group": "global_urban",
+      "rarity_tier": "common",
+      "token_length_band": "long"
+    },
+    {
+      "name": "Selin Rowan",
+      "style_group": "nordic_like",
+      "rarity_tier": "common",
+      "token_length_band": "short"
+    },
+    {
+      "name": "Kira Darrow",
+      "style_group": "global_urban",
+      "rarity_tier": "common",
+      "token_length_band": "long"
+    },
+    {
+      "name": "Iven Keen",
+      "style_group": "iberian_like",
+      "rarity_tier": "common",
+      "token_length_band": "medium"
+    },
+    {
+      "name": "Noel Ridge",
+      "style_group": "nordic_like",
+      "rarity_tier": "common",
+      "token_length_band": "long"
+    },
+    {
+      "name": "Selin Frost",
+      "style_group": "neutral_modern",
+      "rarity_tier": "common",
+      "token_length_band": "short"
+    },
+    {
+      "name": "Elio Mercer",
+      "style_group": "nordic_like",
+      "rarity_tier": "uncommon",
+      "token_length_band": "short"
+    },
+    {
+      "name": "Maren Lumen",
+      "style_group": "global_urban",
+      "rarity_tier": "uncommon",
+      "token_length_band": "short"
+    },
+    {
+      "name": "Tomas Keen",
+      "style_group": "nordic_like",
+      "rarity_tier": "uncommon",
+      "token_length_band": "short"
+    },
+    {
+      "name": "Vera Alder",
+      "style_group": "global_urban",
+      "rarity_tier": "uncommon",
+      "token_length_band": "long"
+    },
+    {
+      "name": "Iven Hale",
+      "style_group": "nordic_like",
+      "rarity_tier": "rare",
+      "token_length_band": "short"
+    },
+    {
+      "name": "Rhea Hale",
+      "style_group": "anglo_like",
+      "rarity_tier": "common",
+      "token_length_band": "medium"
+    },
+    {
+      "name": "Dalen Marlow",
+      "style_group": "neutral_modern",
+      "rarity_tier": "common",
+      "token_length_band": "medium"
+    },
+    {
+      "name": "Maren Corvin",
+      "style_group": "neutral_modern",
+      "rarity_tier": "rare",
+      "token_length_band": "long"
+    },
+    {
+      "name": "Soren Wren",
+      "style_group": "anglo_like",
+      "rarity_tier": "rare",
+      "token_length_band": "long"
+    },
+    {
+      "name": "Kira Bright",
+      "style_group": "iberian_like",
+      "rarity_tier": "uncommon",
+      "token_length_band": "medium"
+    },
+    {
+      "name": "Vera Vale",
+      "style_group": "neutral_modern",
+      "rarity_tier": "common",
+      "token_length_band": "short"
+    },
+    {
+      "name": "Mila Frost",
+      "style_group": "iberian_like",
+      "rarity_tier": "uncommon",
+      "token_length_band": "short"
+    },
+    {
+      "name": "Iven Ashford",
+      "style_group": "neutral_modern",
+      "rarity_tier": "common",
+      "token_length_band": "long"
+    },
+    {
+      "name": "Iris Pryce",
+      "style_group": "iberian_like",
+      "rarity_tier": "common",
+      "token_length_band": "medium"
+    },
+    {
+      "name": "Tarin Vale",
+      "style_group": "global_urban",
+      "rarity_tier": "rare",
+      "token_length_band": "medium"
+    },
+    {
+      "name": "Noel Orin",
+      "style_group": "global_urban",
+      "rarity_tier": "uncommon",
+      "token_length_band": "medium"
+    },
+    {
+      "name": "Kira Cale",
+      "style_group": "global_urban",
+      "rarity_tier": "uncommon",
+      "token_length_band": "short"
+    },
+    {
+      "name": "Mila Mercer",
+      "style_group": "anglo_like",
+      "rarity_tier": "rare",
+      "token_length_band": "short"
+    },
+    {
+      "name": "Selin Wren",
+      "style_group": "nordic_like",
+      "rarity_tier": "uncommon",
+      "token_length_band": "medium"
+    },
+    {
+      "name": "Anya Marlow",
+      "style_group": "global_urban",
+      "rarity_tier": "uncommon",
+      "token_length_band": "long"
+    },
+    {
+      "name": "Aren Mercer",
+      "style_group": "global_urban",
+      "rarity_tier": "uncommon",
+      "token_length_band": "long"
+    },
+    {
+      "name": "Rhea Orin",
+      "style_group": "anglo_like",
+      "rarity_tier": "uncommon",
+      "token_length_band": "short"
+    },
+    {
+      "name": "Dalen Darrow",
+      "style_group": "anglo_like",
+      "rarity_tier": "rare",
+      "token_length_band": "short"
+    },
+    {
+      "name": "Rhea Darrow",
+      "style_group": "global_urban",
+      "rarity_tier": "common",
+      "token_length_band": "short"
+    },
+    {
+      "name": "Maren Bright",
+      "style_group": "global_urban",
+      "rarity_tier": "rare",
+      "token_length_band": "short"
+    },
+    {
+      "name": "Anya Frost",
+      "style_group": "iberian_like",
+      "rarity_tier": "common",
+      "token_length_band": "short"
+    },
+    {
+      "name": "Maren Alder",
+      "style_group": "anglo_like",
+      "rarity_tier": "common",
+      "token_length_band": "short"
+    },
+    {
+      "name": "Noel Hale",
+      "style_group": "nordic_like",
+      "rarity_tier": "rare",
+      "token_length_band": "medium"
+    },
+    {
+      "name": "Soren Keen",
+      "style_group": "anglo_like",
+      "rarity_tier": "common",
+      "token_length_band": "long"
+    },
+    {
+      "name": "Iris Keen",
+      "style_group": "anglo_like",
+      "rarity_tier": "uncommon",
+      "token_length_band": "long"
+    },
+    {
+      "name": "Anya Orin",
+      "style_group": "anglo_like",
+      "rarity_tier": "rare",
+      "token_length_band": "long"
+    },
+    {
+      "name": "Iven Alder",
+      "style_group": "iberian_like",
+      "rarity_tier": "rare",
+      "token_length_band": "long"
+    },
+    {
+      "name": "Maren Marlow",
+      "style_group": "global_urban",
+      "rarity_tier": "uncommon",
+      "token_length_band": "short"
+    },
+    {
+      "name": "Kira Vale",
+      "style_group": "nordic_like",
+      "rarity_tier": "uncommon",
+      "token_length_band": "short"
+    },
+    {
+      "name": "Noel Keen",
+      "style_group": "anglo_like",
+      "rarity_tier": "rare",
+      "token_length_band": "short"
+    },
+    {
+      "name": "Aren Hale",
+      "style_group": "nordic_like",
+      "rarity_tier": "common",
+      "token_length_band": "short"
+    },
+    {
+      "name": "Soren Darrow",
+      "style_group": "anglo_like",
+      "rarity_tier": "uncommon",
+      "token_length_band": "long"
+    },
+    {
+      "name": "Iris Corvin",
+      "style_group": "global_urban",
+      "rarity_tier": "common",
+      "token_length_band": "long"
+    },
+    {
+      "name": "Noel Ashford",
+      "style_group": "iberian_like",
+      "rarity_tier": "common",
+      "token_length_band": "medium"
+    },
+    {
+      "name": "Selin Corvin",
+      "style_group": "nordic_like",
+      "rarity_tier": "common",
+      "token_length_band": "long"
+    },
+    {
+      "name": "Selin Lumen",
+      "style_group": "iberian_like",
+      "rarity_tier": "uncommon",
+      "token_length_band": "medium"
+    },
+    {
+      "name": "Mila Pryce",
+      "style_group": "neutral_modern",
+      "rarity_tier": "common",
+      "token_length_band": "short"
+    },
+    {
+      "name": "Iven Corvin",
+      "style_group": "global_urban",
+      "rarity_tier": "uncommon",
+      "token_length_band": "short"
+    },
+    {
+      "name": "Selin Bright",
+      "style_group": "neutral_modern",
+      "rarity_tier": "uncommon",
+      "token_length_band": "short"
+    },
+    {
+      "name": "Soren Marlow",
+      "style_group": "global_urban",
+      "rarity_tier": "common",
+      "token_length_band": "short"
+    },
+    {
+      "name": "Vera Voss",
+      "style_group": "nordic_like",
+      "rarity_tier": "common",
+      "token_length_band": "short"
+    },
+    {
+      "name": "Selin Sable",
+      "style_group": "iberian_like",
+      "rarity_tier": "common",
+      "token_length_band": "medium"
+    },
+    {
+      "name": "Mila Bright",
+      "style_group": "iberian_like",
+      "rarity_tier": "common",
+      "token_length_band": "medium"
+    },
+    {
+      "name": "Vera Sable",
+      "style_group": "anglo_like",
+      "rarity_tier": "common",
+      "token_length_band": "medium"
+    },
+    {
+      "name": "Iven Rowan",
+      "style_group": "global_urban",
+      "rarity_tier": "rare",
+      "token_length_band": "long"
+    },
+    {
+      "name": "Mila Rowan",
+      "style_group": "global_urban",
+      "rarity_tier": "uncommon",
+      "token_length_band": "long"
+    },
+    {
+      "name": "Cael Bright",
+      "style_group": "nordic_like",
+      "rarity_tier": "rare",
+      "token_length_band": "short"
+    },
+    {
+      "name": "Nora Hale",
+      "style_group": "global_urban",
+      "rarity_tier": "common",
+      "token_length_band": "long"
+    },
+    {
+      "name": "Kira Pryce",
+      "style_group": "nordic_like",
+      "rarity_tier": "rare",
+      "token_length_band": "short"
+    },
+    {
+      "name": "Noel Wren",
+      "style_group": "nordic_like",
+      "rarity_tier": "rare",
+      "token_length_band": "short"
+    },
+    {
+      "name": "Selin Ashford",
+      "style_group": "global_urban",
+      "rarity_tier": "rare",
+      "token_length_band": "medium"
+    },
+    {
+      "name": "Dalen Corvin",
+      "style_group": "neutral_modern",
+      "rarity_tier": "common",
+      "token_length_band": "medium"
+    },
+    {
+      "name": "Jovan Cale",
+      "style_group": "neutral_modern",
+      "rarity_tier": "uncommon",
+      "token_length_band": "medium"
+    },
+    {
+      "name": "Soren Voss",
+      "style_group": "iberian_like",
+      "rarity_tier": "rare",
+      "token_length_band": "long"
+    },
+    {
+      "name": "Lina Hale",
+      "style_group": "global_urban",
+      "rarity_tier": "common",
+      "token_length_band": "long"
+    },
+    {
+      "name": "Dalen Cale",
+      "style_group": "neutral_modern",
+      "rarity_tier": "common",
+      "token_length_band": "short"
+    },
+    {
+      "name": "Nora Marlow",
+      "style_group": "global_urban",
+      "rarity_tier": "rare",
+      "token_length_band": "medium"
+    },
+    {
+      "name": "Anya Darrow",
+      "style_group": "nordic_like",
+      "rarity_tier": "rare",
+      "token_length_band": "long"
+    },
+    {
+      "name": "Rhea Mercer",
+      "style_group": "anglo_like",
+      "rarity_tier": "uncommon",
+      "token_length_band": "short"
+    },
+    {
+      "name": "Lina Keen",
+      "style_group": "anglo_like",
+      "rarity_tier": "uncommon",
+      "token_length_band": "medium"
+    },
+    {
+      "name": "Anya Corvin",
+      "style_group": "neutral_modern",
+      "rarity_tier": "common",
+      "token_length_band": "long"
+    },
+    {
+      "name": "Iris Ridge",
+      "style_group": "nordic_like",
+      "rarity_tier": "common",
+      "token_length_band": "long"
+    },
+    {
+      "name": "Selin Ridge",
+      "style_group": "nordic_like",
+      "rarity_tier": "common",
+      "token_length_band": "medium"
+    },
+    {
+      "name": "Tarin Ridge",
+      "style_group": "anglo_like",
+      "rarity_tier": "rare",
+      "token_length_band": "medium"
+    },
+    {
+      "name": "Vera Orin",
+      "style_group": "global_urban",
+      "rarity_tier": "common",
+      "token_length_band": "short"
+    },
+    {
+      "name": "Soren Cale",
+      "style_group": "global_urban",
+      "rarity_tier": "common",
+      "token_length_band": "medium"
+    },
+    {
+      "name": "Tarin Orin",
+      "style_group": "anglo_like",
+      "rarity_tier": "common",
+      "token_length_band": "medium"
+    },
+    {
+      "name": "Maren Rowan",
+      "style_group": "neutral_modern",
+      "rarity_tier": "common",
+      "token_length_band": "long"
+    },
+    {
+      "name": "Kira Mercer",
+      "style_group": "neutral_modern",
+      "rarity_tier": "rare",
+      "token_length_band": "medium"
+    },
+    {
+      "name": "Anya Cale",
+      "style_group": "anglo_like",
+      "rarity_tier": "common",
+      "token_length_band": "short"
+    },
+    {
+      "name": "Selin Voss",
+      "style_group": "anglo_like",
+      "rarity_tier": "rare",
+      "token_length_band": "medium"
+    },
+    {
+      "name": "Selin Vale",
+      "style_group": "neutral_modern",
+      "rarity_tier": "common",
+      "token_length_band": "long"
+    },
+    {
+      "name": "Lina Pryce",
+      "style_group": "nordic_like",
+      "rarity_tier": "uncommon",
+      "token_length_band": "short"
+    },
+    {
+      "name": "Iven Marlow",
+      "style_group": "neutral_modern",
+      "rarity_tier": "uncommon",
+      "token_length_band": "short"
+    },
+    {
+      "name": "Kira Voss",
+      "style_group": "anglo_like",
+      "rarity_tier": "uncommon",
+      "token_length_band": "medium"
+    },
+    {
+      "name": "Dalen Hale",
+      "style_group": "neutral_modern",
+      "rarity_tier": "uncommon",
+      "token_length_band": "long"
+    },
+    {
+      "name": "Cael Pryce",
+      "style_group": "global_urban",
+      "rarity_tier": "uncommon",
+      "token_length_band": "short"
+    },
+    {
+      "name": "Lina Ridge",
+      "style_group": "anglo_like",
+      "rarity_tier": "rare",
+      "token_length_band": "medium"
+    },
+    {
+      "name": "Maren Frost",
+      "style_group": "iberian_like",
+      "rarity_tier": "rare",
+      "token_length_band": "long"
+    },
+    {
+      "name": "Noel Corvin",
+      "style_group": "neutral_modern",
+      "rarity_tier": "common",
+      "token_length_band": "long"
+    },
+    {
+      "name": "Cael Keen",
+      "style_group": "anglo_like",
+      "rarity_tier": "uncommon",
+      "token_length_band": "medium"
+    },
+    {
+      "name": "Soren Frost",
+      "style_group": "global_urban",
+      "rarity_tier": "uncommon",
+      "token_length_band": "long"
+    },
+    {
+      "name": "Lina Alder",
+      "style_group": "global_urban",
+      "rarity_tier": "uncommon",
+      "token_length_band": "long"
+    },
+    {
+      "name": "Jovan Alder",
+      "style_group": "global_urban",
+      "rarity_tier": "common",
+      "token_length_band": "short"
+    },
+    {
+      "name": "Selin Pryce",
+      "style_group": "anglo_like",
+      "rarity_tier": "rare",
+      "token_length_band": "long"
+    },
+    {
+      "name": "Rhea Pryce",
+      "style_group": "global_urban",
+      "rarity_tier": "common",
+      "token_length_band": "medium"
+    },
+    {
+      "name": "Rhea Corvin",
+      "style_group": "iberian_like",
+      "rarity_tier": "rare",
+      "token_length_band": "long"
+    },
+    {
+      "name": "Elio Marlow",
+      "style_group": "iberian_like",
+      "rarity_tier": "uncommon",
+      "token_length_band": "long"
+    },
+    {
+      "name": "Iven Darrow",
+      "style_group": "iberian_like",
+      "rarity_tier": "rare",
+      "token_length_band": "short"
+    },
+    {
+      "name": "Soren Alder",
+      "style_group": "global_urban",
+      "rarity_tier": "rare",
+      "token_length_band": "long"
+    },
+    {
+      "name": "Soren Vale",
+      "style_group": "neutral_modern",
+      "rarity_tier": "common",
+      "token_length_band": "short"
+    },
+    {
+      "name": "Tarin Voss",
+      "style_group": "nordic_like",
+      "rarity_tier": "common",
+      "token_length_band": "medium"
+    },
+    {
+      "name": "Anya Hale",
+      "style_group": "iberian_like",
+      "rarity_tier": "uncommon",
+      "token_length_band": "long"
+    },
+    {
+      "name": "Jovan Sable",
+      "style_group": "iberian_like",
+      "rarity_tier": "common",
+      "token_length_band": "short"
+    },
+    {
+      "name": "Nora Darrow",
+      "style_group": "iberian_like",
+      "rarity_tier": "common",
+      "token_length_band": "long"
+    },
+    {
+      "name": "Tomas Cale",
+      "style_group": "iberian_like",
+      "rarity_tier": "rare",
+      "token_length_band": "long"
+    },
+    {
+      "name": "Vera Wren",
+      "style_group": "neutral_modern",
+      "rarity_tier": "uncommon",
+      "token_length_band": "long"
+    },
+    {
+      "name": "Cael Orin",
+      "style_group": "global_urban",
+      "rarity_tier": "uncommon",
+      "token_length_band": "short"
+    },
+    {
+      "name": "Iris Marlow",
+      "style_group": "neutral_modern",
+      "rarity_tier": "common",
+      "token_length_band": "long"
+    },
+    {
+      "name": "Iris Vale",
+      "style_group": "neutral_modern",
+      "rarity_tier": "uncommon",
+      "token_length_band": "short"
+    },
+    {
+      "name": "Rhea Vale",
+      "style_group": "neutral_modern",
+      "rarity_tier": "uncommon",
+      "token_length_band": "medium"
+    },
+    {
+      "name": "Vera Hale",
+      "style_group": "anglo_like",
+      "rarity_tier": "common",
+      "token_length_band": "short"
+    },
+    {
+      "name": "Selin Orin",
+      "style_group": "neutral_modern",
+      "rarity_tier": "rare",
+      "token_length_band": "medium"
+    },
+    {
+      "name": "Iven Orin",
+      "style_group": "iberian_like",
+      "rarity_tier": "rare",
+      "token_length_band": "long"
+    },
+    {
+      "name": "Aren Ashford",
+      "style_group": "iberian_like",
+      "rarity_tier": "uncommon",
+      "token_length_band": "short"
+    },
+    {
+      "name": "Jovan Orin",
+      "style_group": "global_urban",
+      "rarity_tier": "rare",
+      "token_length_band": "long"
+    },
+    {
+      "name": "Kira Sable",
+      "style_group": "anglo_like",
+      "rarity_tier": "uncommon",
+      "token_length_band": "medium"
+    },
+    {
+      "name": "Iris Voss",
+      "style_group": "iberian_like",
+      "rarity_tier": "uncommon",
+      "token_length_band": "long"
+    },
+    {
+      "name": "Jovan Bright",
+      "style_group": "iberian_like",
+      "rarity_tier": "common",
+      "token_length_band": "long"
+    },
+    {
+      "name": "Jovan Ashford",
+      "style_group": "global_urban",
+      "rarity_tier": "rare",
+      "token_length_band": "short"
+    },
+    {
+      "name": "Soren Orin",
+      "style_group": "anglo_like",
+      "rarity_tier": "uncommon",
+      "token_length_band": "short"
+    },
+    {
+      "name": "Mila Ridge",
+      "style_group": "iberian_like",
+      "rarity_tier": "uncommon",
+      "token_length_band": "short"
+    },
+    {
+      "name": "Tomas Frost",
+      "style_group": "neutral_modern",
+      "rarity_tier": "uncommon",
+      "token_length_band": "medium"
+    },
+    {
+      "name": "Soren Sable",
+      "style_group": "nordic_like",
+      "rarity_tier": "rare",
+      "token_length_band": "long"
+    },
+    {
+      "name": "Mila Lumen",
+      "style_group": "anglo_like",
+      "rarity_tier": "rare",
+      "token_length_band": "short"
+    },
+    {
+      "name": "Mila Voss",
+      "style_group": "anglo_like",
+      "rarity_tier": "common",
+      "token_length_band": "short"
+    },
+    {
+      "name": "Iris Mercer",
+      "style_group": "global_urban",
+      "rarity_tier": "common",
+      "token_length_band": "medium"
+    },
+    {
+      "name": "Dalen Lumen",
+      "style_group": "anglo_like",
+      "rarity_tier": "rare",
+      "token_length_band": "long"
+    },
+    {
+      "name": "Lina Bright",
+      "style_group": "neutral_modern",
+      "rarity_tier": "common",
+      "token_length_band": "long"
+    },
+    {
+      "name": "Aren Alder",
+      "style_group": "global_urban",
+      "rarity_tier": "rare",
+      "token_length_band": "medium"
+    },
+    {
+      "name": "Jovan Corvin",
+      "style_group": "nordic_like",
+      "rarity_tier": "rare",
+      "token_length_band": "long"
+    },
+    {
+      "name": "Rhea Wren",
+      "style_group": "nordic_like",
+      "rarity_tier": "rare",
+      "token_length_band": "short"
+    },
+    {
+      "name": "Maren Keen",
+      "style_group": "iberian_like",
+      "rarity_tier": "rare",
+      "token_length_band": "medium"
+    },
+    {
+      "name": "Elio Voss",
+      "style_group": "iberian_like",
+      "rarity_tier": "uncommon",
+      "token_length_band": "short"
+    },
+    {
+      "name": "Cael Ridge",
+      "style_group": "global_urban",
+      "rarity_tier": "rare",
+      "token_length_band": "medium"
+    },
+    {
+      "name": "Tomas Orin",
+      "style_group": "global_urban",
+      "rarity_tier": "uncommon",
+      "token_length_band": "medium"
+    },
+    {
+      "name": "Kira Hale",
+      "style_group": "neutral_modern",
+      "rarity_tier": "uncommon",
+      "token_length_band": "short"
+    },
+    {
+      "name": "Tomas Ashford",
+      "style_group": "global_urban",
+      "rarity_tier": "rare",
+      "token_length_band": "medium"
+    },
+    {
+      "name": "Iris Frost",
+      "style_group": "anglo_like",
+      "rarity_tier": "uncommon",
+      "token_length_band": "short"
+    },
+    {
+      "name": "Maren Ridge",
+      "style_group": "neutral_modern",
+      "rarity_tier": "uncommon",
+      "token_length_band": "long"
+    },
+    {
+      "name": "Dalen Keen",
+      "style_group": "nordic_like",
+      "rarity_tier": "rare",
+      "token_length_band": "short"
+    },
+    {
+      "name": "Iris Sable",
+      "style_group": "iberian_like",
+      "rarity_tier": "common",
+      "token_length_band": "short"
+    },
+    {
+      "name": "Jovan Vale",
+      "style_group": "neutral_modern",
+      "rarity_tier": "rare",
+      "token_length_band": "long"
+    },
+    {
+      "name": "Maren Sable",
+      "style_group": "global_urban",
+      "rarity_tier": "rare",
+      "token_length_band": "medium"
+    },
+    {
+      "name": "Selin Keen",
+      "style_group": "neutral_modern",
+      "rarity_tier": "uncommon",
+      "token_length_band": "long"
+    },
+    {
+      "name": "Tomas Ridge",
+      "style_group": "neutral_modern",
+      "rarity_tier": "uncommon",
+      "token_length_band": "short"
+    },
+    {
+      "name": "Lina Corvin",
+      "style_group": "neutral_modern",
+      "rarity_tier": "common",
+      "token_length_band": "long"
+    },
+    {
+      "name": "Vera Bright",
+      "style_group": "anglo_like",
+      "rarity_tier": "common",
+      "token_length_band": "long"
+    },
+    {
+      "name": "Noel Darrow",
+      "style_group": "global_urban",
+      "rarity_tier": "uncommon",
+      "token_length_band": "short"
+    },
+    {
+      "name": "Kira Lumen",
+      "style_group": "anglo_like",
+      "rarity_tier": "uncommon",
+      "token_length_band": "short"
+    },
+    {
+      "name": "Vera Cale",
+      "style_group": "neutral_modern",
+      "rarity_tier": "common",
+      "token_length_band": "short"
+    },
+    {
+      "name": "Tarin Sable",
+      "style_group": "nordic_like",
+      "rarity_tier": "common",
+      "token_length_band": "long"
+    },
+    {
+      "name": "Rhea Sable",
+      "style_group": "iberian_like",
+      "rarity_tier": "uncommon",
+      "token_length_band": "medium"
+    },
+    {
+      "name": "Nora Rowan",
+      "style_group": "neutral_modern",
+      "rarity_tier": "uncommon",
+      "token_length_band": "short"
+    },
+    {
+      "name": "Soren Pryce",
+      "style_group": "iberian_like",
+      "rarity_tier": "common",
+      "token_length_band": "long"
+    },
+    {
+      "name": "Mila Cale",
+      "style_group": "anglo_like",
+      "rarity_tier": "rare",
+      "token_length_band": "medium"
+    },
+    {
+      "name": "Anya Wren",
+      "style_group": "anglo_like",
+      "rarity_tier": "rare",
+      "token_length_band": "medium"
+    },
+    {
+      "name": "Tomas Marlow",
+      "style_group": "neutral_modern",
+      "rarity_tier": "rare",
+      "token_length_band": "medium"
+    },
+    {
+      "name": "Rhea Ashford",
+      "style_group": "global_urban",
+      "rarity_tier": "common",
+      "token_length_band": "long"
+    },
+    {
+      "name": "Iven Ridge",
+      "style_group": "nordic_like",
+      "rarity_tier": "common",
+      "token_length_band": "short"
+    },
+    {
+      "name": "Nora Keen",
+      "style_group": "nordic_like",
+      "rarity_tier": "common",
+      "token_length_band": "short"
+    },
+    {
+      "name": "Selin Marlow",
+      "style_group": "global_urban",
+      "rarity_tier": "uncommon",
+      "token_length_band": "medium"
+    },
+    {
+      "name": "Mila Vale",
+      "style_group": "neutral_modern",
+      "rarity_tier": "rare",
+      "token_length_band": "medium"
+    },
+    {
+      "name": "Tomas Hale",
+      "style_group": "anglo_like",
+      "rarity_tier": "uncommon",
+      "token_length_band": "long"
+    },
+    {
+      "name": "Selin Mercer",
+      "style_group": "global_urban",
+      "rarity_tier": "common",
+      "token_length_band": "long"
+    },
+    {
+      "name": "Tarin Hale",
+      "style_group": "nordic_like",
+      "rarity_tier": "common",
+      "token_length_band": "medium"
+    },
+    {
+      "name": "Anya Ashford",
+      "style_group": "neutral_modern",
+      "rarity_tier": "uncommon",
+      "token_length_band": "short"
+    },
+    {
+      "name": "Tomas Alder",
+      "style_group": "iberian_like",
+      "rarity_tier": "uncommon",
+      "token_length_band": "long"
+    },
+    {
+      "name": "Anya Rowan",
+      "style_group": "iberian_like",
+      "rarity_tier": "rare",
+      "token_length_band": "medium"
+    },
+    {
+      "name": "Anya Ridge",
+      "style_group": "nordic_like",
+      "rarity_tier": "common",
+      "token_length_band": "short"
+    },
+    {
+      "name": "Aren Ridge",
+      "style_group": "global_urban",
+      "rarity_tier": "common",
+      "token_length_band": "short"
+    },
+    {
+      "name": "Iris Darrow",
+      "style_group": "iberian_like",
+      "rarity_tier": "uncommon",
+      "token_length_band": "short"
+    },
+    {
+      "name": "Iris Hale",
+      "style_group": "iberian_like",
+      "rarity_tier": "uncommon",
+      "token_length_band": "medium"
+    },
+    {
+      "name": "Elio Frost",
+      "style_group": "nordic_like",
+      "rarity_tier": "common",
+      "token_length_band": "medium"
+    },
+    {
+      "name": "Vera Rowan",
+      "style_group": "iberian_like",
+      "rarity_tier": "common",
+      "token_length_band": "medium"
+    },
+    {
+      "name": "Dalen Frost",
+      "style_group": "nordic_like",
+      "rarity_tier": "uncommon",
+      "token_length_band": "long"
+    },
+    {
+      "name": "Aren Keen",
+      "style_group": "iberian_like",
+      "rarity_tier": "uncommon",
+      "token_length_band": "short"
+    },
+    {
+      "name": "Maren Wren",
+      "style_group": "iberian_like",
+      "rarity_tier": "rare",
+      "token_length_band": "medium"
+    },
+    {
+      "name": "Mila Corvin",
+      "style_group": "neutral_modern",
+      "rarity_tier": "rare",
+      "token_length_band": "short"
+    },
+    {
+      "name": "Rhea Marlow",
+      "style_group": "iberian_like",
+      "rarity_tier": "common",
+      "token_length_band": "short"
+    },
+    {
+      "name": "Anya Vale",
+      "style_group": "anglo_like",
+      "rarity_tier": "uncommon",
+      "token_length_band": "long"
+    },
+    {
+      "name": "Selin Hale",
+      "style_group": "anglo_like",
+      "rarity_tier": "common",
+      "token_length_band": "medium"
+    },
+    {
+      "name": "Lina Cale",
+      "style_group": "iberian_like",
+      "rarity_tier": "rare",
+      "token_length_band": "medium"
+    },
+    {
+      "name": "Tarin Pryce",
+      "style_group": "anglo_like",
+      "rarity_tier": "rare",
+      "token_length_band": "long"
+    },
+    {
+      "name": "Dalen Orin",
+      "style_group": "neutral_modern",
+      "rarity_tier": "rare",
+      "token_length_band": "medium"
+    },
+    {
+      "name": "Noel Sable",
+      "style_group": "anglo_like",
+      "rarity_tier": "uncommon",
+      "token_length_band": "long"
+    },
+    {
+      "name": "Iris Lumen",
+      "style_group": "neutral_modern",
+      "rarity_tier": "rare",
+      "token_length_band": "long"
+    },
+    {
+      "name": "Jovan Marlow",
+      "style_group": "neutral_modern",
+      "rarity_tier": "common",
+      "token_length_band": "long"
+    },
+    {
+      "name": "Kira Ashford",
+      "style_group": "iberian_like",
+      "rarity_tier": "common",
+      "token_length_band": "medium"
+    },
+    {
+      "name": "Iris Rowan",
+      "style_group": "anglo_like",
+      "rarity_tier": "rare",
+      "token_length_band": "long"
+    },
+    {
+      "name": "Tomas Mercer",
+      "style_group": "global_urban",
+      "rarity_tier": "uncommon",
+      "token_length_band": "short"
+    },
+    {
+      "name": "Elio Wren",
+      "style_group": "iberian_like",
+      "rarity_tier": "rare",
+      "token_length_band": "short"
+    },
+    {
+      "name": "Elio Keen",
+      "style_group": "iberian_like",
+      "rarity_tier": "uncommon",
+      "token_length_band": "long"
+    },
+    {
+      "name": "Mila Wren",
+      "style_group": "nordic_like",
+      "rarity_tier": "common",
+      "token_length_band": "long"
+    },
+    {
+      "name": "Lina Mercer",
+      "style_group": "iberian_like",
+      "rarity_tier": "common",
+      "token_length_band": "long"
+    },
+    {
+      "name": "Rhea Voss",
+      "style_group": "nordic_like",
+      "rarity_tier": "uncommon",
+      "token_length_band": "short"
+    },
+    {
+      "name": "Rhea Lumen",
+      "style_group": "neutral_modern",
+      "rarity_tier": "uncommon",
+      "token_length_band": "short"
+    },
+    {
+      "name": "Nora Bright",
+      "style_group": "anglo_like",
+      "rarity_tier": "common",
+      "token_length_band": "long"
+    }
+  ]
+}

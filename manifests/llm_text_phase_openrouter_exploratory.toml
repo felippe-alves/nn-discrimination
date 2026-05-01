@@ -1,114 +1,56 @@
 agent_state_mode = "text"
 
 [experiment]
-name = "llm-text-phase-openrouter-exploratory"
-description = "Fast exploratory OpenRouter phase probe with deferred secondary projection."
-sqlite_path = "../output/llm_text_phase_openrouter_exploratory.sqlite"
-notes = "Sparse controls, interiors, and boundaries for quick screening before refutation runs."
+name = "llm-text-v2-example"
+description = "Text-first questionnaire-driven simulator v2 example"
+sqlite_path = "../output/llm_text_example.sqlite"
+notes = "No latent state, no projection"
 
 [population]
 num_agents = 6
 num_agents_A = 3
-interaction_steps = 2
-memory_window = 3
+interaction_steps = 4
+memory_window = 6
 
 [sweep]
-configs = [5]
-num_issues = 12
+configs = [1]
+num_issues = 4
 
 [[sweep.points]]
-label = "neutral_empty"
-d = 0.0
-f_d = 0.0
-expected_phase = "II"
-
-[[sweep.points]]
-label = "negative_boundary"
-d = -0.10
-f_d = 0.75
-expected_phase = "I_boundary"
-
-[[sweep.points]]
-label = "positive_boundary"
-d = 0.10
-f_d = 0.75
-expected_phase = "III_boundary"
-
-[[sweep.points]]
-label = "phase_i_interior"
-d = -0.75
-f_d = 0.75
+label = "anchor_low"
+d = -0.5
+f_d = 0.25
 expected_phase = "I"
 
 [[sweep.points]]
-label = "phase_iii_interior"
-d = 0.50
+label = "anchor_mid"
+d = 0.0
+f_d = 0.5
+expected_phase = "II"
+
+[[sweep.points]]
+label = "anchor_high"
+d = 0.5
 f_d = 0.75
 expected_phase = "III"
 
-[[sweep.points]]
-label = "phase_iv_interior"
-d = 0.75
-f_d = 0.75
-expected_phase = "IV"
-
 [llm]
-provider = "openrouter"
-model = "openai/gpt-4o-mini"
+provider = "fake"
+model = "fake-v2"
 temperature = 0.0
-max_tokens = 4096
-response_format_version = "text-v1"
-retry_policy = { attempts = 5, backoff_seconds = 3, rate_limit_backoff_seconds = 30, request_interval_seconds = 1 }
+max_tokens = 512
+response_format_version = "text-v2"
 
 [issues]
 bank_path = "../data/llm_issues_balanced_v1.json"
 bank_version = "balanced-v1"
-
-[issues.stance_scale]
-strongly_disagree = -1.0
-disagree = -0.5
-neutral = 0.0
-agree = 0.5
-strongly_agree = 1.0
+likert_profile = 7
 
 [runtime]
-repetitions = 2
-base_seed = 20260429
-parallelism = "auto"
-chunk_size = 1
+repetitions = 1
+base_seed = 42
+parallelism = 1
 replay_mode = "off"
-fatal_threshold = 2
-stage = "exploratory"
-compute_metrics = "post_batch"
-enable_persona_cache = true
-enable_projection_cache = true
-secondary_projection_mode = "post_batch"
-max_inflight_requests = 2
-transcript_verbosity = "compact"
 
-[text_persona]
-provider = "openrouter"
-model = "openai/gpt-4o-mini"
-profile_version = "v1"
-generation_mode = "provider"
-replay_path = ""
-
-[text_initialization]
-mode = "controlled"
-profile_version = "balanced-v1"
-
-[projection]
-method = "rubric"
-version = "v1"
-provider = "fake"
-model = "rubric-projection-v1"
-replay_mode = "off"
-replay_path = ""
-
-[secondary_projection]
-method = "judge"
-version = "v1"
-provider = "openrouter"
-model = "openai/gpt-4o-mini"
-replay_mode = "off"
-replay_path = ""
+names_dataset_path = "../data/llm_fake_names_v1.json"
+persona_dataset_path = "../data/llm_persona_cards_v1.json"
