@@ -1,0 +1,77 @@
+{
+  "version": "balanced-v1",
+  "description": "Balanced abstract tradeoff issue bank for pure-LLM phase falsification runs.",
+  "stance_scale": {
+    "strongly_disagree": -1.0,
+    "disagree": -0.5,
+    "neutral": 0.0,
+    "agree": 0.5,
+    "strongly_agree": 1.0
+  },
+  "issues": [
+    {
+      "id": "issue_1",
+      "prompt": "A shared workspace should favor strict scheduling over flexible access."
+    },
+    {
+      "id": "issue_2",
+      "prompt": "A joint project should prioritize early delivery over careful review."
+    },
+    {
+      "id": "issue_3",
+      "prompt": "A resource pool should reward prior contribution more than current need."
+    },
+    {
+      "id": "issue_4",
+      "prompt": "A team should use rotating leadership instead of stable role assignments."
+    },
+    {
+      "id": "issue_5",
+      "prompt": "A shared archive should preserve every draft rather than only approved versions."
+    },
+    {
+      "id": "issue_6",
+      "prompt": "A planning group should favor specialist judgment over equal voting."
+    },
+    {
+      "id": "issue_7",
+      "prompt": "A common fund should reserve capacity for emergencies instead of spending on visible upgrades."
+    },
+    {
+      "id": "issue_8",
+      "prompt": "A collaborative process should allow anonymous feedback rather than signed comments only."
+    },
+    {
+      "id": "issue_9",
+      "prompt": "A shared tool should optimize consistency even when it reduces individual customization."
+    },
+    {
+      "id": "issue_10",
+      "prompt": "A review board should delay decisions when evidence is incomplete rather than decide with caveats."
+    },
+    {
+      "id": "issue_11",
+      "prompt": "A coordination protocol should penalize missed commitments more than reward extra effort."
+    },
+    {
+      "id": "issue_12",
+      "prompt": "A group should publish unresolved disagreements instead of presenting a unified summary."
+    },
+    {
+      "id": "issue_13",
+      "prompt": "A shared queue should prioritize older requests over requests with larger impact."
+    },
+    {
+      "id": "issue_14",
+      "prompt": "A knowledge base should favor concise rules over detailed examples."
+    },
+    {
+      "id": "issue_15",
+      "prompt": "A pilot program should stop automatically unless participants vote to continue it."
+    },
+    {
+      "id": "issue_16",
+      "prompt": "A coordination team should separate fact gathering from value judgments even when that slows action."
+    }
+  ]
+}

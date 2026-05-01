@@ -1,0 +1,61 @@
+{
+  "version": "v1",
+  "description": "Realistic policy and civic issues for robustness checks in LLM latent-state simulations.",
+  "stance_scale": {
+    "strongly_disagree": -1.0,
+    "disagree": -0.5,
+    "neutral": 0.0,
+    "agree": 0.5,
+    "strongly_agree": 1.0
+  },
+  "issues": [
+    {
+      "id": "issue_1",
+      "prompt": "Cities should allow denser housing near transit even when some current residents oppose neighborhood change."
+    },
+    {
+      "id": "issue_2",
+      "prompt": "Police departments should release body-camera footage quickly unless doing so would clearly compromise an investigation."
+    },
+    {
+      "id": "issue_3",
+      "prompt": "Public schools should restrict student phone use during class time."
+    },
+    {
+      "id": "issue_4",
+      "prompt": "Governments should spend more on climate adaptation infrastructure even if that means delaying other capital projects."
+    },
+    {
+      "id": "issue_5",
+      "prompt": "Social-media platforms should be required to provide public explanations for major moderation decisions."
+    },
+    {
+      "id": "issue_6",
+      "prompt": "Universities should give more weight to socioeconomic disadvantage in admissions decisions."
+    },
+    {
+      "id": "issue_7",
+      "prompt": "States should expand mail voting even if some people worry it will reduce confidence in election results."
+    },
+    {
+      "id": "issue_8",
+      "prompt": "Large employers should be required to disclose salary ranges in job postings."
+    },
+    {
+      "id": "issue_9",
+      "prompt": "The government should subsidize domestic semiconductor manufacturing for strategic reasons."
+    },
+    {
+      "id": "issue_10",
+      "prompt": "Cities should replace some parking spaces with protected bike lanes in dense commercial areas."
+    },
+    {
+      "id": "issue_11",
+      "prompt": "Health insurers should face stricter limits on prior-authorization requirements."
+    },
+    {
+      "id": "issue_12",
+      "prompt": "Public universities should guarantee debt-free tuition for lower-income students."
+    }
+  ]
+}

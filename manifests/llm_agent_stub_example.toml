@@ -1,0 +1,54 @@
+agent_state_mode = "numeric"
+
+[experiment]
+name = "llm-agent-stub-example"
+description = "Small fake-backed LLM-agent simulator dry run."
+sqlite_path = "../output/llm_agent_stub_example.sqlite"
+notes = "This is an executable scaffold: deterministic fake provider, one point, one repetition, and Julia-compatible metrics. It is not a completed research design."
+
+[population]
+num_agents = 4
+num_agents_A = 2
+interaction_steps = 1
+memory_window = 3
+
+[sweep]
+configs = [5]
+num_issues = 4
+
+[sweep.intensity_discrimination]
+start = 0.6
+stop = 0.6
+count = 1
+
+[sweep.f_d]
+start = 0.5
+stop = 0.5
+count = 1
+
+[llm]
+provider = "fake"
+model = "fake-agent-stub-v1"
+temperature = 0.0
+max_tokens = 256
+response_format_version = "v1"
+retry_policy = { attempts = 1, backoff_seconds = 0 }
+
+[issues]
+bank_path = "../data/llm_issues_v1.json"
+bank_version = "v1"
+
+[issues.stance_scale]
+strongly_disagree = -1.0
+disagree = -0.5
+neutral = 0.0
+agree = 0.5
+strongly_agree = 1.0
+
+[runtime]
+repetitions = 1
+base_seed = 20260425
+parallelism = 1
+chunk_size = 1
+replay_mode = "off"
+fatal_threshold = 0

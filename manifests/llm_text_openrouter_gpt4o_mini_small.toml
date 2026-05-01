@@ -1,0 +1,69 @@
+agent_state_mode = "text"
+
+[experiment]
+name = "llm-text-openrouter-gpt4o-mini-small"
+description = "Small text-native LLM experiment using OpenRouter and GPT-4o mini."
+sqlite_path = "../output/llm_text_openrouter_gpt4o_mini_small.sqlite"
+notes = "Live provider smoke experiment. Requires OPENROUTER_API_KEY in .env or shell environment. OpenRouter model id verified as openai/gpt-4o-mini."
+
+[population]
+num_agents = 3
+num_agents_A = 2
+interaction_steps = 1
+memory_window = 2
+
+[sweep]
+configs = [5]
+num_issues = 2
+
+[sweep.intensity_discrimination]
+start = 0.6
+stop = 0.6
+count = 1
+
+[sweep.f_d]
+start = 1.0
+stop = 1.0
+count = 1
+
+[llm]
+provider = "openrouter"
+model = "openai/gpt-4o-mini"
+temperature = 0.0
+max_tokens = 512
+response_format_version = "text-v1"
+retry_policy = { attempts = 1, backoff_seconds = 0 }
+
+[issues]
+bank_path = "../data/llm_issues_v1.json"
+bank_version = "v1"
+
+[issues.stance_scale]
+strongly_disagree = -1.0
+disagree = -0.5
+neutral = 0.0
+agree = 0.5
+strongly_agree = 1.0
+
+[runtime]
+repetitions = 1
+base_seed = 20260426
+parallelism = 1
+chunk_size = 1
+replay_mode = "off"
+fatal_threshold = 1
+
+[text_persona]
+provider = "fake"
+model = "fake-persona-v1"
+profile_version = "v1"
+generation_mode = "fake"
+replay_path = ""
+
+[projection]
+method = "rubric"
+version = "v1"
+provider = "fake"
+model = "fake-projection-v1"
+replay_mode = "off"
+replay_path = ""

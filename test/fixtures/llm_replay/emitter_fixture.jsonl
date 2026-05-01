@@ -1,0 +1,1 @@
+{"agent_role":"emitter","fixture_key":"a764de7bbf2a934e4ba60d6a3ba6421a2248ca76","interaction_context_hash":"5ba77192fad766d82a1b43559417e72b83810145","model":"fixture-model","prompt_hash":"0efec91e270434300e8584adb598f37fa2d565ca","provider":"fixture-provider","response":{"stance_label":"agree","stance_value":0.5,"utterance":"Fixture-backed statement."},"seed":11}

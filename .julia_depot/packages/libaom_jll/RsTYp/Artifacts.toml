@@ -1,0 +1,174 @@
+[[libaom]]
+arch = "aarch64"
+git-tree-sha1 = "d8bbfe3bcfa06b69d99d32ac61d745bcc0cb74fb"
+os = "macos"
+
+    [[libaom.download]]
+    sha256 = "ea58213802657d691c9a20ba1a9267653259c12aa974c40e45b71ac823a754c5"
+    url = "https://github.com/JuliaBinaryWrappers/libaom_jll.jl/releases/download/libaom-v3.13.3+0/libaom.v3.13.3.aarch64-apple-darwin.tar.gz"
+[[libaom]]
+arch = "aarch64"
+cxxstring_abi = "cxx11"
+git-tree-sha1 = "3f84382b36b4783c2f3aaa629d375ec86de4f8d5"
+libc = "glibc"
+os = "linux"
+
+    [[libaom.download]]
+    sha256 = "627a05b3dc8386eaad6453415d331f9183bb9d67b99d0288e1682cfab5ee1f3c"
+    url = "https://github.com/JuliaBinaryWrappers/libaom_jll.jl/releases/download/libaom-v3.13.3+0/libaom.v3.13.3.aarch64-linux-gnu-cxx11.tar.gz"
+[[libaom]]
+arch = "aarch64"
+cxxstring_abi = "cxx11"
+git-tree-sha1 = "2a569339a93acef1d499e131081f77f7b96b07a2"
+libc = "musl"
+os = "linux"
+
+    [[libaom.download]]
+    sha256 = "d12a6cdf495e90346cfd2847d157ccc30d0bdf8c1b674cf924189fa3d32700f3"
+    url = "https://github.com/JuliaBinaryWrappers/libaom_jll.jl/releases/download/libaom-v3.13.3+0/libaom.v3.13.3.aarch64-linux-musl-cxx11.tar.gz"
+[[libaom]]
+arch = "aarch64"
+git-tree-sha1 = "50179d4c6995d64c5c34236335eb944dd6c4be28"
+os = "freebsd"
+
+    [[libaom.download]]
+    sha256 = "58bd1feff294f235adc21257709444b296e1f04fe417f088854d9761a188a2dc"
+    url = "https://github.com/JuliaBinaryWrappers/libaom_jll.jl/releases/download/libaom-v3.13.3+0/libaom.v3.13.3.aarch64-unknown-freebsd.tar.gz"
+[[libaom]]
+arch = "armv6l"
+call_abi = "eabihf"
+cxxstring_abi = "cxx11"
+git-tree-sha1 = "30f45da5e931ded5cbdafcfc3a6a7aad6e538f1a"
+libc = "glibc"
+os = "linux"
+
+    [[libaom.download]]
+    sha256 = "0f60386a24ad046b937a2982babaf729238a1415f2e46e44af115fa23650e5ff"
+    url = "https://github.com/JuliaBinaryWrappers/libaom_jll.jl/releases/download/libaom-v3.13.3+0/libaom.v3.13.3.armv6l-linux-gnueabihf-cxx11.tar.gz"
+[[libaom]]
+arch = "armv6l"
+call_abi = "eabihf"
+cxxstring_abi = "cxx11"
+git-tree-sha1 = "19b3d92338d2915b9e203887145528f2c6116101"
+libc = "musl"
+os = "linux"
+
+    [[libaom.download]]
+    sha256 = "18407771eb6035155eb4070746005d8e47cb2baa040a0f2d1ed220287ee42850"
+    url = "https://github.com/JuliaBinaryWrappers/libaom_jll.jl/releases/download/libaom-v3.13.3+0/libaom.v3.13.3.armv6l-linux-musleabihf-cxx11.tar.gz"
+[[libaom]]
+arch = "armv7l"
+call_abi = "eabihf"
+cxxstring_abi = "cxx11"
+git-tree-sha1 = "c7e23269c0d1680afe7ec6ff5b61a6560aa06470"
+libc = "glibc"
+os = "linux"
+
+    [[libaom.download]]
+    sha256 = "bf0d7c34739025badf5b4261b5f0dec70553d2c2fe184abab7b3c79767f7e185"
+    url = "https://github.com/JuliaBinaryWrappers/libaom_jll.jl/releases/download/libaom-v3.13.3+0/libaom.v3.13.3.armv7l-linux-gnueabihf-cxx11.tar.gz"
+[[libaom]]
+arch = "armv7l"
+call_abi = "eabihf"
+cxxstring_abi = "cxx11"
+git-tree-sha1 = "a5ed3c0f53ce40e1a8c56d36f4cb1f89df28cc54"
+libc = "musl"
+os = "linux"
+
+    [[libaom.download]]
+    sha256 = "dd99a61d223f87c2623cf8b5b1a0ad5a2f506cc712db66a9e7a62f1e9ae1039e"
+    url = "https://github.com/JuliaBinaryWrappers/libaom_jll.jl/releases/download/libaom-v3.13.3+0/libaom.v3.13.3.armv7l-linux-musleabihf-cxx11.tar.gz"
+[[libaom]]
+arch = "i686"
+cxxstring_abi = "cxx11"
+git-tree-sha1 = "f1f42b28d121b476a9b8b6eb967a56e4c5c64f17"
+libc = "glibc"
+os = "linux"
+
+    [[libaom.download]]
+    sha256 = "b4933993afdea1fa1b7a9201df45ece7fd4722e7de3fcdfd53a0c6603f2785f2"
+    url = "https://github.com/JuliaBinaryWrappers/libaom_jll.jl/releases/download/libaom-v3.13.3+0/libaom.v3.13.3.i686-linux-gnu-cxx11.tar.gz"
+[[libaom]]
+arch = "i686"
+cxxstring_abi = "cxx11"
+git-tree-sha1 = "e30c413f3be3579ae186a417e1533547d31eb853"
+libc = "musl"
+os = "linux"
+
+    [[libaom.download]]
+    sha256 = "1b0ea0a106a5bd34b3cfd49299184f3f375a0656a8d743e29ca5a4b770c5c41e"
+    url = "https://github.com/JuliaBinaryWrappers/libaom_jll.jl/releases/download/libaom-v3.13.3+0/libaom.v3.13.3.i686-linux-musl-cxx11.tar.gz"
+[[libaom]]
+arch = "i686"
+cxxstring_abi = "cxx11"
+git-tree-sha1 = "d53d7a8d91834c0bcf89081e5816a0112c4ca2c5"
+os = "windows"
+
+    [[libaom.download]]
+    sha256 = "a54c67e6e0b206c5701221980a4f1bc9fe08f09b8814b941b84553f5af064db1"
+    url = "https://github.com/JuliaBinaryWrappers/libaom_jll.jl/releases/download/libaom-v3.13.3+0/libaom.v3.13.3.i686-w64-mingw32-cxx11.tar.gz"
+[[libaom]]
+arch = "powerpc64le"
+cxxstring_abi = "cxx11"
+git-tree-sha1 = "6be3c271f6ca088a3cf7b3d3f6ea7d7afcf53b09"
+libc = "glibc"
+os = "linux"
+
+    [[libaom.download]]
+    sha256 = "54cd1c3bb6b55c474dcd9299ab46f918c3b180cf8245031e259438b1ab209f1f"
+    url = "https://github.com/JuliaBinaryWrappers/libaom_jll.jl/releases/download/libaom-v3.13.3+0/libaom.v3.13.3.powerpc64le-linux-gnu-cxx11.tar.gz"
+[[libaom]]
+arch = "riscv64"
+cxxstring_abi = "cxx11"
+git-tree-sha1 = "2f4b820fd6a89097dc1b8d81312826e88c252da7"
+libc = "glibc"
+os = "linux"
+
+    [[libaom.download]]
+    sha256 = "58da7d10c3552f0a217d1e5d8e90f306194bc5fbeeda1feb02eb29130375a156"
+    url = "https://github.com/JuliaBinaryWrappers/libaom_jll.jl/releases/download/libaom-v3.13.3+0/libaom.v3.13.3.riscv64-linux-gnu-cxx11.tar.gz"
+[[libaom]]
+arch = "x86_64"
+git-tree-sha1 = "0fdf0bd895d69634b468ede4eb07beb3a9ab6142"
+os = "macos"
+
+    [[libaom.download]]
+    sha256 = "3446af1f27849a095a381a28b006e5da4bcea5c292ac19e759a6cf88834da7ca"
+    url = "https://github.com/JuliaBinaryWrappers/libaom_jll.jl/releases/download/libaom-v3.13.3+0/libaom.v3.13.3.x86_64-apple-darwin.tar.gz"
+[[libaom]]
+arch = "x86_64"
+cxxstring_abi = "cxx11"
+git-tree-sha1 = "1f022293601ca9027acbbca54cb1bf31a877aa83"
+libc = "glibc"
+os = "linux"
+
+    [[libaom.download]]
+    sha256 = "0fab142cc050fd63db6e1ad6e51f3a8c3227922a0dadea90cad2394be5944721"
+    url = "https://github.com/JuliaBinaryWrappers/libaom_jll.jl/releases/download/libaom-v3.13.3+0/libaom.v3.13.3.x86_64-linux-gnu-cxx11.tar.gz"
+[[libaom]]
+arch = "x86_64"
+cxxstring_abi = "cxx11"
+git-tree-sha1 = "3f27625acb9a35efc0a0b1aae1a79ce7c7fa59fc"
+libc = "musl"
+os = "linux"
+
+    [[libaom.download]]
+    sha256 = "697eb0f1d5c37a1b6ff88783e44f3ea931e4013c7201fb3d71e16239e6162d6f"
+    url = "https://github.com/JuliaBinaryWrappers/libaom_jll.jl/releases/download/libaom-v3.13.3+0/libaom.v3.13.3.x86_64-linux-musl-cxx11.tar.gz"
+[[libaom]]
+arch = "x86_64"
+git-tree-sha1 = "c1586996a70c51eaf12ac08db2919503baaea9f1"
+os = "freebsd"
+
+    [[libaom.download]]
+    sha256 = "f3d9806c35911e2983375d2e634f971a176105e049d852305dec570e98dfbdf1"
+    url = "https://github.com/JuliaBinaryWrappers/libaom_jll.jl/releases/download/libaom-v3.13.3+0/libaom.v3.13.3.x86_64-unknown-freebsd.tar.gz"
+[[libaom]]
+arch = "x86_64"
+cxxstring_abi = "cxx11"
+git-tree-sha1 = "abbf8f9e2708e62ddc1b37628a171b62dfa0d92a"
+os = "windows"
+
+    [[libaom.download]]
+    sha256 = "461160c386652189bf1baba4243a13b5a15d3219511c3dfd1833e30f979abbb8"
+    url = "https://github.com/JuliaBinaryWrappers/libaom_jll.jl/releases/download/libaom-v3.13.3+0/libaom.v3.13.3.x86_64-w64-mingw32-cxx11.tar.gz"

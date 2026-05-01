@@ -1,0 +1,128 @@
+[[Libuuid]]
+arch = "aarch64"
+git-tree-sha1 = "9e7209a271b976f0e43b1db9be345be2c97a63ab"
+libc = "glibc"
+os = "linux"
+
+    [[Libuuid.download]]
+    sha256 = "1112215609c6f3397f6337f5885432d47ea1b22e4068d65e4efeda753c1df7ba"
+    url = "https://github.com/JuliaBinaryWrappers/Libuuid_jll.jl/releases/download/Libuuid-v2.42.0+0/Libuuid.v2.42.0.aarch64-linux-gnu.tar.gz"
+[[Libuuid]]
+arch = "aarch64"
+git-tree-sha1 = "a44defe292f46c7c900a75196e329942c4a37ed2"
+libc = "musl"
+os = "linux"
+
+    [[Libuuid.download]]
+    sha256 = "949bc608b8695242ef65880ba518bef7fe952f3c6a78c4158d29fae88a7549bb"
+    url = "https://github.com/JuliaBinaryWrappers/Libuuid_jll.jl/releases/download/Libuuid-v2.42.0+0/Libuuid.v2.42.0.aarch64-linux-musl.tar.gz"
+[[Libuuid]]
+arch = "aarch64"
+git-tree-sha1 = "130177c803a8006fcfa54a7b932dd52d9fcc4433"
+os = "freebsd"
+
+    [[Libuuid.download]]
+    sha256 = "5aef6f0c8b32fde4a16ab60fd6a5caa674ee864358b984ce3afb2ac59228d3a6"
+    url = "https://github.com/JuliaBinaryWrappers/Libuuid_jll.jl/releases/download/Libuuid-v2.42.0+0/Libuuid.v2.42.0.aarch64-unknown-freebsd.tar.gz"
+[[Libuuid]]
+arch = "armv6l"
+call_abi = "eabihf"
+git-tree-sha1 = "7ca5d798322cd1177f69ec3ee175350a2587c92d"
+libc = "glibc"
+os = "linux"
+
+    [[Libuuid.download]]
+    sha256 = "4738b45bac14e81e5922b5e2c58e54f97525db9fc27cbe78e8eae5a85b9d2c5c"
+    url = "https://github.com/JuliaBinaryWrappers/Libuuid_jll.jl/releases/download/Libuuid-v2.42.0+0/Libuuid.v2.42.0.armv6l-linux-gnueabihf.tar.gz"
+[[Libuuid]]
+arch = "armv6l"
+call_abi = "eabihf"
+git-tree-sha1 = "24c19c1c7b0b51d08949807521045a05776eeae9"
+libc = "musl"
+os = "linux"
+
+    [[Libuuid.download]]
+    sha256 = "140600321d54216f0ffd9a2f06d1fb2656c34a03984f984935b4b65c556378b9"
+    url = "https://github.com/JuliaBinaryWrappers/Libuuid_jll.jl/releases/download/Libuuid-v2.42.0+0/Libuuid.v2.42.0.armv6l-linux-musleabihf.tar.gz"
+[[Libuuid]]
+arch = "armv7l"
+call_abi = "eabihf"
+git-tree-sha1 = "c0750ebf8934e6ab076b478f2ae271d3d647ddcf"
+libc = "glibc"
+os = "linux"
+
+    [[Libuuid.download]]
+    sha256 = "6fbb103c4d23143ef9fcb6c825b3b0c03367549fc034ff2db590c87b1dac210e"
+    url = "https://github.com/JuliaBinaryWrappers/Libuuid_jll.jl/releases/download/Libuuid-v2.42.0+0/Libuuid.v2.42.0.armv7l-linux-gnueabihf.tar.gz"
+[[Libuuid]]
+arch = "armv7l"
+call_abi = "eabihf"
+git-tree-sha1 = "a25c2feb2c53cd0adbc2b558e692ea5e482e85ce"
+libc = "musl"
+os = "linux"
+
+    [[Libuuid.download]]
+    sha256 = "1e74df4f0bf88a6785385e53ed051458ae9658bd17af0fb6b04bf68c974777fa"
+    url = "https://github.com/JuliaBinaryWrappers/Libuuid_jll.jl/releases/download/Libuuid-v2.42.0+0/Libuuid.v2.42.0.armv7l-linux-musleabihf.tar.gz"
+[[Libuuid]]
+arch = "i686"
+git-tree-sha1 = "ba3183ccbbc04c8b7feb45e5d05857afab9d0ab9"
+libc = "glibc"
+os = "linux"
+
+    [[Libuuid.download]]
+    sha256 = "a902e6d0eac669f402400cc0c75d83cce72487a9831925be84fc40918eba0f30"
+    url = "https://github.com/JuliaBinaryWrappers/Libuuid_jll.jl/releases/download/Libuuid-v2.42.0+0/Libuuid.v2.42.0.i686-linux-gnu.tar.gz"
+[[Libuuid]]
+arch = "i686"
+git-tree-sha1 = "79e2e197c222e53417ed45a11f0c9fbacb014ef1"
+libc = "musl"
+os = "linux"
+
+    [[Libuuid.download]]
+    sha256 = "8f4fd6d64b38ff7d7a89499981c54f323748011f82d590ef8771ddb470de3d41"
+    url = "https://github.com/JuliaBinaryWrappers/Libuuid_jll.jl/releases/download/Libuuid-v2.42.0+0/Libuuid.v2.42.0.i686-linux-musl.tar.gz"
+[[Libuuid]]
+arch = "powerpc64le"
+git-tree-sha1 = "a718b20e12685cde4285f54e8935e524f5382371"
+libc = "glibc"
+os = "linux"
+
+    [[Libuuid.download]]
+    sha256 = "df202a8a020dd5b23edcc3ac72da22b08ef26dbdfedea5c19fc64fecf62913e1"
+    url = "https://github.com/JuliaBinaryWrappers/Libuuid_jll.jl/releases/download/Libuuid-v2.42.0+0/Libuuid.v2.42.0.powerpc64le-linux-gnu.tar.gz"
+[[Libuuid]]
+arch = "riscv64"
+git-tree-sha1 = "dfae91ca9b20504fe32e2506391262c1ec636219"
+libc = "glibc"
+os = "linux"
+
+    [[Libuuid.download]]
+    sha256 = "c562ced1fe8a5b15fd98b2d36ca8c951d746f3831984040266b43ebdb293cf35"
+    url = "https://github.com/JuliaBinaryWrappers/Libuuid_jll.jl/releases/download/Libuuid-v2.42.0+0/Libuuid.v2.42.0.riscv64-linux-gnu.tar.gz"
+[[Libuuid]]
+arch = "x86_64"
+git-tree-sha1 = "9bd4eda8507b48e3add4f2e560d1acd10b396cba"
+libc = "glibc"
+os = "linux"
+
+    [[Libuuid.download]]
+    sha256 = "581d395faaf507ece7f8f81f24c125614d1e0062eb6b7f68d8f56a718bd489ed"
+    url = "https://github.com/JuliaBinaryWrappers/Libuuid_jll.jl/releases/download/Libuuid-v2.42.0+0/Libuuid.v2.42.0.x86_64-linux-gnu.tar.gz"
+[[Libuuid]]
+arch = "x86_64"
+git-tree-sha1 = "21036def1f26da50bc5f539682583b390f09cddd"
+libc = "musl"
+os = "linux"
+
+    [[Libuuid.download]]
+    sha256 = "f59870a658a7f9fdbcfa7526db6f2e34ca9136a1581d3565d6a7104547cf1359"
+    url = "https://github.com/JuliaBinaryWrappers/Libuuid_jll.jl/releases/download/Libuuid-v2.42.0+0/Libuuid.v2.42.0.x86_64-linux-musl.tar.gz"
+[[Libuuid]]
+arch = "x86_64"
+git-tree-sha1 = "2a6129fa0d621a23a95248cc311813cd7a75d5e7"
+os = "freebsd"
+
+    [[Libuuid.download]]
+    sha256 = "390af4f726ad1fd188e6d1551b1ce461ebcff6fdbcf6b012dc579e9d7bcf37ad"
+    url = "https://github.com/JuliaBinaryWrappers/Libuuid_jll.jl/releases/download/Libuuid-v2.42.0+0/Libuuid.v2.42.0.x86_64-unknown-freebsd.tar.gz"

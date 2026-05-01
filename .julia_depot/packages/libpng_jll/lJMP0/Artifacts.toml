@@ -1,0 +1,160 @@
+[[libpng]]
+arch = "aarch64"
+git-tree-sha1 = "e5bcf65328c3b1b858165db7509a39ae315b4f51"
+os = "macos"
+
+    [[libpng.download]]
+    sha256 = "c549ec0badc26385cf03015ded5598fb6d78afca7ad635f972aba6077040c6b6"
+    url = "https://github.com/JuliaBinaryWrappers/libpng_jll.jl/releases/download/libpng-v1.6.58+0/libpng.v1.6.58.aarch64-apple-darwin.tar.gz"
+[[libpng]]
+arch = "aarch64"
+git-tree-sha1 = "f7d3942dc6efb12221ce621fc42e69ec55143c30"
+libc = "glibc"
+os = "linux"
+
+    [[libpng.download]]
+    sha256 = "b6cc520a4d8b3b8e4d30844303e79748556d97e86a90714d0d2782be2d0dc30b"
+    url = "https://github.com/JuliaBinaryWrappers/libpng_jll.jl/releases/download/libpng-v1.6.58+0/libpng.v1.6.58.aarch64-linux-gnu.tar.gz"
+[[libpng]]
+arch = "aarch64"
+git-tree-sha1 = "be44c4499accc26bd80b2c03e574d512080e80af"
+libc = "musl"
+os = "linux"
+
+    [[libpng.download]]
+    sha256 = "3f602e3d903ca20fe15f156ff692c35636798373434c1cc9f4895f0077ae887d"
+    url = "https://github.com/JuliaBinaryWrappers/libpng_jll.jl/releases/download/libpng-v1.6.58+0/libpng.v1.6.58.aarch64-linux-musl.tar.gz"
+[[libpng]]
+arch = "aarch64"
+git-tree-sha1 = "7f49914b5a84f6fbfce80d4e41e556dc7c642043"
+os = "freebsd"
+
+    [[libpng.download]]
+    sha256 = "4add2ea9570af24ae5faf28f1665c518c616a0b490513999648d50b24e200225"
+    url = "https://github.com/JuliaBinaryWrappers/libpng_jll.jl/releases/download/libpng-v1.6.58+0/libpng.v1.6.58.aarch64-unknown-freebsd.tar.gz"
+[[libpng]]
+arch = "armv6l"
+call_abi = "eabihf"
+git-tree-sha1 = "795b2e4fb972fcca1d32c5ee1a6648524993eb83"
+libc = "glibc"
+os = "linux"
+
+    [[libpng.download]]
+    sha256 = "b0d4475b51909328d64d4db40251806c1fb73348854f4780986fe7c0a41776d5"
+    url = "https://github.com/JuliaBinaryWrappers/libpng_jll.jl/releases/download/libpng-v1.6.58+0/libpng.v1.6.58.armv6l-linux-gnueabihf.tar.gz"
+[[libpng]]
+arch = "armv6l"
+call_abi = "eabihf"
+git-tree-sha1 = "ebda22a49f95311fcd2d8eaa04b633c604b19f6e"
+libc = "musl"
+os = "linux"
+
+    [[libpng.download]]
+    sha256 = "9597fe1e4c5657981f0aabe8fef22211c8c8fdebac92947c8238707fbac4b82e"
+    url = "https://github.com/JuliaBinaryWrappers/libpng_jll.jl/releases/download/libpng-v1.6.58+0/libpng.v1.6.58.armv6l-linux-musleabihf.tar.gz"
+[[libpng]]
+arch = "armv7l"
+call_abi = "eabihf"
+git-tree-sha1 = "6b0375ee23162677e7dd481cb2cf73a29582049b"
+libc = "glibc"
+os = "linux"
+
+    [[libpng.download]]
+    sha256 = "0892d5e974572ec7960ca609674435f9a8872e5627817a5ad905af0236576c7b"
+    url = "https://github.com/JuliaBinaryWrappers/libpng_jll.jl/releases/download/libpng-v1.6.58+0/libpng.v1.6.58.armv7l-linux-gnueabihf.tar.gz"
+[[libpng]]
+arch = "armv7l"
+call_abi = "eabihf"
+git-tree-sha1 = "d85b1cc0a9c2c272c5224270e57c923980c750ba"
+libc = "musl"
+os = "linux"
+
+    [[libpng.download]]
+    sha256 = "00b027008cbd77de19009db015718b8996ea2d5f8afe847ec77fba29bb2e7793"
+    url = "https://github.com/JuliaBinaryWrappers/libpng_jll.jl/releases/download/libpng-v1.6.58+0/libpng.v1.6.58.armv7l-linux-musleabihf.tar.gz"
+[[libpng]]
+arch = "i686"
+git-tree-sha1 = "c7d93f1ce8615463e513c58d9081bb70e023f912"
+libc = "glibc"
+os = "linux"
+
+    [[libpng.download]]
+    sha256 = "f288fea5d6875251c05dad421b981a4ce5f4156a0f25258ea43aada02dbe6497"
+    url = "https://github.com/JuliaBinaryWrappers/libpng_jll.jl/releases/download/libpng-v1.6.58+0/libpng.v1.6.58.i686-linux-gnu.tar.gz"
+[[libpng]]
+arch = "i686"
+git-tree-sha1 = "a34a410aa0b9d082e3ba7b7cd4b4a3e1c7b6f33d"
+libc = "musl"
+os = "linux"
+
+    [[libpng.download]]
+    sha256 = "cbd14d9d3d81ce02a390b47523c373267341e36342e7805ddc05544e85224af7"
+    url = "https://github.com/JuliaBinaryWrappers/libpng_jll.jl/releases/download/libpng-v1.6.58+0/libpng.v1.6.58.i686-linux-musl.tar.gz"
+[[libpng]]
+arch = "i686"
+git-tree-sha1 = "f26e5fe73d2509b0e704b0e2818b9002f2a45a12"
+os = "windows"
+
+    [[libpng.download]]
+    sha256 = "0e93029b38f7faa5ec3760beee982c4c7b5f570a8b04f385678a8847bcc1afd2"
+    url = "https://github.com/JuliaBinaryWrappers/libpng_jll.jl/releases/download/libpng-v1.6.58+0/libpng.v1.6.58.i686-w64-mingw32.tar.gz"
+[[libpng]]
+arch = "powerpc64le"
+git-tree-sha1 = "9c411b40eee993eb65217083c5c113e698bea84a"
+libc = "glibc"
+os = "linux"
+
+    [[libpng.download]]
+    sha256 = "02eefe0a4683ef70a9d1ac8586afc52f39c8b9feacd078b898983401153d1eb6"
+    url = "https://github.com/JuliaBinaryWrappers/libpng_jll.jl/releases/download/libpng-v1.6.58+0/libpng.v1.6.58.powerpc64le-linux-gnu.tar.gz"
+[[libpng]]
+arch = "riscv64"
+git-tree-sha1 = "283ad386140e215e12910625ed25d05cd6341388"
+libc = "glibc"
+os = "linux"
+
+    [[libpng.download]]
+    sha256 = "1e76fb1bc6079024df0d9e8cebb6d0be15daf01be537b15cfb5e5f68233cc257"
+    url = "https://github.com/JuliaBinaryWrappers/libpng_jll.jl/releases/download/libpng-v1.6.58+0/libpng.v1.6.58.riscv64-linux-gnu.tar.gz"
+[[libpng]]
+arch = "x86_64"
+git-tree-sha1 = "ad4c8309e3fb2b0e0109d3d15ad092c066688e3c"
+os = "macos"
+
+    [[libpng.download]]
+    sha256 = "c1fcffc1c7fc9dab89d7c4590cb1186961464c825cd04918f05144d759e195e9"
+    url = "https://github.com/JuliaBinaryWrappers/libpng_jll.jl/releases/download/libpng-v1.6.58+0/libpng.v1.6.58.x86_64-apple-darwin.tar.gz"
+[[libpng]]
+arch = "x86_64"
+git-tree-sha1 = "39e01e7ef8081eb70f4f0c29407b8251fa96c46f"
+libc = "glibc"
+os = "linux"
+
+    [[libpng.download]]
+    sha256 = "5a11e19c559cb85ba91a88ff08f795092f7908d185508f006448dae541beb359"
+    url = "https://github.com/JuliaBinaryWrappers/libpng_jll.jl/releases/download/libpng-v1.6.58+0/libpng.v1.6.58.x86_64-linux-gnu.tar.gz"
+[[libpng]]
+arch = "x86_64"
+git-tree-sha1 = "05326df671d3229f3dc45c7fbd199681201f9791"
+libc = "musl"
+os = "linux"
+
+    [[libpng.download]]
+    sha256 = "38f767c5b8f9ddaae2e48ad048ee8dcb00fb717b0dd6d6fc3d723e140acf401f"
+    url = "https://github.com/JuliaBinaryWrappers/libpng_jll.jl/releases/download/libpng-v1.6.58+0/libpng.v1.6.58.x86_64-linux-musl.tar.gz"
+[[libpng]]
+arch = "x86_64"
+git-tree-sha1 = "32c81d60b87198cd66973a71a9758e699ef1f3ef"
+os = "freebsd"
+
+    [[libpng.download]]
+    sha256 = "86c17be2975302650a6f84e2fa42b0ff35538784fad6515206aef45afa239cdc"
+    url = "https://github.com/JuliaBinaryWrappers/libpng_jll.jl/releases/download/libpng-v1.6.58+0/libpng.v1.6.58.x86_64-unknown-freebsd.tar.gz"
+[[libpng]]
+arch = "x86_64"
+git-tree-sha1 = "ae5ac2a7365fdf53936b94b639782eae17c6ff87"
+os = "windows"
+
+    [[libpng.download]]
+    sha256 = "0250aaa01a2bc54b8853d53997af28896b21ec7515995b8afd327c2236bff56d"
+    url = "https://github.com/JuliaBinaryWrappers/libpng_jll.jl/releases/download/libpng-v1.6.58+0/libpng.v1.6.58.x86_64-w64-mingw32.tar.gz"

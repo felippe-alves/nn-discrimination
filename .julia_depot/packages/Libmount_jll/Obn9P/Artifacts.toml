@@ -1,0 +1,112 @@
+[[Libmount]]
+arch = "aarch64"
+git-tree-sha1 = "40b7dcf0ba19f5e6c895e8bc595653e709e04afd"
+libc = "glibc"
+os = "linux"
+
+    [[Libmount.download]]
+    sha256 = "f33f663ef1a1965d8a19fab041f089df3451ac19fd8cbde230273f4e7d74b156"
+    url = "https://github.com/JuliaBinaryWrappers/Libmount_jll.jl/releases/download/Libmount-v2.42.0+0/Libmount.v2.42.0.aarch64-linux-gnu.tar.gz"
+[[Libmount]]
+arch = "aarch64"
+git-tree-sha1 = "493a56344563f56ce498a8f3701c4e3955759ceb"
+libc = "musl"
+os = "linux"
+
+    [[Libmount.download]]
+    sha256 = "66b19005b26d4f1637e0ba337e1a86a784c58143347485480ee9c7852aa650cd"
+    url = "https://github.com/JuliaBinaryWrappers/Libmount_jll.jl/releases/download/Libmount-v2.42.0+0/Libmount.v2.42.0.aarch64-linux-musl.tar.gz"
+[[Libmount]]
+arch = "armv6l"
+call_abi = "eabihf"
+git-tree-sha1 = "5d764877ef85fc4a5898fbd6dda5f0e4d9474b7f"
+libc = "glibc"
+os = "linux"
+
+    [[Libmount.download]]
+    sha256 = "0a2f96de00f4167e32b4130dda071b80d247bdd8540208fb212d1d62ff52fb4a"
+    url = "https://github.com/JuliaBinaryWrappers/Libmount_jll.jl/releases/download/Libmount-v2.42.0+0/Libmount.v2.42.0.armv6l-linux-gnueabihf.tar.gz"
+[[Libmount]]
+arch = "armv6l"
+call_abi = "eabihf"
+git-tree-sha1 = "fe28b46133d9bd0ef0c060a3438ef7e3cf0a70ae"
+libc = "musl"
+os = "linux"
+
+    [[Libmount.download]]
+    sha256 = "a39c90d7c733c646466ceab955c1dff4f2849cd1cc8e3c7d73dba053d7cc291b"
+    url = "https://github.com/JuliaBinaryWrappers/Libmount_jll.jl/releases/download/Libmount-v2.42.0+0/Libmount.v2.42.0.armv6l-linux-musleabihf.tar.gz"
+[[Libmount]]
+arch = "armv7l"
+call_abi = "eabihf"
+git-tree-sha1 = "c4db34a2863993ca22b5ea546e469423958dcfe4"
+libc = "glibc"
+os = "linux"
+
+    [[Libmount.download]]
+    sha256 = "b536f9783c7868c7709a5e9dedc56dd56598e2617608a207c9391d28cc20dd4c"
+    url = "https://github.com/JuliaBinaryWrappers/Libmount_jll.jl/releases/download/Libmount-v2.42.0+0/Libmount.v2.42.0.armv7l-linux-gnueabihf.tar.gz"
+[[Libmount]]
+arch = "armv7l"
+call_abi = "eabihf"
+git-tree-sha1 = "a29a1ec73d6db98f0f5e22a9d0e2ed7497c7ebdc"
+libc = "musl"
+os = "linux"
+
+    [[Libmount.download]]
+    sha256 = "0f2f648db38155c39024540cf6c43636b9f9b4895c91650a84c9ab5fe0001484"
+    url = "https://github.com/JuliaBinaryWrappers/Libmount_jll.jl/releases/download/Libmount-v2.42.0+0/Libmount.v2.42.0.armv7l-linux-musleabihf.tar.gz"
+[[Libmount]]
+arch = "i686"
+git-tree-sha1 = "23ebc8c4dd29645ff3d05d68ea46c3e84b3f136c"
+libc = "glibc"
+os = "linux"
+
+    [[Libmount.download]]
+    sha256 = "9f87a23d23f798cd47ebb16f557c5c2384452605b2631612e4578143520f6bd5"
+    url = "https://github.com/JuliaBinaryWrappers/Libmount_jll.jl/releases/download/Libmount-v2.42.0+0/Libmount.v2.42.0.i686-linux-gnu.tar.gz"
+[[Libmount]]
+arch = "i686"
+git-tree-sha1 = "f22d3aa34a85c57f44bd4af0d36c1809c2f6ab6b"
+libc = "musl"
+os = "linux"
+
+    [[Libmount.download]]
+    sha256 = "923f125866814a11d3fb37cb58f0601d397858d06aa748206dfeafbfcfd8d3d3"
+    url = "https://github.com/JuliaBinaryWrappers/Libmount_jll.jl/releases/download/Libmount-v2.42.0+0/Libmount.v2.42.0.i686-linux-musl.tar.gz"
+[[Libmount]]
+arch = "powerpc64le"
+git-tree-sha1 = "cf6223c5259f6d2836fee9c7302c9c707dc8acac"
+libc = "glibc"
+os = "linux"
+
+    [[Libmount.download]]
+    sha256 = "10d765445b61858fda2433f0b2a798f96e5758b42b3da3c23947fd98f9d9386f"
+    url = "https://github.com/JuliaBinaryWrappers/Libmount_jll.jl/releases/download/Libmount-v2.42.0+0/Libmount.v2.42.0.powerpc64le-linux-gnu.tar.gz"
+[[Libmount]]
+arch = "riscv64"
+git-tree-sha1 = "e891fd4202a09d0b33e3e121757417a357204428"
+libc = "glibc"
+os = "linux"
+
+    [[Libmount.download]]
+    sha256 = "7c8198b4f299384c392471a667f8f04c6bba54dbd72510be01872b77cfcc5e59"
+    url = "https://github.com/JuliaBinaryWrappers/Libmount_jll.jl/releases/download/Libmount-v2.42.0+0/Libmount.v2.42.0.riscv64-linux-gnu.tar.gz"
+[[Libmount]]
+arch = "x86_64"
+git-tree-sha1 = "336927c1465199d13e7eb42eb2716c60d41237fe"
+libc = "glibc"
+os = "linux"
+
+    [[Libmount.download]]
+    sha256 = "ab1f105f101e432b7e77b5ccbf3a0c4dcfba5b84ae23e1a1e0fa535dcae02658"
+    url = "https://github.com/JuliaBinaryWrappers/Libmount_jll.jl/releases/download/Libmount-v2.42.0+0/Libmount.v2.42.0.x86_64-linux-gnu.tar.gz"
+[[Libmount]]
+arch = "x86_64"
+git-tree-sha1 = "995e55b0ba8020b00b2e80992c9c7fbcd9c71683"
+libc = "musl"
+os = "linux"
+
+    [[Libmount.download]]
+    sha256 = "c074a42a3cba2221651e8d5e193e2b266d8defdeec1477536c96db91441a30d8"
+    url = "https://github.com/JuliaBinaryWrappers/Libmount_jll.jl/releases/download/Libmount-v2.42.0+0/Libmount.v2.42.0.x86_64-linux-musl.tar.gz"

@@ -1,0 +1,87 @@
+{
+  "directional_behavior": {
+    "comparable": [
+      {
+        "axis": "by_f_d",
+        "llm": "decreasing",
+        "metric": "r_w_mu",
+        "vector": "increasing"
+      },
+      {
+        "axis": "by_f_d",
+        "llm": "increasing",
+        "metric": "r_mu_c",
+        "vector": "decreasing"
+      },
+      {
+        "axis": "by_f_d",
+        "llm": "increasing",
+        "metric": "r_c_w",
+        "vector": "decreasing"
+      },
+      {
+        "axis": "by_d",
+        "llm": "increasing",
+        "metric": "r_w_mu",
+        "vector": "increasing"
+      },
+      {
+        "axis": "by_d",
+        "llm": "increasing",
+        "metric": "r_mu_c",
+        "vector": "increasing"
+      },
+      {
+        "axis": "by_d",
+        "llm": "increasing",
+        "metric": "r_c_w",
+        "vector": "decreasing"
+      }
+    ],
+    "label": "appeared",
+    "matches": [
+      {
+        "axis": "by_d",
+        "llm": "increasing",
+        "metric": "r_w_mu",
+        "vector": "increasing"
+      },
+      {
+        "axis": "by_d",
+        "llm": "increasing",
+        "metric": "r_mu_c",
+        "vector": "increasing"
+      }
+    ]
+  },
+  "llm_completed_points": 8,
+  "llm_manifest": "/Users/felippealves/Documents/GitHub/nn-discrimination-model-new/manifests/llm_text_benchmark.toml",
+  "llm_sqlite": "/Users/felippealves/Documents/GitHub/nn-discrimination-model-new/output/llm_text_benchmark.sqlite",
+  "llm_trends": {
+    "by_d": {
+      "r_c_w": "increasing",
+      "r_mu_c": "increasing",
+      "r_w_mu": "increasing"
+    },
+    "by_f_d": {
+      "r_c_w": "increasing",
+      "r_mu_c": "increasing",
+      "r_w_mu": "decreasing"
+    }
+  },
+  "vector_completed_points": 54,
+  "vector_manifest": "/Users/felippealves/Documents/GitHub/nn-discrimination-model-new/manifests/example_experiment.toml",
+  "vector_sqlite": "/Users/felippealves/Documents/GitHub/nn-discrimination-model-new/output/example.sqlite",
+  "vector_trends": {
+    "by_d": {
+      "r_c_w": "decreasing",
+      "r_mu_c": "increasing",
+      "r_w_mu": "increasing"
+    },
+    "by_f_d": {
+      "r_c_w": "decreasing",
+      "r_mu_c": "decreasing",
+      "r_w_mu": "increasing"
+    }
+  }
+}

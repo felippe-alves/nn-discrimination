@@ -1,0 +1,23 @@
+name = "HypertextLiteral"
+uuid = "ac1192a8-f4b3-4bfe-ba22-af5b92cd3ab2"
+authors = ["Clark C. Evans <cce@clarkevans.com>"]
+version = "1.0.0"
+
+[compat]
+julia = "1"
+Tricks = "0.1.6"
+
+[deps]
+Tricks = "410a4b4d-49e4-4fbc-ab6d-cb71b17b3775"
+
+[extras]
+Dates = "ade2ca70-3891-5945-98fb-dc099432e06a"
+Documenter = "e30172f5-a6a5-5a46-863b-614d45cd2de4"
+Faker = "0efc519c-db33-5916-ab87-703215c3906f"
+Hyperscript = "47d2ed2b-36de-50cf-bf87-49c2cf4b8b91"
+Logging = "56ddb016-857b-54e1-b83d-db4d58db5568"
+NarrativeTest = "9563631e-acd4-5dd8-bebb-4cf36518960d"
+Test = "8dfed614-e22c-5e08-85e1-65c5234f0b40"
+
+[targets]
+test = ["Dates", "Documenter", "Faker", "Hyperscript", "Logging", "NarrativeTest", "Test"]

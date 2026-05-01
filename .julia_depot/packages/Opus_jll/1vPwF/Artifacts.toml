@@ -1,0 +1,160 @@
+[[Opus]]
+arch = "aarch64"
+git-tree-sha1 = "e341acbb8e88a9c1226b540766fa9e1c12e860cf"
+os = "macos"
+
+    [[Opus.download]]
+    sha256 = "2ee64f6ed87e89e2fa7d5477b4bc84296b9bafa7fd91bcc95af27cc543769a4f"
+    url = "https://github.com/JuliaBinaryWrappers/Opus_jll.jl/releases/download/Opus-v1.6.1+0/Opus.v1.6.1.aarch64-apple-darwin.tar.gz"
+[[Opus]]
+arch = "aarch64"
+git-tree-sha1 = "c2316b4e97933e7de3752d21edc61ba81eb72d13"
+libc = "glibc"
+os = "linux"
+
+    [[Opus.download]]
+    sha256 = "9cb95ecc17beffaf565987d062981e7b036b694175a69216970ffea7d85a7034"
+    url = "https://github.com/JuliaBinaryWrappers/Opus_jll.jl/releases/download/Opus-v1.6.1+0/Opus.v1.6.1.aarch64-linux-gnu.tar.gz"
+[[Opus]]
+arch = "aarch64"
+git-tree-sha1 = "5ab9c1c7bf42386f998b76b6fee82abe98d5b962"
+libc = "musl"
+os = "linux"
+
+    [[Opus.download]]
+    sha256 = "6c7e6bcf2f36d1285fbfcb0c7595f59bf1e79a5fbeaec778dbed52e8b4a36ece"
+    url = "https://github.com/JuliaBinaryWrappers/Opus_jll.jl/releases/download/Opus-v1.6.1+0/Opus.v1.6.1.aarch64-linux-musl.tar.gz"
+[[Opus]]
+arch = "aarch64"
+git-tree-sha1 = "503ac7cf199b2bcf4647d46168d43e95027a5acf"
+os = "freebsd"
+
+    [[Opus.download]]
+    sha256 = "649f2f2dff07424b9dcc2a64c051551f6f24305c25a6af523417e68aefea3033"
+    url = "https://github.com/JuliaBinaryWrappers/Opus_jll.jl/releases/download/Opus-v1.6.1+0/Opus.v1.6.1.aarch64-unknown-freebsd.tar.gz"
+[[Opus]]
+arch = "armv6l"
+call_abi = "eabihf"
+git-tree-sha1 = "ac1980e476092b44f0bfc274dbdcd19180aa7530"
+libc = "glibc"
+os = "linux"
+
+    [[Opus.download]]
+    sha256 = "7ded5e6b0f38fc46c706a69a44baa0f26d6c17c5f21d83882f1cfe0d0e8004c1"
+    url = "https://github.com/JuliaBinaryWrappers/Opus_jll.jl/releases/download/Opus-v1.6.1+0/Opus.v1.6.1.armv6l-linux-gnueabihf.tar.gz"
+[[Opus]]
+arch = "armv6l"
+call_abi = "eabihf"
+git-tree-sha1 = "0d85b748bd79c1c7ea263406a2ff6798474e3bca"
+libc = "musl"
+os = "linux"
+
+    [[Opus.download]]
+    sha256 = "dfb6c8f374d3e95f69dfc060fccd66b2e5e7a05ae32e628a55b4a2bf9e1b1968"
+    url = "https://github.com/JuliaBinaryWrappers/Opus_jll.jl/releases/download/Opus-v1.6.1+0/Opus.v1.6.1.armv6l-linux-musleabihf.tar.gz"
+[[Opus]]
+arch = "armv7l"
+call_abi = "eabihf"
+git-tree-sha1 = "72f9058802c3069fc43e6e95539b34951f810973"
+libc = "glibc"
+os = "linux"
+
+    [[Opus.download]]
+    sha256 = "b1be6573981400e55e971453ec2a8b0233ca0d61c086a43549cb06f388d01209"
+    url = "https://github.com/JuliaBinaryWrappers/Opus_jll.jl/releases/download/Opus-v1.6.1+0/Opus.v1.6.1.armv7l-linux-gnueabihf.tar.gz"
+[[Opus]]
+arch = "armv7l"
+call_abi = "eabihf"
+git-tree-sha1 = "8f5b0400035cd43aceffedc7d2f9f6ca5d2cda22"
+libc = "musl"
+os = "linux"
+
+    [[Opus.download]]
+    sha256 = "a745d963769c75bd4ad392b92361c93e354faacb5631527987766eec7ceb4741"
+    url = "https://github.com/JuliaBinaryWrappers/Opus_jll.jl/releases/download/Opus-v1.6.1+0/Opus.v1.6.1.armv7l-linux-musleabihf.tar.gz"
+[[Opus]]
+arch = "i686"
+git-tree-sha1 = "b556fd7f936feda817232443b028179e81db9a7e"
+libc = "glibc"
+os = "linux"
+
+    [[Opus.download]]
+    sha256 = "f04668941b8ac0a4a1bad82bfd17b47f745bc92b4d6d158d783ec5b2c3b2ba95"
+    url = "https://github.com/JuliaBinaryWrappers/Opus_jll.jl/releases/download/Opus-v1.6.1+0/Opus.v1.6.1.i686-linux-gnu.tar.gz"
+[[Opus]]
+arch = "i686"
+git-tree-sha1 = "d001c542cb4c45b8dd02fe290d0ac0033c8dbced"
+libc = "musl"
+os = "linux"
+
+    [[Opus.download]]
+    sha256 = "ccf38d15228aefa0ff1c150592b3b3277d4ff276c02099054d54192173889f96"
+    url = "https://github.com/JuliaBinaryWrappers/Opus_jll.jl/releases/download/Opus-v1.6.1+0/Opus.v1.6.1.i686-linux-musl.tar.gz"
+[[Opus]]
+arch = "i686"
+git-tree-sha1 = "f6f439a524db89bb0cd491dce6c8348ec1243b6a"
+os = "windows"
+
+    [[Opus.download]]
+    sha256 = "5e56ff8165cf5e2a0517a5ea0e482478167b2f6f72af2471cf2889e48ac03551"
+    url = "https://github.com/JuliaBinaryWrappers/Opus_jll.jl/releases/download/Opus-v1.6.1+0/Opus.v1.6.1.i686-w64-mingw32.tar.gz"
+[[Opus]]
+arch = "powerpc64le"
+git-tree-sha1 = "24b342ce5907b5fed2d17545f95f7a0e5d9668ad"
+libc = "glibc"
+os = "linux"
+
+    [[Opus.download]]
+    sha256 = "d385cbe83bbeaeee2b5ab8d61de758262d72f66a1b3c223f9f81061d5796662d"
+    url = "https://github.com/JuliaBinaryWrappers/Opus_jll.jl/releases/download/Opus-v1.6.1+0/Opus.v1.6.1.powerpc64le-linux-gnu.tar.gz"
+[[Opus]]
+arch = "riscv64"
+git-tree-sha1 = "8d67463e69d71929089cd059e461562c2bce2708"
+libc = "glibc"
+os = "linux"
+
+    [[Opus.download]]
+    sha256 = "fe72139d2eb33f843b5ab22b15040e5cc7bfe36db7fcf47660f6290e2e7b1b7c"
+    url = "https://github.com/JuliaBinaryWrappers/Opus_jll.jl/releases/download/Opus-v1.6.1+0/Opus.v1.6.1.riscv64-linux-gnu.tar.gz"
+[[Opus]]
+arch = "x86_64"
+git-tree-sha1 = "805a5984e3c1523f9ac960053a2aa2da7ac831f8"
+os = "macos"
+
+    [[Opus.download]]
+    sha256 = "ac9fc2ad5e6201a6d66beecbc6b433b8327988dc58ee676f7892b82647e76201"
+    url = "https://github.com/JuliaBinaryWrappers/Opus_jll.jl/releases/download/Opus-v1.6.1+0/Opus.v1.6.1.x86_64-apple-darwin.tar.gz"
+[[Opus]]
+arch = "x86_64"
+git-tree-sha1 = "adcbcd98cea285a4c8ea810382205225d4fa3900"
+libc = "glibc"
+os = "linux"
+
+    [[Opus.download]]
+    sha256 = "28f8df77585a62d569c27c22c261ae1b485bb93b856157c6e73ad0dd77b361cb"
+    url = "https://github.com/JuliaBinaryWrappers/Opus_jll.jl/releases/download/Opus-v1.6.1+0/Opus.v1.6.1.x86_64-linux-gnu.tar.gz"
+[[Opus]]
+arch = "x86_64"
+git-tree-sha1 = "9022cdeb5b66437bec3b756b67a464bff4120434"
+libc = "musl"
+os = "linux"
+
+    [[Opus.download]]
+    sha256 = "0096f8416c873deca7a59fb0de18713b5174438de12c22bde81fbf337d54615f"
+    url = "https://github.com/JuliaBinaryWrappers/Opus_jll.jl/releases/download/Opus-v1.6.1+0/Opus.v1.6.1.x86_64-linux-musl.tar.gz"
+[[Opus]]
+arch = "x86_64"
+git-tree-sha1 = "b3f5e59b0cdc5541b80e5fc5155d6ee1281d8a82"
+os = "freebsd"
+
+    [[Opus.download]]
+    sha256 = "9c7d28d39e08ca7aa0b3efae12b336a48857ff40df3367df141befddcd39ab5c"
+    url = "https://github.com/JuliaBinaryWrappers/Opus_jll.jl/releases/download/Opus-v1.6.1+0/Opus.v1.6.1.x86_64-unknown-freebsd.tar.gz"
+[[Opus]]
+arch = "x86_64"
+git-tree-sha1 = "8dec8a5ff902b14703f108f1355db28e303c260d"
+os = "windows"
+
+    [[Opus.download]]
+    sha256 = "b89669eb013dfdfdb473b533c2be786a9583e43d8e6a8346cd8c92d239063824"
+    url = "https://github.com/JuliaBinaryWrappers/Opus_jll.jl/releases/download/Opus-v1.6.1+0/Opus.v1.6.1.x86_64-w64-mingw32.tar.gz"

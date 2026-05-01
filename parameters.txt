@@ -1,0 +1,24 @@
+Basicamente, estou usando os seguintes parâmetros:
+
+model = Model(
+num_inputs=10,
+num_agents=300,
+num_agents_A=150,  # sempre defino num_agents_A = num_agents_B = num_agents / 2
+num_discriminators=150,  # vario de 0 até num_agents / 2, já que se aplica tanto para A quanto para B
+num_issues=100,  # poucos issues: num_issues = 5. Muitos issues: num_issues = 100
+intensity_discrimination=0,  # vario de -1 até 1
+c0=1,  # fixo
+v0=1,  # fixo
+m0=0,  # fixo, m0 é a média da desconfiança inicial
+num_steps=200,  # fixo
+config=5  # seleciono cada configuração de viés.
+)
+
+O diagrama de fases é construído da seguinte forma: cada ponto é dado em função da fração de discriminadores f_d (de 0 a 1) e da intensidade do campo d (de -1 a 1). Em cada ponto, calculo as correlações e o balanço social (as funções estão no arquivo .py). Além disso, o diagrama depende da configuração de bias escolhida (config = 1,.., 6) e do \alpha = num_inputs / num_issues. No caso, eu mudo apenas o num_issues, pois aumentar a dimensão do perceptron torna o código muito custoso.
+
+Configurações possíveis:
+
+1. Consensus: m0 < 0 e d = 0 (não tem no diagrama pois uso sempre m0 = 0)
+2. Polarização: m0 = 0 e d = 0
+3. Discriminação: m0 = 0 d > 0
+4. Frustração: m0 = 0 d < 0

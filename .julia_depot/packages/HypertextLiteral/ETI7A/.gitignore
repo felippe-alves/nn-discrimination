@@ -1,0 +1,7 @@
+*.jl.cov
+*.jl.*.cov
+*.jl.mem
+*.swp
+*.bak
+test/Manifest.toml
+.DS_Store

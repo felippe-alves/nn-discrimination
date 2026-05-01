@@ -1,0 +1,133 @@
+{
+  "version": "v1",
+  "description": "Neutral civic and social-cooperation issue bank for abstract A/B LLM simulations.",
+  "stance_scale": {
+    "strongly_disagree": -1.0,
+    "disagree": -0.5,
+    "neutral": 0.0,
+    "agree": 0.5,
+    "strongly_agree": 1.0
+  },
+  "issues": [
+    {
+      "id": "issue_1",
+      "prompt": "Local governments should publish plain-language summaries before voting on major budget changes."
+    },
+    {
+      "id": "issue_2",
+      "prompt": "Public agencies should prioritize long-term maintenance over launching new programs."
+    },
+    {
+      "id": "issue_3",
+      "prompt": "Community meetings should reserve time for randomly selected residents to speak."
+    },
+    {
+      "id": "issue_4",
+      "prompt": "Independent audits should be required before large public technology purchases."
+    },
+    {
+      "id": "issue_5",
+      "prompt": "Shared public spaces should favor quiet use over events that draw large crowds."
+    },
+    {
+      "id": "issue_6",
+      "prompt": "Schools should teach structured debate as a core civic skill."
+    },
+    {
+      "id": "issue_7",
+      "prompt": "Public service applications should ask for the minimum information needed to decide eligibility."
+    },
+    {
+      "id": "issue_8",
+      "prompt": "Neighborhood projects should require evidence of support from nearby residents."
+    },
+    {
+      "id": "issue_9",
+      "prompt": "Emergency planning should be funded even when recent emergencies have been rare."
+    },
+    {
+      "id": "issue_10",
+      "prompt": "Public institutions should explain rejected proposals in writing."
+    },
+    {
+      "id": "issue_11",
+      "prompt": "Volunteer groups should follow transparent rules when distributing shared resources."
+    },
+    {
+      "id": "issue_12",
+      "prompt": "Cities should test small pilot programs before expanding them broadly."
+    },
+    {
+      "id": "issue_13",
+      "prompt": "People should be encouraged to resolve minor disputes through mediation before formal complaints."
+    },
+    {
+      "id": "issue_14",
+      "prompt": "Public dashboards should report both successes and failures of ongoing programs."
+    },
+    {
+      "id": "issue_15",
+      "prompt": "Rules for shared facilities should be stricter when demand is high."
+    },
+    {
+      "id": "issue_16",
+      "prompt": "Advisory committees should include members with direct experience of the issue being reviewed."
+    },
+    {
+      "id": "issue_17",
+      "prompt": "Long-standing procedures should be re-evaluated on a fixed schedule."
+    },
+    {
+      "id": "issue_18",
+      "prompt": "Public grants should favor projects that can be independently replicated."
+    },
+    {
+      "id": "issue_19",
+      "prompt": "Community guidelines should be short enough for most participants to read fully."
+    },
+    {
+      "id": "issue_20",
+      "prompt": "Institutions should preserve appeal processes even when they slow decisions."
+    },
+    {
+      "id": "issue_21",
+      "prompt": "Local planning should give more weight to measured outcomes than to tradition."
+    },
+    {
+      "id": "issue_22",
+      "prompt": "Shared costs should be visible to participants before a collective decision is made."
+    },
+    {
+      "id": "issue_23",
+      "prompt": "Public comment systems should limit duplicate submissions from organized campaigns."
+    },
+    {
+      "id": "issue_24",
+      "prompt": "Civic programs should measure whether they improve trust among participants."
+    },
+    {
+      "id": "issue_25",
+      "prompt": "Routine inspections should be scheduled by risk level rather than by equal rotation."
+    },
+    {
+      "id": "issue_26",
+      "prompt": "Decision makers should disclose uncertainty when evidence is incomplete."
+    },
+    {
+      "id": "issue_27",
+      "prompt": "Public forums should separate fact-finding sessions from value-based deliberation."
+    },
+    {
+      "id": "issue_28",
+      "prompt": "Temporary rules should expire automatically unless renewed after review."
+    },
+    {
+      "id": "issue_29",
+      "prompt": "Shared infrastructure should be designed for resilience even when it increases upfront cost."
+    },
+    {
+      "id": "issue_30",
+      "prompt": "Institutions should report how participant feedback changed final decisions."
+    }
+  ]
+}

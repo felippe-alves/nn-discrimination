@@ -1,0 +1,39 @@
+manifest_version = 1
+
+[experiment]
+name = "example-phase-diagram"
+description = "Small manifest for validating the Julia experiment runner."
+sqlite_path = "../output/example.sqlite"
+notes = "Expands a 3x3 grid over d and f_d with two repetitions."
+
+[model]
+num_inputs = 10
+num_agents = 20
+num_agents_A = 10
+num_issues = 5
+c0 = 1.0
+v0 = 1.0
+m0 = 0.0
+num_steps = 4
+
+[sweep]
+configs = [1, 3, 5]
+num_issues = [5, 10]
+
+[sweep.intensity_discrimination]
+start = -0.5
+stop = 0.5
+count = 3
+
+[sweep.f_d]
+start = 0.0
+stop = 1.0
+count = 3
+
+[runtime]
+repetitions = 2
+base_seed = 42
+parallelism = "auto"
+chunk_size = 2
+store_frustration = true
+fatal_threshold = 0

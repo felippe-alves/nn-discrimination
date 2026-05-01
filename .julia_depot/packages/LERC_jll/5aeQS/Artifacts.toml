@@ -1,0 +1,174 @@
+[[LERC]]
+arch = "aarch64"
+git-tree-sha1 = "fc8f1a78a42dbc427cd01ecfb29bb0b4a2489a6a"
+os = "macos"
+
+    [[LERC.download]]
+    sha256 = "666183df3ee6f3e54300146d33384cf4e7165a19ac2933939cb764a1b7f2fcf6"
+    url = "https://github.com/JuliaBinaryWrappers/LERC_jll.jl/releases/download/LERC-v4.1.0+0/LERC.v4.1.0.aarch64-apple-darwin.tar.gz"
+[[LERC]]
+arch = "aarch64"
+cxxstring_abi = "cxx11"
+git-tree-sha1 = "a69f2264a655ea48c5e69cfe97693b7a11dc2aeb"
+libc = "glibc"
+os = "linux"
+
+    [[LERC.download]]
+    sha256 = "ccf76420c15b7c2a16a516a3686b98f40f700d7ffdfb93e7113f3cac056c7aa5"
+    url = "https://github.com/JuliaBinaryWrappers/LERC_jll.jl/releases/download/LERC-v4.1.0+0/LERC.v4.1.0.aarch64-linux-gnu-cxx11.tar.gz"
+[[LERC]]
+arch = "aarch64"
+cxxstring_abi = "cxx11"
+git-tree-sha1 = "13dc74cf667ff8fac8ede4518cabfafb149abe2b"
+libc = "musl"
+os = "linux"
+
+    [[LERC.download]]
+    sha256 = "e87c4a4172da7859d541c5ac44b0a32f325cda6aa6f53b9b16ead61cb1748dbe"
+    url = "https://github.com/JuliaBinaryWrappers/LERC_jll.jl/releases/download/LERC-v4.1.0+0/LERC.v4.1.0.aarch64-linux-musl-cxx11.tar.gz"
+[[LERC]]
+arch = "aarch64"
+git-tree-sha1 = "7fc7318c874955ead21f5db6877908e76c1155e4"
+os = "freebsd"
+
+    [[LERC.download]]
+    sha256 = "f4182a19be97d2b982b4d3179d6f8c359c9563e9761d703862f15a2c00a1c959"
+    url = "https://github.com/JuliaBinaryWrappers/LERC_jll.jl/releases/download/LERC-v4.1.0+0/LERC.v4.1.0.aarch64-unknown-freebsd.tar.gz"
+[[LERC]]
+arch = "armv6l"
+call_abi = "eabihf"
+cxxstring_abi = "cxx11"
+git-tree-sha1 = "52c2fa0538aa10eb2ca3ceb98f8cf1fd9e92d11a"
+libc = "glibc"
+os = "linux"
+
+    [[LERC.download]]
+    sha256 = "5562e88719576cd12d1a0684224abd9ad2f3273e87a712cf5863d9ce3ef5bfd5"
+    url = "https://github.com/JuliaBinaryWrappers/LERC_jll.jl/releases/download/LERC-v4.1.0+0/LERC.v4.1.0.armv6l-linux-gnueabihf-cxx11.tar.gz"
+[[LERC]]
+arch = "armv6l"
+call_abi = "eabihf"
+cxxstring_abi = "cxx11"
+git-tree-sha1 = "3d97c2b78e224ac2fd0d0d45c60fe7ec95da87fe"
+libc = "musl"
+os = "linux"
+
+    [[LERC.download]]
+    sha256 = "2d1dd8a09c0a9c12e4670359407130ed872ff9b64efffe166aafb998fc7aa14e"
+    url = "https://github.com/JuliaBinaryWrappers/LERC_jll.jl/releases/download/LERC-v4.1.0+0/LERC.v4.1.0.armv6l-linux-musleabihf-cxx11.tar.gz"
+[[LERC]]
+arch = "armv7l"
+call_abi = "eabihf"
+cxxstring_abi = "cxx11"
+git-tree-sha1 = "5ab75d969205b3d7519197768ac1eb8c22c56543"
+libc = "glibc"
+os = "linux"
+
+    [[LERC.download]]
+    sha256 = "e14ff2c9a58d6d5df3fdff8db2392af10531a5a81416de5d30a5da922699129a"
+    url = "https://github.com/JuliaBinaryWrappers/LERC_jll.jl/releases/download/LERC-v4.1.0+0/LERC.v4.1.0.armv7l-linux-gnueabihf-cxx11.tar.gz"
+[[LERC]]
+arch = "armv7l"
+call_abi = "eabihf"
+cxxstring_abi = "cxx11"
+git-tree-sha1 = "072e638562eba2a8875c6d0f85711b53f454ae7b"
+libc = "musl"
+os = "linux"
+
+    [[LERC.download]]
+    sha256 = "82e63a526502516f8ebba30a2bfb62eb51d1ec292207063013c5d25e8bdea37c"
+    url = "https://github.com/JuliaBinaryWrappers/LERC_jll.jl/releases/download/LERC-v4.1.0+0/LERC.v4.1.0.armv7l-linux-musleabihf-cxx11.tar.gz"
+[[LERC]]
+arch = "i686"
+cxxstring_abi = "cxx11"
+git-tree-sha1 = "dd2970b94f63ef63be50432d3ac9313b52953d58"
+libc = "glibc"
+os = "linux"
+
+    [[LERC.download]]
+    sha256 = "31f9f3ecd31e2679c8dc1db2be8de1589aa41b66f2977727c819525c52f39dc9"
+    url = "https://github.com/JuliaBinaryWrappers/LERC_jll.jl/releases/download/LERC-v4.1.0+0/LERC.v4.1.0.i686-linux-gnu-cxx11.tar.gz"
+[[LERC]]
+arch = "i686"
+cxxstring_abi = "cxx11"
+git-tree-sha1 = "abf1f54b3e07453a9007e05bb4a4f13df7523b22"
+libc = "musl"
+os = "linux"
+
+    [[LERC.download]]
+    sha256 = "c8a43086b84631a45914a42c858d9983255fdc979ae7c414be40ee9f0afbebd6"
+    url = "https://github.com/JuliaBinaryWrappers/LERC_jll.jl/releases/download/LERC-v4.1.0+0/LERC.v4.1.0.i686-linux-musl-cxx11.tar.gz"
+[[LERC]]
+arch = "i686"
+cxxstring_abi = "cxx11"
+git-tree-sha1 = "da7b717bb1ab67f405f50663847b02525cc0c585"
+os = "windows"
+
+    [[LERC.download]]
+    sha256 = "d35acecd3a94f57a5dd52b1f517ca949d0c2175ef1007f046a27823fba69db43"
+    url = "https://github.com/JuliaBinaryWrappers/LERC_jll.jl/releases/download/LERC-v4.1.0+0/LERC.v4.1.0.i686-w64-mingw32-cxx11.tar.gz"
+[[LERC]]
+arch = "powerpc64le"
+cxxstring_abi = "cxx11"
+git-tree-sha1 = "86b060ab8f5131fc4f1500e3a4a6385a97404767"
+libc = "glibc"
+os = "linux"
+
+    [[LERC.download]]
+    sha256 = "ab553d7be1367a826d2e66ac1e6dcea7eeeffbea0d3d9abea88e5f292a7024ad"
+    url = "https://github.com/JuliaBinaryWrappers/LERC_jll.jl/releases/download/LERC-v4.1.0+0/LERC.v4.1.0.powerpc64le-linux-gnu-cxx11.tar.gz"
+[[LERC]]
+arch = "riscv64"
+cxxstring_abi = "cxx11"
+git-tree-sha1 = "380889af3358ba8367104ec8976869958818e964"
+libc = "glibc"
+os = "linux"
+
+    [[LERC.download]]
+    sha256 = "cca5c91229b5a213a9216407b3968824c95ad5558a5dc4e61f4d6dcaf2a49945"
+    url = "https://github.com/JuliaBinaryWrappers/LERC_jll.jl/releases/download/LERC-v4.1.0+0/LERC.v4.1.0.riscv64-linux-gnu-cxx11.tar.gz"
+[[LERC]]
+arch = "x86_64"
+git-tree-sha1 = "0a29a25d421b0f36936eb78667a80b5d7222cb2c"
+os = "macos"
+
+    [[LERC.download]]
+    sha256 = "f1dcc04c4e8536c424d0831954d1d1167e72c3de904de156570f45dccb5ab8a6"
+    url = "https://github.com/JuliaBinaryWrappers/LERC_jll.jl/releases/download/LERC-v4.1.0+0/LERC.v4.1.0.x86_64-apple-darwin.tar.gz"
+[[LERC]]
+arch = "x86_64"
+cxxstring_abi = "cxx11"
+git-tree-sha1 = "5badc10b3c2f816dcd987e39da392f923ced3179"
+libc = "glibc"
+os = "linux"
+
+    [[LERC.download]]
+    sha256 = "fdeaba28a04c467bd07418c723a1e9e61cf231a5275e05dab49dd1b92958fcff"
+    url = "https://github.com/JuliaBinaryWrappers/LERC_jll.jl/releases/download/LERC-v4.1.0+0/LERC.v4.1.0.x86_64-linux-gnu-cxx11.tar.gz"
+[[LERC]]
+arch = "x86_64"
+cxxstring_abi = "cxx11"
+git-tree-sha1 = "1bf4d0beaa21116c33ba4d4cc773fc52454a7cd1"
+libc = "musl"
+os = "linux"
+
+    [[LERC.download]]
+    sha256 = "a8ffca2f0dc9b9e7e800ea1b0e058213d48265dbb1fb25da93d7b64ad475ffa9"
+    url = "https://github.com/JuliaBinaryWrappers/LERC_jll.jl/releases/download/LERC-v4.1.0+0/LERC.v4.1.0.x86_64-linux-musl-cxx11.tar.gz"
+[[LERC]]
+arch = "x86_64"
+git-tree-sha1 = "3d60c68d150ef30ae01cdc5185eb6f4fe5bc4875"
+os = "freebsd"
+
+    [[LERC.download]]
+    sha256 = "cea4d901a03fdabc6661c4c64ae43d24c418f821a8a268e556d5f6549692a01e"
+    url = "https://github.com/JuliaBinaryWrappers/LERC_jll.jl/releases/download/LERC-v4.1.0+0/LERC.v4.1.0.x86_64-unknown-freebsd.tar.gz"
+[[LERC]]
+arch = "x86_64"
+cxxstring_abi = "cxx11"
+git-tree-sha1 = "0c67114860a16133ea64eb2e6bad4c1f611b317a"
+os = "windows"
+
+    [[LERC.download]]
+    sha256 = "0abcc7af55118a703eb81c8cde96ab27daa5757252d7cdd0725f0cd5d8623e69"
+    url = "https://github.com/JuliaBinaryWrappers/LERC_jll.jl/releases/download/LERC-v4.1.0+0/LERC.v4.1.0.x86_64-w64-mingw32-cxx11.tar.gz"

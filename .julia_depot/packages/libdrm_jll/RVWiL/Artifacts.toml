@@ -1,0 +1,128 @@
+[[libdrm]]
+arch = "aarch64"
+git-tree-sha1 = "767b0e816247618659652f6b0d548f9d12cad45b"
+libc = "glibc"
+os = "linux"
+
+    [[libdrm.download]]
+    sha256 = "9ead622141344e0b18784b989a0083f9d3cb2bbee794a7c039b62535f25f22ea"
+    url = "https://github.com/JuliaBinaryWrappers/libdrm_jll.jl/releases/download/libdrm-v2.4.125+1/libdrm.v2.4.125.aarch64-linux-gnu.tar.gz"
+[[libdrm]]
+arch = "aarch64"
+git-tree-sha1 = "446023b7b4a6f441b066755d6730d29fcd4cbe8b"
+libc = "musl"
+os = "linux"
+
+    [[libdrm.download]]
+    sha256 = "ec809bc2349c817f0c7bd9b10ea381a84bbbb8c1477c050ff66d816fa3405903"
+    url = "https://github.com/JuliaBinaryWrappers/libdrm_jll.jl/releases/download/libdrm-v2.4.125+1/libdrm.v2.4.125.aarch64-linux-musl.tar.gz"
+[[libdrm]]
+arch = "aarch64"
+git-tree-sha1 = "92f1ea6019c7f5afebffabdb27f493ce897ed418"
+os = "freebsd"
+
+    [[libdrm.download]]
+    sha256 = "1f2c15006a491bc0c62164601896a1581eea432a83419eabfe3f2989b78908c0"
+    url = "https://github.com/JuliaBinaryWrappers/libdrm_jll.jl/releases/download/libdrm-v2.4.125+1/libdrm.v2.4.125.aarch64-unknown-freebsd.tar.gz"
+[[libdrm]]
+arch = "armv6l"
+call_abi = "eabihf"
+git-tree-sha1 = "a80d977373e8a4307e521b127a792d9208bf059b"
+libc = "glibc"
+os = "linux"
+
+    [[libdrm.download]]
+    sha256 = "18e64aec602bba71e32c8796ced1df7b4d46e63f108d29405e9139924a992a5a"
+    url = "https://github.com/JuliaBinaryWrappers/libdrm_jll.jl/releases/download/libdrm-v2.4.125+1/libdrm.v2.4.125.armv6l-linux-gnueabihf.tar.gz"
+[[libdrm]]
+arch = "armv6l"
+call_abi = "eabihf"
+git-tree-sha1 = "3a054536d81405e7c438eb7a65100124efe99114"
+libc = "musl"
+os = "linux"
+
+    [[libdrm.download]]
+    sha256 = "b42c209bb95628328b1cee5361962e835349ffb30a84f237e0c0bd511f48f960"
+    url = "https://github.com/JuliaBinaryWrappers/libdrm_jll.jl/releases/download/libdrm-v2.4.125+1/libdrm.v2.4.125.armv6l-linux-musleabihf.tar.gz"
+[[libdrm]]
+arch = "armv7l"
+call_abi = "eabihf"
+git-tree-sha1 = "fed3db4a31bce4dd23414b73151eac447e10807e"
+libc = "glibc"
+os = "linux"
+
+    [[libdrm.download]]
+    sha256 = "8ab6134d3c01ca48eb66d104380e4c810bba839b063de13e3d9fef6577c1c88c"
+    url = "https://github.com/JuliaBinaryWrappers/libdrm_jll.jl/releases/download/libdrm-v2.4.125+1/libdrm.v2.4.125.armv7l-linux-gnueabihf.tar.gz"
+[[libdrm]]
+arch = "armv7l"
+call_abi = "eabihf"
+git-tree-sha1 = "f73f496487445c4beddedb167eb6e3377df65a09"
+libc = "musl"
+os = "linux"
+
+    [[libdrm.download]]
+    sha256 = "d0d1a22193550a0038a1d23bbee4e1db9424bb545b2e6ffb0d92adce1adf0aca"
+    url = "https://github.com/JuliaBinaryWrappers/libdrm_jll.jl/releases/download/libdrm-v2.4.125+1/libdrm.v2.4.125.armv7l-linux-musleabihf.tar.gz"
+[[libdrm]]
+arch = "i686"
+git-tree-sha1 = "93e4c20663fe3986d8c19c4e6d0bc725bb9eb810"
+libc = "glibc"
+os = "linux"
+
+    [[libdrm.download]]
+    sha256 = "7bee7dfe41ba1385f1e1744a5c260327aebfcf43f1093ed1e1f4d219ff95d509"
+    url = "https://github.com/JuliaBinaryWrappers/libdrm_jll.jl/releases/download/libdrm-v2.4.125+1/libdrm.v2.4.125.i686-linux-gnu.tar.gz"
+[[libdrm]]
+arch = "i686"
+git-tree-sha1 = "30e3c19b118c90a376cbc2ed3c6375dce4bfc500"
+libc = "musl"
+os = "linux"
+
+    [[libdrm.download]]
+    sha256 = "b908ba4edd7df84358bb4ee368865cb564504d31bc20c21e03562842bc1a0a4d"
+    url = "https://github.com/JuliaBinaryWrappers/libdrm_jll.jl/releases/download/libdrm-v2.4.125+1/libdrm.v2.4.125.i686-linux-musl.tar.gz"
+[[libdrm]]
+arch = "powerpc64le"
+git-tree-sha1 = "a446c25a82e760976a7fc2914f8d7b72953a86e8"
+libc = "glibc"
+os = "linux"
+
+    [[libdrm.download]]
+    sha256 = "3b1066cf7ae5836a6f9f644cb5d1c006a4c83e1ae5d78ebc73584e266b35cf47"
+    url = "https://github.com/JuliaBinaryWrappers/libdrm_jll.jl/releases/download/libdrm-v2.4.125+1/libdrm.v2.4.125.powerpc64le-linux-gnu.tar.gz"
+[[libdrm]]
+arch = "riscv64"
+git-tree-sha1 = "5ee2852fed08023dd9fdc84591dfb635c005ca58"
+libc = "glibc"
+os = "linux"
+
+    [[libdrm.download]]
+    sha256 = "3706b13b7716585caf46ed4cb9b311bebe1f2cf16bdbdf163ecd5e924c5fdf93"
+    url = "https://github.com/JuliaBinaryWrappers/libdrm_jll.jl/releases/download/libdrm-v2.4.125+1/libdrm.v2.4.125.riscv64-linux-gnu.tar.gz"
+[[libdrm]]
+arch = "x86_64"
+git-tree-sha1 = "a34d5736fc3e815c04866e80a1de47c73bfb18ad"
+libc = "glibc"
+os = "linux"
+
+    [[libdrm.download]]
+    sha256 = "e755dd9006188af680569a9318d354eb1282b7c5be0cac002192f2601baa3d70"
+    url = "https://github.com/JuliaBinaryWrappers/libdrm_jll.jl/releases/download/libdrm-v2.4.125+1/libdrm.v2.4.125.x86_64-linux-gnu.tar.gz"
+[[libdrm]]
+arch = "x86_64"
+git-tree-sha1 = "45018921fb82e343c7dde54f8d8af04e4106d1c4"
+libc = "musl"
+os = "linux"
+
+    [[libdrm.download]]
+    sha256 = "5d70688e15a2fadc48736bfd9850b22ad2bc9da7cd30207b363a72fa6895e6b2"
+    url = "https://github.com/JuliaBinaryWrappers/libdrm_jll.jl/releases/download/libdrm-v2.4.125+1/libdrm.v2.4.125.x86_64-linux-musl.tar.gz"
+[[libdrm]]
+arch = "x86_64"
+git-tree-sha1 = "48eb66ef3ecc0822fd37a041227785fe7379e02b"
+os = "freebsd"
+
+    [[libdrm.download]]
+    sha256 = "b0eff7b198fd35e107484e125319f3ee9b315445c0161cdc55c540425e259f28"
+    url = "https://github.com/JuliaBinaryWrappers/libdrm_jll.jl/releases/download/libdrm-v2.4.125+1/libdrm.v2.4.125.x86_64-unknown-freebsd.tar.gz"

@@ -1,0 +1,160 @@
+[[Glib]]
+arch = "aarch64"
+git-tree-sha1 = "d3c452363ecbfffb1b5e29644395f7016c0ec781"
+os = "macos"
+
+    [[Glib.download]]
+    sha256 = "84f15423accedd4b8d95fc144deb2cdaff929d7e2bd28de622d025da92f7df2a"
+    url = "https://github.com/JuliaBinaryWrappers/Glib_jll.jl/releases/download/Glib-v2.86.3+0/Glib.v2.86.3.aarch64-apple-darwin.tar.gz"
+[[Glib]]
+arch = "aarch64"
+git-tree-sha1 = "21c5f61bfb4beee396af856e4b962089146cbc68"
+libc = "glibc"
+os = "linux"
+
+    [[Glib.download]]
+    sha256 = "2ec92886f4eafd7f5e836a05fb6780a78217919a7472cbadaac3378be1757160"
+    url = "https://github.com/JuliaBinaryWrappers/Glib_jll.jl/releases/download/Glib-v2.86.3+0/Glib.v2.86.3.aarch64-linux-gnu.tar.gz"
+[[Glib]]
+arch = "aarch64"
+git-tree-sha1 = "0284afde08609a44972138f657a6a2e6fcfc7dc8"
+libc = "musl"
+os = "linux"
+
+    [[Glib.download]]
+    sha256 = "7817fb466820fc064b64f26a145d45c37064a17de199d533d79be3b7516570f0"
+    url = "https://github.com/JuliaBinaryWrappers/Glib_jll.jl/releases/download/Glib-v2.86.3+0/Glib.v2.86.3.aarch64-linux-musl.tar.gz"
+[[Glib]]
+arch = "aarch64"
+git-tree-sha1 = "0293a93c4c8654414c4e2fe220d056b5cfb49354"
+os = "freebsd"
+
+    [[Glib.download]]
+    sha256 = "82ee9f6ce6003e0ee938c333def67a71bba296a56204db8f40433f6f000a994a"
+    url = "https://github.com/JuliaBinaryWrappers/Glib_jll.jl/releases/download/Glib-v2.86.3+0/Glib.v2.86.3.aarch64-unknown-freebsd.tar.gz"
+[[Glib]]
+arch = "armv6l"
+call_abi = "eabihf"
+git-tree-sha1 = "7e9c13f751c227ef3ad29eb2aea7a1cdfa4cc797"
+libc = "glibc"
+os = "linux"
+
+    [[Glib.download]]
+    sha256 = "0a3d7e9ebf03e25b3705d2f38c79be7f18aa6918fbe57fb00536f29e4d17b39c"
+    url = "https://github.com/JuliaBinaryWrappers/Glib_jll.jl/releases/download/Glib-v2.86.3+0/Glib.v2.86.3.armv6l-linux-gnueabihf.tar.gz"
+[[Glib]]
+arch = "armv6l"
+call_abi = "eabihf"
+git-tree-sha1 = "7a8ae1d241ae04dc6489a0b9e108c47ae94de130"
+libc = "musl"
+os = "linux"
+
+    [[Glib.download]]
+    sha256 = "97e6855c31a82ecad82734c5cdb35a03ea7e8c927710dfa402e538e2354622f0"
+    url = "https://github.com/JuliaBinaryWrappers/Glib_jll.jl/releases/download/Glib-v2.86.3+0/Glib.v2.86.3.armv6l-linux-musleabihf.tar.gz"
+[[Glib]]
+arch = "armv7l"
+call_abi = "eabihf"
+git-tree-sha1 = "34577226a44669c7a271f67af10822f16a924971"
+libc = "glibc"
+os = "linux"
+
+    [[Glib.download]]
+    sha256 = "eac2ea09f0a3c24476ca69f2905ea3a83977d5ec34cac7d1ff2a8f5fc69b2c7d"
+    url = "https://github.com/JuliaBinaryWrappers/Glib_jll.jl/releases/download/Glib-v2.86.3+0/Glib.v2.86.3.armv7l-linux-gnueabihf.tar.gz"
+[[Glib]]
+arch = "armv7l"
+call_abi = "eabihf"
+git-tree-sha1 = "602d43d2d80e629b091b7ccb55c67b48f311fab9"
+libc = "musl"
+os = "linux"
+
+    [[Glib.download]]
+    sha256 = "22cf21775ad0ae46da3176bb31d5d0ddc9cd1f6f1b20eee3e3be3b1392f4a644"
+    url = "https://github.com/JuliaBinaryWrappers/Glib_jll.jl/releases/download/Glib-v2.86.3+0/Glib.v2.86.3.armv7l-linux-musleabihf.tar.gz"
+[[Glib]]
+arch = "i686"
+git-tree-sha1 = "3d99bf9df4b879bc52e7ca35276decac9f48bdfe"
+libc = "glibc"
+os = "linux"
+
+    [[Glib.download]]
+    sha256 = "08679f364e5ff7cba7bb3a492098f5d579f89791a2f02fba4457e012590198a5"
+    url = "https://github.com/JuliaBinaryWrappers/Glib_jll.jl/releases/download/Glib-v2.86.3+0/Glib.v2.86.3.i686-linux-gnu.tar.gz"
+[[Glib]]
+arch = "i686"
+git-tree-sha1 = "d78650dffb2c10d2c19cc202c0d3859ddb74c85c"
+libc = "musl"
+os = "linux"
+
+    [[Glib.download]]
+    sha256 = "b863b5af59fcfb2e6523fe22285ebff50f76d047e969cafef0c42a77e51cac53"
+    url = "https://github.com/JuliaBinaryWrappers/Glib_jll.jl/releases/download/Glib-v2.86.3+0/Glib.v2.86.3.i686-linux-musl.tar.gz"
+[[Glib]]
+arch = "i686"
+git-tree-sha1 = "7d97df54ec468b8120fbf6086b383952279072f0"
+os = "windows"
+
+    [[Glib.download]]
+    sha256 = "a0fd9c645455f7374cffebb699b0d32b2b84604eadb76ffb82382656122e6132"
+    url = "https://github.com/JuliaBinaryWrappers/Glib_jll.jl/releases/download/Glib-v2.86.3+0/Glib.v2.86.3.i686-w64-mingw32.tar.gz"
+[[Glib]]
+arch = "powerpc64le"
+git-tree-sha1 = "36cf7a032e69f2f6569234bf1819c1646fdf1ee1"
+libc = "glibc"
+os = "linux"
+
+    [[Glib.download]]
+    sha256 = "c3066e20de2fa6daedd4d0e6113102c307ad2f70ecce576408ce43626ae7ddb5"
+    url = "https://github.com/JuliaBinaryWrappers/Glib_jll.jl/releases/download/Glib-v2.86.3+0/Glib.v2.86.3.powerpc64le-linux-gnu.tar.gz"
+[[Glib]]
+arch = "riscv64"
+git-tree-sha1 = "ca0d01776f35542b047261d7392aea7a6770e69e"
+libc = "glibc"
+os = "linux"
+
+    [[Glib.download]]
+    sha256 = "f2b047bd1cf7b28be989af4000d75493445441d54e24cb113442dabcac21207a"
+    url = "https://github.com/JuliaBinaryWrappers/Glib_jll.jl/releases/download/Glib-v2.86.3+0/Glib.v2.86.3.riscv64-linux-gnu.tar.gz"
+[[Glib]]
+arch = "x86_64"
+git-tree-sha1 = "e5a28c85bd137cf3516313d2241874bbae9459ac"
+os = "macos"
+
+    [[Glib.download]]
+    sha256 = "c907dfe343056087c765f62c87c9e533d74be21358f0dada8e986f3aaa5cd0eb"
+    url = "https://github.com/JuliaBinaryWrappers/Glib_jll.jl/releases/download/Glib-v2.86.3+0/Glib.v2.86.3.x86_64-apple-darwin.tar.gz"
+[[Glib]]
+arch = "x86_64"
+git-tree-sha1 = "654863f618f22eeb74ce2d1b4996666e65e596e4"
+libc = "glibc"
+os = "linux"
+
+    [[Glib.download]]
+    sha256 = "1b8332ffb7681f39e9317f5fd94161487a9d9ebf2a6cab0650ef4ad6a5aab349"
+    url = "https://github.com/JuliaBinaryWrappers/Glib_jll.jl/releases/download/Glib-v2.86.3+0/Glib.v2.86.3.x86_64-linux-gnu.tar.gz"
+[[Glib]]
+arch = "x86_64"
+git-tree-sha1 = "e44409031d712adacfecb1348dbedda211606b31"
+libc = "musl"
+os = "linux"
+
+    [[Glib.download]]
+    sha256 = "b8662803226616457d5b8e070266302f0528da3844b559cbb0da87ca790599fe"
+    url = "https://github.com/JuliaBinaryWrappers/Glib_jll.jl/releases/download/Glib-v2.86.3+0/Glib.v2.86.3.x86_64-linux-musl.tar.gz"
+[[Glib]]
+arch = "x86_64"
+git-tree-sha1 = "cb4e7de1fbf11234a6d4277bc7a6c747f5b8b76a"
+os = "freebsd"
+
+    [[Glib.download]]
+    sha256 = "ed31d4c9b8537f0d1724b0db7600db3631890b8cf7776d4123cdc7466a486a84"
+    url = "https://github.com/JuliaBinaryWrappers/Glib_jll.jl/releases/download/Glib-v2.86.3+0/Glib.v2.86.3.x86_64-unknown-freebsd.tar.gz"
+[[Glib]]
+arch = "x86_64"
+git-tree-sha1 = "a155d84614ae0a3fe75f0114904ba7d7ec8cf9a5"
+os = "windows"
+
+    [[Glib.download]]
+    sha256 = "d1e9239ffcb18fd1bc5e5a765244fd8cbd52454ecb9baaa8fc1b1087c33c6ad6"
+    url = "https://github.com/JuliaBinaryWrappers/Glib_jll.jl/releases/download/Glib-v2.86.3+0/Glib.v2.86.3.x86_64-w64-mingw32.tar.gz"
