@@ -32,8 +32,6 @@ def test_ideology_response_validation_and_scoring() -> None:
                     "agent_id": aid,
                     "question_id": q.question_id,
                     "stance_label": "support",
-                    "confidence_label": "medium",
-                    "rationale_tag": "values",
                 }
             )
     validate_ideology_responses(responses, question_bank=bank, likert_width=7, agent_ids=[1, 2])

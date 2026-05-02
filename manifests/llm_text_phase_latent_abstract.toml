@@ -13,7 +13,7 @@ interaction_steps = 4
 memory_window = 6
 
 [sweep]
-configs = [1]
+configs = [5]
 num_issues = 4
 
 [[sweep.points]]
@@ -45,9 +45,6 @@ response_format_version = "text-v2"
 bank_path = "../data/llm_issues_balanced_v1.json"
 bank_version = "balanced-v1"
 likert_profile = 7
-
-[discrimination]
-group_salience_label = "moderate"
 
 [ideology_questionnaire]
 mode = "post_run"

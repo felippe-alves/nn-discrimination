@@ -227,10 +227,12 @@ def render_summary(db: LLMSimDatabase, manifest: LLMSimManifest) -> str:
                    SUM(CASE WHEN r.status='failed' THEN 1 ELSE 0 END) AS failed_runs,
                    AVG(m.r_w_mu) AS r_w_mu_mean,
                    AVG(m.r_mu_c) AS r_mu_c_mean,
-                   AVG(m.r_c_w) AS r_c_w_mean
+                   AVG(m.r_c_w) AS r_c_w_mean,
+                   AVG(CASE WHEN qc.payload_json IS NULL THEN NULL ELSE json_extract(qc.payload_json, '$.compliance_ratio') END) AS compliance_mean
             FROM points p
             JOIN runs r ON r.point_id = p.id
             LEFT JOIN run_metrics m ON m.run_id = r.id
+            LEFT JOIN questionnaires qc ON qc.run_id = r.id AND qc.questionnaire_type='discrimination_compliance_v2'
             WHERE p.experiment_id = ?
             GROUP BY p.id
             ORDER BY p.id
@@ -250,7 +252,8 @@ def render_summary(db: LLMSimDatabase, manifest: LLMSimManifest) -> str:
     for row in rows:
         lines.append(
             f"{row['label']}: total={row['total_runs']} completed={row['completed_runs']} failed={row['failed_runs']} "
-            f"r_w_mu={_fmt(row['r_w_mu_mean'])} r_mu_c={_fmt(row['r_mu_c_mean'])} r_c_w={_fmt(row['r_c_w_mean'])}"
+            f"r_w_mu={_fmt(row['r_w_mu_mean'])} r_mu_c={_fmt(row['r_mu_c_mean'])} r_c_w={_fmt(row['r_c_w_mean'])} "
+            f"compliance={_fmt(row['compliance_mean'])}"
         )
     return "\n".join(lines) + "\n"
 

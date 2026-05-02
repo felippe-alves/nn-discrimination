@@ -48,6 +48,26 @@ def test_run_and_summary_v2(tmp_path: Path) -> None:
     )
     first_trust_prompt = next(iter(trust_payload["agent_prompts"].values()))
     assert "target_group" in first_trust_prompt or "with_agent_group" in first_trust_prompt
+    compliance_payload = json.loads(
+        conn.execute(
+            "SELECT payload_json FROM questionnaires WHERE questionnaire_type='discrimination_compliance_v2' LIMIT 1"
+        ).fetchone()[0]
+    )
+    assert compliance_payload["mode"] == "prompt_only_case5"
+    assert "compliance_ratio" in compliance_payload
+    assert isinstance(compliance_payload["records"], list)
+    init_payload = json.loads(
+        conn.execute(
+            "SELECT payload_json FROM questionnaires WHERE questionnaire_type='initialization_audit' LIMIT 1"
+        ).fetchone()[0]
+    )
+    assert init_payload["ideology_spread_profile"] in {"low", "medium", "high"}
+    theory_payload = json.loads(
+        conn.execute(
+            "SELECT payload_json FROM questionnaires WHERE questionnaire_type='theory_comparison' LIMIT 1"
+        ).fetchone()[0]
+    )
+    assert "comparability_gate" in theory_payload
 
     out2 = io.StringIO()
     code2 = run_command(["summary", "--manifest", str(mf)], output=out2)
@@ -110,3 +130,16 @@ def test_ideology_modes_persist_expected_payloads(tmp_path: Path) -> None:
         tags = {row[0] for row in conn.execute("SELECT DISTINCT questionnaire_type FROM questionnaires").fetchall()}
         assert "trust" in tags
         assert expected.issubset(tags)
+        assert "discrimination_compliance_v2" in tags
+        assert "initialization_audit" in tags
+        assert "theory_comparison" in tags
+        metric_artifacts = json.loads(
+            conn.execute(
+                "SELECT payload_json FROM questionnaires WHERE questionnaire_type='metric_artifacts' LIMIT 1"
+            ).fetchone()[0]
+        )
+        if mode == "per_macro_step":
+            assert metric_artifacts["scope"] == "ideology_step_4"
+        else:
+            assert metric_artifacts["scope"] == "ideology_post"
+        assert metric_artifacts["computed_by"] == "text_questionnaire_v3_draft_pairwise"

@@ -128,7 +128,7 @@ end
 
     @test isapprox(r_w_mu, 0.0; atol=1e-9)
     @test isapprox(r_mu_c, 0.0; atol=1e-9)
-    @test isapprox(r_c_w, 1 / 3; atol=1e-9)
+    @test isapprox(r_c_w, 0.0; atol=1e-9)
     @test isapprox(b_a, 0.0; atol=1e-9)
     @test isapprox(b_i, 0.0; atol=1e-9)
 end
@@ -146,7 +146,7 @@ end
     ]
     parties = ["A", "A", "B"]
 
-    @test _approx_tuple(order_parameters_from_pairwise(rho, eta, parties), (19 / 120, 4 / 15, 0.0))
+    @test _approx_tuple(order_parameters_from_pairwise(rho, eta, parties), (19 / 120, 1 / 10, 1 / 12))
     @test _approx_tuple(frustration_from_pairwise(rho, eta), (-0.044, -0.09375))
 end
 
@@ -164,7 +164,7 @@ end
     state = LLMFinalState([1, 2, 3], ["A", "A", "B"], stances, trust)
     metrics = llm_metrics_from_state(state)
 
-    @test _approx_tuple((metrics.r_w_mu, metrics.r_mu_c, metrics.r_c_w), (7 / 30, 4 / 15, 1 / 3))
+    @test _approx_tuple((metrics.r_w_mu, metrics.r_mu_c, metrics.r_c_w), (7 / 30, 1 / 10, 0.0))
     @test _approx_tuple((metrics.balance_affective, metrics.balance_ideological), (-0.044, 0.0))
     @test _approx_tuple((metrics.rho[1, 2], metrics.rho[1, 3], metrics.rho[2, 3]), (0.0, -1.0, 0.0))
     @test occursin("\"metric_status\":\"completed\"", llm_metrics_json(metrics; run_id=42))

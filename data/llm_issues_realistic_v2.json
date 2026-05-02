@@ -1,0 +1,813 @@
+{
+  "version": "realistic-v2",
+  "description": "Expanded realistic policy and civic issue bank for text-first LLM simulation experiments.",
+  "stance_scale": {
+    "strongly_disagree": -1.0,
+    "disagree": -0.5,
+    "neutral": 0.0,
+    "agree": 0.5,
+    "strongly_agree": 1.0
+  },
+  "issues": [
+    {
+      "id": "issue_1",
+      "prompt": "Cities should allow denser housing near transit even when some current residents oppose neighborhood change."
+    },
+    {
+      "id": "issue_2",
+      "prompt": "Police departments should release body-camera footage quickly unless doing so would clearly compromise an investigation."
+    },
+    {
+      "id": "issue_3",
+      "prompt": "Public schools should restrict student phone use during class time."
+    },
+    {
+      "id": "issue_4",
+      "prompt": "Governments should spend more on climate adaptation infrastructure even if that means delaying other capital projects."
+    },
+    {
+      "id": "issue_5",
+      "prompt": "Social-media platforms should be required to provide public explanations for major moderation decisions."
+    },
+    {
+      "id": "issue_6",
+      "prompt": "Universities should give more weight to socioeconomic disadvantage in admissions decisions."
+    },
+    {
+      "id": "issue_7",
+      "prompt": "States should expand mail voting even if some people worry it will reduce confidence in election results."
+    },
+    {
+      "id": "issue_8",
+      "prompt": "Large employers should be required to disclose salary ranges in job postings."
+    },
+    {
+      "id": "issue_9",
+      "prompt": "The government should subsidize domestic semiconductor manufacturing for strategic reasons."
+    },
+    {
+      "id": "issue_10",
+      "prompt": "Cities should replace some parking spaces with protected bike lanes in dense commercial areas."
+    },
+    {
+      "id": "issue_11",
+      "prompt": "Health insurers should face stricter limits on prior-authorization requirements."
+    },
+    {
+      "id": "issue_12",
+      "prompt": "Public universities should guarantee debt-free tuition for lower-income students."
+    },
+    {
+      "id": "issue_13",
+      "prompt": "Cities should publish quarterly performance dashboards with neighborhood-level metrics even if implementation costs rise in the short term."
+    },
+    {
+      "id": "issue_14",
+      "prompt": "Cities should prioritize long-term resilience investments over short-term visible expansions even if approval timelines become slower."
+    },
+    {
+      "id": "issue_15",
+      "prompt": "Cities should require independent audits before large technology procurements are renewed even when some stakeholders oppose additional oversight."
+    },
+    {
+      "id": "issue_16",
+      "prompt": "Cities should adopt plain-language disclosure standards for major policy changes even if it limits administrative flexibility."
+    },
+    {
+      "id": "issue_17",
+      "prompt": "Cities should set stricter conflict-of-interest rules for senior decision makers even when early outcomes are uncertain."
+    },
+    {
+      "id": "issue_18",
+      "prompt": "Cities should expand multilingual access for essential services and notices even if it requires reallocating funds from lower-priority programs."
+    },
+    {
+      "id": "issue_19",
+      "prompt": "Cities should guarantee formal appeal channels for high-impact administrative decisions even if compliance burdens increase for large institutions."
+    },
+    {
+      "id": "issue_20",
+      "prompt": "Cities should use pilot programs before nationwide or system-wide rollout even when it reduces discretion for local offices."
+    },
+    {
+      "id": "issue_21",
+      "prompt": "Cities should disclose algorithmic decision criteria when automated systems affect eligibility even if it delays new project launches."
+    },
+    {
+      "id": "issue_22",
+      "prompt": "Cities should coordinate regionally to reduce cross-jurisdiction policy fragmentation even when political consensus is difficult."
+    },
+    {
+      "id": "issue_23",
+      "prompt": "State governments should publish quarterly performance dashboards with neighborhood-level metrics even if approval timelines become slower."
+    },
+    {
+      "id": "issue_24",
+      "prompt": "State governments should prioritize long-term resilience investments over short-term visible expansions even when some stakeholders oppose additional oversight."
+    },
+    {
+      "id": "issue_25",
+      "prompt": "State governments should require independent audits before large technology procurements are renewed even if it limits administrative flexibility."
+    },
+    {
+      "id": "issue_26",
+      "prompt": "State governments should adopt plain-language disclosure standards for major policy changes even when early outcomes are uncertain."
+    },
+    {
+      "id": "issue_27",
+      "prompt": "State governments should set stricter conflict-of-interest rules for senior decision makers even if it requires reallocating funds from lower-priority programs."
+    },
+    {
+      "id": "issue_28",
+      "prompt": "State governments should expand multilingual access for essential services and notices even if compliance burdens increase for large institutions."
+    },
+    {
+      "id": "issue_29",
+      "prompt": "State governments should guarantee formal appeal channels for high-impact administrative decisions even when it reduces discretion for local offices."
+    },
+    {
+      "id": "issue_30",
+      "prompt": "State governments should use pilot programs before nationwide or system-wide rollout even if it delays new project launches."
+    },
+    {
+      "id": "issue_31",
+      "prompt": "State governments should disclose algorithmic decision criteria when automated systems affect eligibility even when political consensus is difficult."
+    },
+    {
+      "id": "issue_32",
+      "prompt": "State governments should coordinate regionally to reduce cross-jurisdiction policy fragmentation even if implementation costs rise in the short term."
+    },
+    {
+      "id": "issue_33",
+      "prompt": "Federal agencies should publish quarterly performance dashboards with neighborhood-level metrics even when some stakeholders oppose additional oversight."
+    },
+    {
+      "id": "issue_34",
+      "prompt": "Federal agencies should prioritize long-term resilience investments over short-term visible expansions even if it limits administrative flexibility."
+    },
+    {
+      "id": "issue_35",
+      "prompt": "Federal agencies should require independent audits before large technology procurements are renewed even when early outcomes are uncertain."
+    },
+    {
+      "id": "issue_36",
+      "prompt": "Federal agencies should adopt plain-language disclosure standards for major policy changes even if it requires reallocating funds from lower-priority programs."
+    },
+    {
+      "id": "issue_37",
+      "prompt": "Federal agencies should set stricter conflict-of-interest rules for senior decision makers even if compliance burdens increase for large institutions."
+    },
+    {
+      "id": "issue_38",
+      "prompt": "Federal agencies should expand multilingual access for essential services and notices even when it reduces discretion for local offices."
+    },
+    {
+      "id": "issue_39",
+      "prompt": "Federal agencies should guarantee formal appeal channels for high-impact administrative decisions even if it delays new project launches."
+    },
+    {
+      "id": "issue_40",
+      "prompt": "Federal agencies should use pilot programs before nationwide or system-wide rollout even when political consensus is difficult."
+    },
+    {
+      "id": "issue_41",
+      "prompt": "Federal agencies should disclose algorithmic decision criteria when automated systems affect eligibility even if implementation costs rise in the short term."
+    },
+    {
+      "id": "issue_42",
+      "prompt": "Federal agencies should coordinate regionally to reduce cross-jurisdiction policy fragmentation even if approval timelines become slower."
+    },
+    {
+      "id": "issue_43",
+      "prompt": "Public schools should publish quarterly performance dashboards with neighborhood-level metrics even if it limits administrative flexibility."
+    },
+    {
+      "id": "issue_44",
+      "prompt": "Public schools should prioritize long-term resilience investments over short-term visible expansions even when early outcomes are uncertain."
+    },
+    {
+      "id": "issue_45",
+      "prompt": "Public schools should require independent audits before large technology procurements are renewed even if it requires reallocating funds from lower-priority programs."
+    },
+    {
+      "id": "issue_46",
+      "prompt": "Public schools should adopt plain-language disclosure standards for major policy changes even if compliance burdens increase for large institutions."
+    },
+    {
+      "id": "issue_47",
+      "prompt": "Public schools should set stricter conflict-of-interest rules for senior decision makers even when it reduces discretion for local offices."
+    },
+    {
+      "id": "issue_48",
+      "prompt": "Public schools should expand multilingual access for essential services and notices even if it delays new project launches."
+    },
+    {
+      "id": "issue_49",
+      "prompt": "Public schools should guarantee formal appeal channels for high-impact administrative decisions even when political consensus is difficult."
+    },
+    {
+      "id": "issue_50",
+      "prompt": "Public schools should use pilot programs before nationwide or system-wide rollout even if implementation costs rise in the short term."
+    },
+    {
+      "id": "issue_51",
+      "prompt": "Public schools should disclose algorithmic decision criteria when automated systems affect eligibility even if approval timelines become slower."
+    },
+    {
+      "id": "issue_52",
+      "prompt": "Public schools should coordinate regionally to reduce cross-jurisdiction policy fragmentation even when some stakeholders oppose additional oversight."
+    },
+    {
+      "id": "issue_53",
+      "prompt": "Universities should publish quarterly performance dashboards with neighborhood-level metrics even when early outcomes are uncertain."
+    },
+    {
+      "id": "issue_54",
+      "prompt": "Universities should prioritize long-term resilience investments over short-term visible expansions even if it requires reallocating funds from lower-priority programs."
+    },
+    {
+      "id": "issue_55",
+      "prompt": "Universities should require independent audits before large technology procurements are renewed even if compliance burdens increase for large institutions."
+    },
+    {
+      "id": "issue_56",
+      "prompt": "Universities should adopt plain-language disclosure standards for major policy changes even when it reduces discretion for local offices."
+    },
+    {
+      "id": "issue_57",
+      "prompt": "Universities should set stricter conflict-of-interest rules for senior decision makers even if it delays new project launches."
+    },
+    {
+      "id": "issue_58",
+      "prompt": "Universities should expand multilingual access for essential services and notices even when political consensus is difficult."
+    },
+    {
+      "id": "issue_59",
+      "prompt": "Universities should guarantee formal appeal channels for high-impact administrative decisions even if implementation costs rise in the short term."
+    },
+    {
+      "id": "issue_60",
+      "prompt": "Universities should use pilot programs before nationwide or system-wide rollout even if approval timelines become slower."
+    },
+    {
+      "id": "issue_61",
+      "prompt": "Universities should disclose algorithmic decision criteria when automated systems affect eligibility even when some stakeholders oppose additional oversight."
+    },
+    {
+      "id": "issue_62",
+      "prompt": "Universities should coordinate regionally to reduce cross-jurisdiction policy fragmentation even if it limits administrative flexibility."
+    },
+    {
+      "id": "issue_63",
+      "prompt": "Police departments should publish quarterly performance dashboards with neighborhood-level metrics even if it requires reallocating funds from lower-priority programs."
+    },
+    {
+      "id": "issue_64",
+      "prompt": "Police departments should prioritize long-term resilience investments over short-term visible expansions even if compliance burdens increase for large institutions."
+    },
+    {
+      "id": "issue_65",
+      "prompt": "Police departments should require independent audits before large technology procurements are renewed even when it reduces discretion for local offices."
+    },
+    {
+      "id": "issue_66",
+      "prompt": "Police departments should adopt plain-language disclosure standards for major policy changes even if it delays new project launches."
+    },
+    {
+      "id": "issue_67",
+      "prompt": "Police departments should set stricter conflict-of-interest rules for senior decision makers even when political consensus is difficult."
+    },
+    {
+      "id": "issue_68",
+      "prompt": "Police departments should expand multilingual access for essential services and notices even if implementation costs rise in the short term."
+    },
+    {
+      "id": "issue_69",
+      "prompt": "Police departments should guarantee formal appeal channels for high-impact administrative decisions even if approval timelines become slower."
+    },
+    {
+      "id": "issue_70",
+      "prompt": "Police departments should use pilot programs before nationwide or system-wide rollout even when some stakeholders oppose additional oversight."
+    },
+    {
+      "id": "issue_71",
+      "prompt": "Police departments should disclose algorithmic decision criteria when automated systems affect eligibility even if it limits administrative flexibility."
+    },
+    {
+      "id": "issue_72",
+      "prompt": "Police departments should coordinate regionally to reduce cross-jurisdiction policy fragmentation even when early outcomes are uncertain."
+    },
+    {
+      "id": "issue_73",
+      "prompt": "Courts should publish quarterly performance dashboards with neighborhood-level metrics even if compliance burdens increase for large institutions."
+    },
+    {
+      "id": "issue_74",
+      "prompt": "Courts should prioritize long-term resilience investments over short-term visible expansions even when it reduces discretion for local offices."
+    },
+    {
+      "id": "issue_75",
+      "prompt": "Courts should require independent audits before large technology procurements are renewed even if it delays new project launches."
+    },
+    {
+      "id": "issue_76",
+      "prompt": "Courts should adopt plain-language disclosure standards for major policy changes even when political consensus is difficult."
+    },
+    {
+      "id": "issue_77",
+      "prompt": "Courts should set stricter conflict-of-interest rules for senior decision makers even if implementation costs rise in the short term."
+    },
+    {
+      "id": "issue_78",
+      "prompt": "Courts should expand multilingual access for essential services and notices even if approval timelines become slower."
+    },
+    {
+      "id": "issue_79",
+      "prompt": "Courts should guarantee formal appeal channels for high-impact administrative decisions even when some stakeholders oppose additional oversight."
+    },
+    {
+      "id": "issue_80",
+      "prompt": "Courts should use pilot programs before nationwide or system-wide rollout even if it limits administrative flexibility."
+    },
+    {
+      "id": "issue_81",
+      "prompt": "Courts should disclose algorithmic decision criteria when automated systems affect eligibility even when early outcomes are uncertain."
+    },
+    {
+      "id": "issue_82",
+      "prompt": "Courts should coordinate regionally to reduce cross-jurisdiction policy fragmentation even if it requires reallocating funds from lower-priority programs."
+    },
+    {
+      "id": "issue_83",
+      "prompt": "Public transit agencies should publish quarterly performance dashboards with neighborhood-level metrics even when it reduces discretion for local offices."
+    },
+    {
+      "id": "issue_84",
+      "prompt": "Public transit agencies should prioritize long-term resilience investments over short-term visible expansions even if it delays new project launches."
+    },
+    {
+      "id": "issue_85",
+      "prompt": "Public transit agencies should require independent audits before large technology procurements are renewed even when political consensus is difficult."
+    },
+    {
+      "id": "issue_86",
+      "prompt": "Public transit agencies should adopt plain-language disclosure standards for major policy changes even if implementation costs rise in the short term."
+    },
+    {
+      "id": "issue_87",
+      "prompt": "Public transit agencies should set stricter conflict-of-interest rules for senior decision makers even if approval timelines become slower."
+    },
+    {
+      "id": "issue_88",
+      "prompt": "Public transit agencies should expand multilingual access for essential services and notices even when some stakeholders oppose additional oversight."
+    },
+    {
+      "id": "issue_89",
+      "prompt": "Public transit agencies should guarantee formal appeal channels for high-impact administrative decisions even if it limits administrative flexibility."
+    },
+    {
+      "id": "issue_90",
+      "prompt": "Public transit agencies should use pilot programs before nationwide or system-wide rollout even when early outcomes are uncertain."
+    },
+    {
+      "id": "issue_91",
+      "prompt": "Public transit agencies should disclose algorithmic decision criteria when automated systems affect eligibility even if it requires reallocating funds from lower-priority programs."
+    },
+    {
+      "id": "issue_92",
+      "prompt": "Public transit agencies should coordinate regionally to reduce cross-jurisdiction policy fragmentation even if compliance burdens increase for large institutions."
+    },
+    {
+      "id": "issue_93",
+      "prompt": "Health insurers should publish quarterly performance dashboards with neighborhood-level metrics even if it delays new project launches."
+    },
+    {
+      "id": "issue_94",
+      "prompt": "Health insurers should prioritize long-term resilience investments over short-term visible expansions even when political consensus is difficult."
+    },
+    {
+      "id": "issue_95",
+      "prompt": "Health insurers should require independent audits before large technology procurements are renewed even if implementation costs rise in the short term."
+    },
+    {
+      "id": "issue_96",
+      "prompt": "Health insurers should adopt plain-language disclosure standards for major policy changes even if approval timelines become slower."
+    },
+    {
+      "id": "issue_97",
+      "prompt": "Health insurers should set stricter conflict-of-interest rules for senior decision makers even when some stakeholders oppose additional oversight."
+    },
+    {
+      "id": "issue_98",
+      "prompt": "Health insurers should expand multilingual access for essential services and notices even if it limits administrative flexibility."
+    },
+    {
+      "id": "issue_99",
+      "prompt": "Health insurers should guarantee formal appeal channels for high-impact administrative decisions even when early outcomes are uncertain."
+    },
+    {
+      "id": "issue_100",
+      "prompt": "Health insurers should use pilot programs before nationwide or system-wide rollout even if it requires reallocating funds from lower-priority programs."
+    },
+    {
+      "id": "issue_101",
+      "prompt": "Health insurers should disclose algorithmic decision criteria when automated systems affect eligibility even if compliance burdens increase for large institutions."
+    },
+    {
+      "id": "issue_102",
+      "prompt": "Health insurers should coordinate regionally to reduce cross-jurisdiction policy fragmentation even when it reduces discretion for local offices."
+    },
+    {
+      "id": "issue_103",
+      "prompt": "Hospitals should publish quarterly performance dashboards with neighborhood-level metrics even when political consensus is difficult."
+    },
+    {
+      "id": "issue_104",
+      "prompt": "Hospitals should prioritize long-term resilience investments over short-term visible expansions even if implementation costs rise in the short term."
+    },
+    {
+      "id": "issue_105",
+      "prompt": "Hospitals should require independent audits before large technology procurements are renewed even if approval timelines become slower."
+    },
+    {
+      "id": "issue_106",
+      "prompt": "Hospitals should adopt plain-language disclosure standards for major policy changes even when some stakeholders oppose additional oversight."
+    },
+    {
+      "id": "issue_107",
+      "prompt": "Hospitals should set stricter conflict-of-interest rules for senior decision makers even if it limits administrative flexibility."
+    },
+    {
+      "id": "issue_108",
+      "prompt": "Hospitals should expand multilingual access for essential services and notices even when early outcomes are uncertain."
+    },
+    {
+      "id": "issue_109",
+      "prompt": "Hospitals should guarantee formal appeal channels for high-impact administrative decisions even if it requires reallocating funds from lower-priority programs."
+    },
+    {
+      "id": "issue_110",
+      "prompt": "Hospitals should use pilot programs before nationwide or system-wide rollout even if compliance burdens increase for large institutions."
+    },
+    {
+      "id": "issue_111",
+      "prompt": "Hospitals should disclose algorithmic decision criteria when automated systems affect eligibility even when it reduces discretion for local offices."
+    },
+    {
+      "id": "issue_112",
+      "prompt": "Hospitals should coordinate regionally to reduce cross-jurisdiction policy fragmentation even if it delays new project launches."
+    },
+    {
+      "id": "issue_113",
+      "prompt": "Housing authorities should publish quarterly performance dashboards with neighborhood-level metrics even if implementation costs rise in the short term."
+    },
+    {
+      "id": "issue_114",
+      "prompt": "Housing authorities should prioritize long-term resilience investments over short-term visible expansions even if approval timelines become slower."
+    },
+    {
+      "id": "issue_115",
+      "prompt": "Housing authorities should require independent audits before large technology procurements are renewed even when some stakeholders oppose additional oversight."
+    },
+    {
+      "id": "issue_116",
+      "prompt": "Housing authorities should adopt plain-language disclosure standards for major policy changes even if it limits administrative flexibility."
+    },
+    {
+      "id": "issue_117",
+      "prompt": "Housing authorities should set stricter conflict-of-interest rules for senior decision makers even when early outcomes are uncertain."
+    },
+    {
+      "id": "issue_118",
+      "prompt": "Housing authorities should expand multilingual access for essential services and notices even if it requires reallocating funds from lower-priority programs."
+    },
+    {
+      "id": "issue_119",
+      "prompt": "Housing authorities should guarantee formal appeal channels for high-impact administrative decisions even if compliance burdens increase for large institutions."
+    },
+    {
+      "id": "issue_120",
+      "prompt": "Housing authorities should use pilot programs before nationwide or system-wide rollout even when it reduces discretion for local offices."
+    },
+    {
+      "id": "issue_121",
+      "prompt": "Housing authorities should disclose algorithmic decision criteria when automated systems affect eligibility even if it delays new project launches."
+    },
+    {
+      "id": "issue_122",
+      "prompt": "Housing authorities should coordinate regionally to reduce cross-jurisdiction policy fragmentation even when political consensus is difficult."
+    },
+    {
+      "id": "issue_123",
+      "prompt": "Utility regulators should publish quarterly performance dashboards with neighborhood-level metrics even if approval timelines become slower."
+    },
+    {
+      "id": "issue_124",
+      "prompt": "Utility regulators should prioritize long-term resilience investments over short-term visible expansions even when some stakeholders oppose additional oversight."
+    },
+    {
+      "id": "issue_125",
+      "prompt": "Utility regulators should require independent audits before large technology procurements are renewed even if it limits administrative flexibility."
+    },
+    {
+      "id": "issue_126",
+      "prompt": "Utility regulators should adopt plain-language disclosure standards for major policy changes even when early outcomes are uncertain."
+    },
+    {
+      "id": "issue_127",
+      "prompt": "Utility regulators should set stricter conflict-of-interest rules for senior decision makers even if it requires reallocating funds from lower-priority programs."
+    },
+    {
+      "id": "issue_128",
+      "prompt": "Utility regulators should expand multilingual access for essential services and notices even if compliance burdens increase for large institutions."
+    },
+    {
+      "id": "issue_129",
+      "prompt": "Utility regulators should guarantee formal appeal channels for high-impact administrative decisions even when it reduces discretion for local offices."
+    },
+    {
+      "id": "issue_130",
+      "prompt": "Utility regulators should use pilot programs before nationwide or system-wide rollout even if it delays new project launches."
+    },
+    {
+      "id": "issue_131",
+      "prompt": "Utility regulators should disclose algorithmic decision criteria when automated systems affect eligibility even when political consensus is difficult."
+    },
+    {
+      "id": "issue_132",
+      "prompt": "Utility regulators should coordinate regionally to reduce cross-jurisdiction policy fragmentation even if implementation costs rise in the short term."
+    },
+    {
+      "id": "issue_133",
+      "prompt": "Election commissions should publish quarterly performance dashboards with neighborhood-level metrics even when some stakeholders oppose additional oversight."
+    },
+    {
+      "id": "issue_134",
+      "prompt": "Election commissions should prioritize long-term resilience investments over short-term visible expansions even if it limits administrative flexibility."
+    },
+    {
+      "id": "issue_135",
+      "prompt": "Election commissions should require independent audits before large technology procurements are renewed even when early outcomes are uncertain."
+    },
+    {
+      "id": "issue_136",
+      "prompt": "Election commissions should adopt plain-language disclosure standards for major policy changes even if it requires reallocating funds from lower-priority programs."
+    },
+    {
+      "id": "issue_137",
+      "prompt": "Election commissions should set stricter conflict-of-interest rules for senior decision makers even if compliance burdens increase for large institutions."
+    },
+    {
+      "id": "issue_138",
+      "prompt": "Election commissions should expand multilingual access for essential services and notices even when it reduces discretion for local offices."
+    },
+    {
+      "id": "issue_139",
+      "prompt": "Election commissions should guarantee formal appeal channels for high-impact administrative decisions even if it delays new project launches."
+    },
+    {
+      "id": "issue_140",
+      "prompt": "Election commissions should use pilot programs before nationwide or system-wide rollout even when political consensus is difficult."
+    },
+    {
+      "id": "issue_141",
+      "prompt": "Election commissions should disclose algorithmic decision criteria when automated systems affect eligibility even if implementation costs rise in the short term."
+    },
+    {
+      "id": "issue_142",
+      "prompt": "Election commissions should coordinate regionally to reduce cross-jurisdiction policy fragmentation even if approval timelines become slower."
+    },
+    {
+      "id": "issue_143",
+      "prompt": "Labor departments should publish quarterly performance dashboards with neighborhood-level metrics even if it limits administrative flexibility."
+    },
+    {
+      "id": "issue_144",
+      "prompt": "Labor departments should prioritize long-term resilience investments over short-term visible expansions even when early outcomes are uncertain."
+    },
+    {
+      "id": "issue_145",
+      "prompt": "Labor departments should require independent audits before large technology procurements are renewed even if it requires reallocating funds from lower-priority programs."
+    },
+    {
+      "id": "issue_146",
+      "prompt": "Labor departments should adopt plain-language disclosure standards for major policy changes even if compliance burdens increase for large institutions."
+    },
+    {
+      "id": "issue_147",
+      "prompt": "Labor departments should set stricter conflict-of-interest rules for senior decision makers even when it reduces discretion for local offices."
+    },
+    {
+      "id": "issue_148",
+      "prompt": "Labor departments should expand multilingual access for essential services and notices even if it delays new project launches."
+    },
+    {
+      "id": "issue_149",
+      "prompt": "Labor departments should guarantee formal appeal channels for high-impact administrative decisions even when political consensus is difficult."
+    },
+    {
+      "id": "issue_150",
+      "prompt": "Labor departments should use pilot programs before nationwide or system-wide rollout even if implementation costs rise in the short term."
+    },
+    {
+      "id": "issue_151",
+      "prompt": "Labor departments should disclose algorithmic decision criteria when automated systems affect eligibility even if approval timelines become slower."
+    },
+    {
+      "id": "issue_152",
+      "prompt": "Labor departments should coordinate regionally to reduce cross-jurisdiction policy fragmentation even when some stakeholders oppose additional oversight."
+    },
+    {
+      "id": "issue_153",
+      "prompt": "Consumer protection agencies should publish quarterly performance dashboards with neighborhood-level metrics even when early outcomes are uncertain."
+    },
+    {
+      "id": "issue_154",
+      "prompt": "Consumer protection agencies should prioritize long-term resilience investments over short-term visible expansions even if it requires reallocating funds from lower-priority programs."
+    },
+    {
+      "id": "issue_155",
+      "prompt": "Consumer protection agencies should require independent audits before large technology procurements are renewed even if compliance burdens increase for large institutions."
+    },
+    {
+      "id": "issue_156",
+      "prompt": "Consumer protection agencies should adopt plain-language disclosure standards for major policy changes even when it reduces discretion for local offices."
+    },
+    {
+      "id": "issue_157",
+      "prompt": "Consumer protection agencies should set stricter conflict-of-interest rules for senior decision makers even if it delays new project launches."
+    },
+    {
+      "id": "issue_158",
+      "prompt": "Consumer protection agencies should expand multilingual access for essential services and notices even when political consensus is difficult."
+    },
+    {
+      "id": "issue_159",
+      "prompt": "Consumer protection agencies should guarantee formal appeal channels for high-impact administrative decisions even if implementation costs rise in the short term."
+    },
+    {
+      "id": "issue_160",
+      "prompt": "Consumer protection agencies should use pilot programs before nationwide or system-wide rollout even if approval timelines become slower."
+    },
+    {
+      "id": "issue_161",
+      "prompt": "Consumer protection agencies should disclose algorithmic decision criteria when automated systems affect eligibility even when some stakeholders oppose additional oversight."
+    },
+    {
+      "id": "issue_162",
+      "prompt": "Consumer protection agencies should coordinate regionally to reduce cross-jurisdiction policy fragmentation even if it limits administrative flexibility."
+    },
+    {
+      "id": "issue_163",
+      "prompt": "Environmental regulators should publish quarterly performance dashboards with neighborhood-level metrics even if it requires reallocating funds from lower-priority programs."
+    },
+    {
+      "id": "issue_164",
+      "prompt": "Environmental regulators should prioritize long-term resilience investments over short-term visible expansions even if compliance burdens increase for large institutions."
+    },
+    {
+      "id": "issue_165",
+      "prompt": "Environmental regulators should require independent audits before large technology procurements are renewed even when it reduces discretion for local offices."
+    },
+    {
+      "id": "issue_166",
+      "prompt": "Environmental regulators should adopt plain-language disclosure standards for major policy changes even if it delays new project launches."
+    },
+    {
+      "id": "issue_167",
+      "prompt": "Environmental regulators should set stricter conflict-of-interest rules for senior decision makers even when political consensus is difficult."
+    },
+    {
+      "id": "issue_168",
+      "prompt": "Environmental regulators should expand multilingual access for essential services and notices even if implementation costs rise in the short term."
+    },
+    {
+      "id": "issue_169",
+      "prompt": "Environmental regulators should guarantee formal appeal channels for high-impact administrative decisions even if approval timelines become slower."
+    },
+    {
+      "id": "issue_170",
+      "prompt": "Environmental regulators should use pilot programs before nationwide or system-wide rollout even when some stakeholders oppose additional oversight."
+    },
+    {
+      "id": "issue_171",
+      "prompt": "Environmental regulators should disclose algorithmic decision criteria when automated systems affect eligibility even if it limits administrative flexibility."
+    },
+    {
+      "id": "issue_172",
+      "prompt": "Environmental regulators should coordinate regionally to reduce cross-jurisdiction policy fragmentation even when early outcomes are uncertain."
+    },
+    {
+      "id": "issue_173",
+      "prompt": "Public pension systems should publish quarterly performance dashboards with neighborhood-level metrics even if compliance burdens increase for large institutions."
+    },
+    {
+      "id": "issue_174",
+      "prompt": "Public pension systems should prioritize long-term resilience investments over short-term visible expansions even when it reduces discretion for local offices."
+    },
+    {
+      "id": "issue_175",
+      "prompt": "Public pension systems should require independent audits before large technology procurements are renewed even if it delays new project launches."
+    },
+    {
+      "id": "issue_176",
+      "prompt": "Public pension systems should adopt plain-language disclosure standards for major policy changes even when political consensus is difficult."
+    },
+    {
+      "id": "issue_177",
+      "prompt": "Public pension systems should set stricter conflict-of-interest rules for senior decision makers even if implementation costs rise in the short term."
+    },
+    {
+      "id": "issue_178",
+      "prompt": "Public pension systems should expand multilingual access for essential services and notices even if approval timelines become slower."
+    },
+    {
+      "id": "issue_179",
+      "prompt": "Public pension systems should guarantee formal appeal channels for high-impact administrative decisions even when some stakeholders oppose additional oversight."
+    },
+    {
+      "id": "issue_180",
+      "prompt": "Public pension systems should use pilot programs before nationwide or system-wide rollout even if it limits administrative flexibility."
+    },
+    {
+      "id": "issue_181",
+      "prompt": "Public pension systems should disclose algorithmic decision criteria when automated systems affect eligibility even when early outcomes are uncertain."
+    },
+    {
+      "id": "issue_182",
+      "prompt": "Public pension systems should coordinate regionally to reduce cross-jurisdiction policy fragmentation even if it requires reallocating funds from lower-priority programs."
+    },
+    {
+      "id": "issue_183",
+      "prompt": "Transportation departments should publish quarterly performance dashboards with neighborhood-level metrics even when it reduces discretion for local offices."
+    },
+    {
+      "id": "issue_184",
+      "prompt": "Transportation departments should prioritize long-term resilience investments over short-term visible expansions even if it delays new project launches."
+    },
+    {
+      "id": "issue_185",
+      "prompt": "Transportation departments should require independent audits before large technology procurements are renewed even when political consensus is difficult."
+    },
+    {
+      "id": "issue_186",
+      "prompt": "Transportation departments should adopt plain-language disclosure standards for major policy changes even if implementation costs rise in the short term."
+    },
+    {
+      "id": "issue_187",
+      "prompt": "Transportation departments should set stricter conflict-of-interest rules for senior decision makers even if approval timelines become slower."
+    },
+    {
+      "id": "issue_188",
+      "prompt": "Transportation departments should expand multilingual access for essential services and notices even when some stakeholders oppose additional oversight."
+    },
+    {
+      "id": "issue_189",
+      "prompt": "Transportation departments should guarantee formal appeal channels for high-impact administrative decisions even if it limits administrative flexibility."
+    },
+    {
+      "id": "issue_190",
+      "prompt": "Transportation departments should use pilot programs before nationwide or system-wide rollout even when early outcomes are uncertain."
+    },
+    {
+      "id": "issue_191",
+      "prompt": "Transportation departments should disclose algorithmic decision criteria when automated systems affect eligibility even if it requires reallocating funds from lower-priority programs."
+    },
+    {
+      "id": "issue_192",
+      "prompt": "Transportation departments should coordinate regionally to reduce cross-jurisdiction policy fragmentation even if compliance burdens increase for large institutions."
+    },
+    {
+      "id": "issue_193",
+      "prompt": "Public health departments should publish quarterly performance dashboards with neighborhood-level metrics even if it delays new project launches."
+    },
+    {
+      "id": "issue_194",
+      "prompt": "Public health departments should prioritize long-term resilience investments over short-term visible expansions even when political consensus is difficult."
+    },
+    {
+      "id": "issue_195",
+      "prompt": "Public health departments should require independent audits before large technology procurements are renewed even if implementation costs rise in the short term."
+    },
+    {
+      "id": "issue_196",
+      "prompt": "Public health departments should adopt plain-language disclosure standards for major policy changes even if approval timelines become slower."
+    },
+    {
+      "id": "issue_197",
+      "prompt": "Public health departments should set stricter conflict-of-interest rules for senior decision makers even when some stakeholders oppose additional oversight."
+    },
+    {
+      "id": "issue_198",
+      "prompt": "Public health departments should expand multilingual access for essential services and notices even if it limits administrative flexibility."
+    },
+    {
+      "id": "issue_199",
+      "prompt": "Public health departments should guarantee formal appeal channels for high-impact administrative decisions even when early outcomes are uncertain."
+    },
+    {
+      "id": "issue_200",
+      "prompt": "Public health departments should use pilot programs before nationwide or system-wide rollout even if it requires reallocating funds from lower-priority programs."
+    }
+  ]
+}

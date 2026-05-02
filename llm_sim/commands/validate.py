@@ -7,6 +7,8 @@ from typing import TextIO
 from llm_sim.ideology_questionnaire import load_ideology_question_bank
 from llm_sim.issues import JsonIssueLoader
 from llm_sim.manifest import expand_points, expand_runs, load_manifest
+import json
+from pathlib import Path
 
 
 def run(manifest_path: str, *, output: TextIO) -> int:
@@ -36,4 +38,24 @@ def run(manifest_path: str, *, output: TextIO) -> int:
     print(f"Issue count: {len(issue_bank.issues)}", file=output)
     print(f"Ideology questionnaire: {manifest.ideology_questionnaire.bank_path}", file=output)
     print(f"Ideology question count: {len(ideology_bank.questions)}", file=output)
+    print(
+        "Initialization: "
+        f"spread={manifest.initialization.ideology_spread_profile} "
+        f"trust_baseline={manifest.initialization.trust_baseline_profile} "
+        f"seed_policy={manifest.initialization.seed_policy}",
+        file=output,
+    )
+    print(
+        "Calibration: "
+        f"enabled={manifest.calibration.enabled} "
+        f"pilot_repetitions={manifest.calibration.pilot_repetitions} "
+        f"target_metric={manifest.calibration.target_metric} "
+        f"fit_method={manifest.calibration.fit_method}",
+        file=output,
+    )
+    if manifest.calibration.theory_reference_path:
+        p = Path(manifest.calibration.theory_reference_path)
+        payload = json.loads(p.read_text(encoding="utf-8"))
+        print(f"Theory reference: {p}", file=output)
+        print(f"Theory points: {len(payload.get('points', []))}", file=output)
     return 0

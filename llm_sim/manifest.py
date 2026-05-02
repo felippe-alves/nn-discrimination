@@ -6,8 +6,6 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
 import hashlib
-from .likert import get_likert_profile
-
 try:
     import tomllib
 except ModuleNotFoundError:  # pragma: no cover
@@ -70,15 +68,26 @@ class RuntimeConfig:
 
 
 @dataclass(frozen=True)
-class DiscriminationConfig:
-    group_salience_label: str
-
-
-@dataclass(frozen=True)
 class IdeologyQuestionnaireConfig:
     mode: str
     bank_path: str
     bank_version: str
+
+
+@dataclass(frozen=True)
+class InitializationConfig:
+    ideology_spread_profile: str
+    trust_baseline_profile: str
+    seed_policy: str
+
+
+@dataclass(frozen=True)
+class CalibrationConfig:
+    enabled: bool
+    pilot_repetitions: int
+    target_metric: str
+    fit_method: str
+    theory_reference_path: str
 
 
 @dataclass(frozen=True)
@@ -93,8 +102,9 @@ class LLMSimManifest:
     llm: LLMConfig
     issues: IssuesConfig
     runtime: RuntimeConfig
-    discrimination: DiscriminationConfig
     ideology_questionnaire: IdeologyQuestionnaireConfig
+    initialization: InitializationConfig
+    calibration: CalibrationConfig
     names_dataset_path: str
     persona_dataset_path: str
 
@@ -131,8 +141,9 @@ def load_manifest(path: str | Path) -> LLMSimManifest:
     llm = parsed["llm"]
     issues = parsed["issues"]
     runtime = parsed["runtime"]
-    discrimination = parsed.get("discrimination", {})
     ideology_questionnaire = parsed.get("ideology_questionnaire", {})
+    initialization = parsed.get("initialization", {})
+    calibration = parsed.get("calibration", {})
 
     points_raw = sweep.get("points", [])
     if not points_raw:
@@ -186,9 +197,6 @@ def load_manifest(path: str | Path) -> LLMSimManifest:
             parallelism=runtime.get("parallelism", 1),
             replay_mode=str(runtime.get("replay_mode", "off")),
         ),
-        discrimination=DiscriminationConfig(
-            group_salience_label=str(discrimination.get("group_salience_label", "moderate")),
-        ),
         ideology_questionnaire=IdeologyQuestionnaireConfig(
             mode=str(ideology_questionnaire.get("mode", "post_run")),
             bank_path=str(
@@ -205,6 +213,24 @@ def load_manifest(path: str | Path) -> LLMSimManifest:
             bank_version=str(
                 ideology_questionnaire.get("bank_version", "ideology-realistic-v1-60")
             ),
+        ),
+        initialization=InitializationConfig(
+            ideology_spread_profile=str(initialization.get("ideology_spread_profile", "medium")),
+            trust_baseline_profile=str(initialization.get("trust_baseline_profile", "medium")),
+            seed_policy=str(initialization.get("seed_policy", "fixed_per_run")),
+        ),
+        calibration=CalibrationConfig(
+            enabled=bool(calibration.get("enabled", False)),
+            pilot_repetitions=int(calibration.get("pilot_repetitions", 1)),
+            target_metric=str(calibration.get("target_metric", "r_mu_c")),
+            fit_method=str(calibration.get("fit_method", "monotone_abs_linear")),
+            theory_reference_path=str(
+                (
+                    resolved.parent / str(calibration.get("theory_reference_path", ""))
+                ).resolve()
+            )
+            if calibration.get("theory_reference_path")
+            else "",
         ),
         names_dataset_path=str(
             (
@@ -229,16 +255,24 @@ def validate_manifest(manifest: LLMSimManifest) -> LLMSimManifest:
         raise ValueError("num_agents_A must be <= num_agents")
     if manifest.issues.likert_profile not in {5, 7, 9}:
         raise ValueError("issues.likert_profile must be one of 5, 7, 9")
-    d_labels = {level.label for level in get_likert_profile(manifest.issues.likert_profile).d_levels}
-    if manifest.discrimination.group_salience_label not in d_labels:
-        raise ValueError(
-            f"discrimination.group_salience_label must be one of {sorted(d_labels)!r} "
-            f"for likert_profile={manifest.issues.likert_profile}"
-        )
+    if any(config != 5 for config in manifest.sweep.configs):
+        raise ValueError("case-5 parity mode requires sweep.configs to contain only config 5")
     if manifest.ideology_questionnaire.mode not in {"post_run", "pre_post", "per_macro_step"}:
         raise ValueError(
             "ideology_questionnaire.mode must be one of post_run, pre_post, per_macro_step"
         )
+    if manifest.initialization.ideology_spread_profile not in {"low", "medium", "high"}:
+        raise ValueError("initialization.ideology_spread_profile must be one of low, medium, high")
+    if manifest.initialization.trust_baseline_profile not in {"low", "medium", "high"}:
+        raise ValueError("initialization.trust_baseline_profile must be one of low, medium, high")
+    if manifest.initialization.seed_policy not in {"fixed_per_run", "fixed_per_point"}:
+        raise ValueError("initialization.seed_policy must be fixed_per_run or fixed_per_point")
+    if manifest.calibration.pilot_repetitions < 1:
+        raise ValueError("calibration.pilot_repetitions must be >= 1")
+    if manifest.calibration.target_metric not in {"r_w_mu", "r_mu_c", "r_c_w"}:
+        raise ValueError("calibration.target_metric must be one of r_w_mu, r_mu_c, r_c_w")
+    if manifest.calibration.fit_method not in {"monotone_abs_linear"}:
+        raise ValueError("calibration.fit_method currently supports only monotone_abs_linear")
     if not manifest.sweep.points:
         raise ValueError("sweep.points must be non-empty")
     return manifest

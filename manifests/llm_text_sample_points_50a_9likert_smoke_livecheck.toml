@@ -1,0 +1,49 @@
+agent_state_mode = "text"
+
+[experiment]
+name = "llm-text-v2-sample-points-50a-9likert-openai-compat-smoke-livecheck"
+description = "50-agent text-first experiment over selected phase-diagram sample points with fixed ideology questionnaire per macro step"
+sqlite_path = "../output/llm_text_sample_points_50a_9likert_smoke_livecheck.sqlite"
+notes = "Selected 6 sample points; fixed 60-item ideology questionnaire each macro step; real provider run"
+
+[population]
+num_agents = 50
+num_agents_A = 25
+interaction_steps = 1
+memory_window = 6
+
+[sweep]
+configs = [5]
+num_issues = 12
+
+[[sweep.points]]
+label = "p1_d_m050_fd_050"
+d = -0.5
+f_d = 0.5
+expected_phase = ""
+
+[llm]
+provider = "openai_compat"
+model = "openai/gpt-4.1-mini"
+temperature = 0.0
+max_tokens = 512
+response_format_version = "text-v2"
+
+[issues]
+bank_path = "../data/llm_issues_realistic_v2.json"
+bank_version = "realistic-v2"
+likert_profile = 9
+
+[ideology_questionnaire]
+mode = "per_macro_step"
+bank_path = "../data/ideology_questionnaire_realistic_v2_60.json"
+bank_version = "ideology-realistic-v2-60"
+
+[runtime]
+repetitions = 1
+base_seed = 42
+parallelism = 1
+replay_mode = "off"
+
+names_dataset_path = "../data/llm_fake_names_v1.json"
+persona_dataset_path = "../data/llm_persona_cards_v1.json"

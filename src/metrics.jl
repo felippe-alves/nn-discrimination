@@ -10,7 +10,7 @@ function _group_matrix_from_parties(parties::AbstractVector)
     group = Matrix{Float64}(undef, num_agents, num_agents)
     for i in 1:num_agents
         for j in 1:num_agents
-            group[i, j] = parties[i] == parties[j] ? 1.0 : -1.0
+            group[i, j] = parties[i] == parties[j] ? 1.0 : 0.0
         end
     end
     return group
@@ -27,12 +27,11 @@ function order_parameters_from_pairwise(rho::AbstractMatrix, eta::AbstractMatrix
     r_c_w = 0.0
 
     for i in 1:num_agents
-        for j in 1:num_agents
-            if i != j
-                r_w_mu += rho[i, j] * eta[i, j]
-                r_mu_c += group[i, j] * eta[i, j]
-                r_c_w += group[i, j] * rho[i, j]
-            end
+        for j in (i + 1):num_agents
+            eta_sym = eta[i, j] + eta[j, i]
+            r_w_mu += rho[i, j] * eta_sym
+            r_mu_c += group[i, j] * eta_sym
+            r_c_w += group[i, j] * rho[i, j]
         end
     end
 

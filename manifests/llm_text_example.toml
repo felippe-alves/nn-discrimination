@@ -13,7 +13,7 @@ interaction_steps = 4
 memory_window = 6
 
 [sweep]
-configs = [1]
+configs = [5]
 num_issues = 4
 
 [[sweep.points]]
@@ -46,9 +46,6 @@ bank_path = "../data/llm_issues_balanced_v1.json"
 bank_version = "balanced-v1"
 likert_profile = 7
 
-[discrimination]
-group_salience_label = "moderate"
-
 [ideology_questionnaire]
 mode = "post_run"
 bank_path = "../data/ideology_questionnaire_realistic_v1_60.json"
@@ -62,3 +59,14 @@ replay_mode = "off"
 
 names_dataset_path = "../data/llm_fake_names_v1.json"
 persona_dataset_path = "../data/llm_persona_cards_v1.json"
+
+[initialization]
+ideology_spread_profile = "medium"
+trust_baseline_profile = "medium"
+seed_policy = "fixed_per_run"
+
+[calibration]
+enabled = false
+pilot_repetitions = 1
+target_metric = "r_mu_c"
+fit_method = "monotone_abs_linear"

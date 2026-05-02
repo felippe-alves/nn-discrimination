@@ -63,13 +63,11 @@ def ideology_response_schema(likert_width: int) -> dict[str, Any]:
                 "items": {
                     "type": "object",
                     "additionalProperties": False,
-                    "required": ["agent_id", "question_id", "stance_label", "confidence_label", "rationale_tag"],
+                    "required": ["agent_id", "question_id", "stance_label"],
                     "properties": {
                         "agent_id": {"type": "integer", "minimum": 1},
                         "question_id": {"type": "string", "minLength": 1},
                         "stance_label": {"type": "string", "enum": labels},
-                        "confidence_label": {"type": "string", "enum": ["low", "medium", "high"]},
-                        "rationale_tag": {"type": "string", "enum": ["values", "evidence", "identity", "reciprocity", "uncertain"]},
                     },
                 },
             }

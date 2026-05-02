@@ -52,7 +52,15 @@ class OpenAICompatibleProvider(JSONProvider):
             if api_key is not None
             else os.environ.get("OPENAI_API_KEY") or os.environ.get("OPENROUTER_API_KEY")
         )
-        self.base_url = (base_url if base_url is not None else os.environ.get("OPENAI_BASE_URL", "https://api.openai.com/v1")).rstrip("/")
+        self.base_url = (
+            base_url
+            if base_url is not None
+            else (
+                os.environ.get("OPENAI_BASE_URL")
+                or os.environ.get("OPENROUTER_BASE_URL")
+                or "https://api.openai.com/v1"
+            )
+        ).rstrip("/")
         self.temperature = temperature
         self.max_tokens = max_tokens
         self.timeout = timeout
