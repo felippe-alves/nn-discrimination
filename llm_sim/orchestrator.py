@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 from typing import Any
+import os
 import random
 import json
 import hashlib
@@ -21,6 +22,7 @@ from .db import (
     store_final_state,
     store_metrics,
     store_questionnaire,
+    total_run_count,
 )
 from .issues import JsonIssueLoader
 from .likert import get_likert_profile
@@ -59,9 +61,9 @@ def execute_manifest(manifest: LLMSimManifest, *, resume: bool = False) -> Execu
     db = LLMSimDatabase(manifest.experiment.sqlite_path)
     experiment_id = initialize_manifest_runs(db, manifest, status="running")
     rows = pending_runs(db, experiment_id)
+    skipped = total_run_count(db, experiment_id) - len(rows)
     completed = 0
     failed = 0
-    skipped = 0
     bank = JsonIssueLoader().load(manifest.issues.bank_path, expected_version=manifest.issues.bank_version)
     ideology_bank = load_ideology_question_bank(
         manifest.ideology_questionnaire.bank_path,
@@ -246,7 +248,7 @@ def _run_one(
             likert_width=manifest.issues.likert_profile,
             scope="ideology_pre",
             provider=provider,
-            seed=seed + 50_000,
+            seed=seed + 1_000_000,
             run_id=run_id,
         )
         store_questionnaire(db, run_id, "ideology_pre", ideology_pre)
@@ -290,7 +292,7 @@ def _run_one(
                     provider.complete_json(
                         emitter_prompt,
                         emitter_schema,
-                        seed + i * 2,
+                        seed + 2_000_000 + i * 2,
                         {
                             "turn": "text_emitter",
                             "run_id": run_id,
@@ -325,7 +327,7 @@ def _run_one(
                     provider.complete_json(
                         receptor_prompt,
                         receptor_schema,
-                        seed + i * 2 + 1,
+                        seed + 2_000_000 + i * 2 + 1,
                         {
                             "turn": "text_receptor",
                             "run_id": run_id,
@@ -341,7 +343,7 @@ def _run_one(
                 issue_state[(receptor, issue)] = str(receptor_out["updated_stance_label"])
                 trust_state[(receptor, emitter)] = str(receptor_out["updated_trust_label"])
                 interaction_summary = str(receptor_out["reaction_summary"])
-                confidence_label = str(receptor_out.get("confidence_label", "medium"))
+                confidence_label = str(receptor_out.get("confidence_label", "moderate"))
             else:
                 # Deterministic fake update path with always-active case-5 discrimination guidance.
                 if rng.random() < 0.55:
@@ -363,7 +365,7 @@ def _run_one(
                     f"Discussed {issue}; case5_policy={policy_guidance['direction']} "
                     f"strength={policy_guidance['strength_label']}"
                 )
-                confidence_label = "medium"
+                confidence_label = "moderate"
 
             updated_stance_label = issue_state[(receptor, issue)]
             updated_stance_index = stance_label_to_index[updated_stance_label]
@@ -415,8 +417,9 @@ def _run_one(
                 }
             )
 
-            insert_interaction(db, run_id, i, receptor, emitter, issue, f"Discussed {issue}")
-            agent_profiles[receptor]["interaction_history"].append(
+            insert_interaction(db, run_id, i, receptor, emitter, issue, interaction_summary)
+            history = agent_profiles[receptor]["interaction_history"]
+            history.append(
                 {
                     "with_agent_id": emitter,
                     "with_agent_group": emitter_group,
@@ -424,6 +427,9 @@ def _run_one(
                     "summary": interaction_summary,
                 }
             )
+            window = manifest.population.memory_window
+            if len(history) > window:
+                agent_profiles[receptor]["interaction_history"] = history[-window:]
         if manifest.ideology_questionnaire.mode == "per_macro_step":
             step_payload = _build_ideology_payload(
                 agent_profiles=agent_profiles,
@@ -433,7 +439,7 @@ def _run_one(
                 likert_width=manifest.issues.likert_profile,
                 scope=f"ideology_step_{_step + 1}",
                 provider=provider,
-                seed=seed + 100_000 + _step,
+                seed=seed + 3_000_000 + _step,
                 run_id=run_id,
             )
             last_step_ideology_payload = step_payload
@@ -451,14 +457,14 @@ def _run_one(
         likert_width=manifest.issues.likert_profile,
         scope="ideology_post",
         provider=provider,
-        seed=seed + 200_000,
+        seed=seed + 4_000_000,
         run_id=run_id,
     )
     if manifest.ideology_questionnaire.mode in {"post_run", "pre_post"}:
         store_questionnaire(db, run_id, "ideology_post", ideology_post)
     trust_q = {"responses": [], "agent_prompts": {}}
     for agent_id in range(1, n + 1):
-        issue_state_rows = [{"issue_id": issue, "stance_label": issue_state[(agent_id, issue)], "confidence_label": "medium"} for issue in issue_ids]
+        issue_state_rows = [{"issue_id": issue, "stance_label": issue_state[(agent_id, issue)], "confidence_label": "moderate"} for issue in issue_ids]
         trust_rows_agent = [
             {
                 "target_agent_id": other,
@@ -506,7 +512,7 @@ def _run_one(
                 provider=provider,
                 prompt=prompt,
                 schema=schema,
-                seed=seed + 300_000 + agent_id,
+                seed=seed + 5_000_000 + agent_id,
                 metadata={"turn": "trust_questionnaire", "run_id": run_id, "agent_id": agent_id},
                 expected_target_ids=expected_target_ids,
                 current_labels={row["target_agent_id"]: row["trust_label"] for row in trust_rows_agent},
@@ -737,7 +743,7 @@ def _resolve_parallelism(value: int | str) -> int:
         return max(1, value)
     text = str(value).strip().lower()
     if text in {"auto", "max"}:
-        return 4
+        return os.cpu_count() or 4
     try:
         return max(1, int(text))
     except ValueError:
@@ -751,7 +757,7 @@ def _emitter_turn_schema(stance_labels: Sequence[str]) -> dict[str, Any]:
         "required": ["stance_label", "confidence_label", "utterance"],
         "properties": {
             "stance_label": {"type": "string", "enum": list(stance_labels)},
-            "confidence_label": {"type": "string", "enum": ["low", "medium", "high"]},
+            "confidence_label": {"type": "string", "enum": ["low", "moderate", "high"]},
             "utterance": {"type": "string", "minLength": 1},
         },
     }
@@ -761,12 +767,12 @@ def _receptor_turn_schema(stance_labels: Sequence[str], trust_labels: Sequence[s
     return {
         "type": "object",
         "additionalProperties": False,
-        "required": ["updated_stance_label", "updated_trust_label", "reaction_summary"],
+        "required": ["updated_stance_label", "updated_trust_label", "reaction_summary", "confidence_label"],
         "properties": {
             "updated_stance_label": {"type": "string", "enum": list(stance_labels)},
             "updated_trust_label": {"type": "string", "enum": list(trust_labels)},
             "reaction_summary": {"type": "string", "minLength": 1},
-            "confidence_label": {"type": "string", "enum": ["low", "medium", "high"]},
+            "confidence_label": {"type": "string", "enum": ["low", "moderate", "high"]},
         },
     }
 
@@ -829,6 +835,11 @@ def _render_receptor_turn_prompt(
                 f"bias_value={policy_guidance['bias_value']:+.3f}"
             ),
             (
+                "Minimum trust-shift rule: when Receptor discriminator=true and direction is not neutral, "
+                f"the updated trust label MUST move by at least {1 + int(policy_guidance.get('step_bonus', 0))} "
+                "ordinal levels in the required direction when possible within label bounds."
+            ),
+            (
                 "Deterministic rule: when Receptor discriminator=true, the guidance above is always active "
                 "for this interaction."
             ),
@@ -839,21 +850,21 @@ def _render_receptor_turn_prompt(
             "Emitter identity",
             json.dumps(emitter_profile.get("identity", {}), sort_keys=True),
             "Task",
-            "Update stance and trust labels using only allowed labels, provide optional confidence_label, and a short reaction summary.",
+            "Update stance and trust labels using only allowed labels, enforce the minimum trust-shift rule, provide optional confidence_label, and a short reaction summary.",
         ]
     )
 
 
 def _strength_label(abs_bias: float) -> tuple[str, int]:
-    if abs_bias < 0.2:
+    if abs_bias < 0.15:
         return "none", 0
-    if abs_bias < 0.4:
-        return "weak", 0
-    if abs_bias < 0.6:
+    if abs_bias < 0.35:
         return "moderate", 1
-    if abs_bias < 0.8:
-        return "strong", 1
-    return "extreme", 2
+    if abs_bias < 0.6:
+        return "strong", 2
+    if abs_bias < 0.85:
+        return "extreme", 3
+    return "extreme", 4
 
 
 def _discriminator_ids_case5(*, num_agents: int, num_agents_A: int, fd_value: float) -> set[int]:
@@ -917,7 +928,7 @@ def _stance_direction_agreement(
 
 
 def _confidence_weight(label: str) -> float:
-    return {"low": 0.5, "medium": 1.0, "high": 1.5}.get(label, 1.0)
+    return {"low": 0.5, "moderate": 1.0, "high": 1.5}.get(label, 1.0)
 
 
 def _make_deterministic_rng(seed: int, salt: str) -> random.Random:
@@ -942,7 +953,9 @@ def _choose_from_centered_band(
 
 
 def _label_to_value_map(labels: Sequence[str]) -> dict[str, float]:
-    if len(labels) <= 1:
+    if not labels:
+        return {}
+    if len(labels) == 1:
         return {str(labels[0]): 0.0}
     step = 2.0 / (len(labels) - 1)
     return {str(label): -1.0 + i * step for i, label in enumerate(labels)}
@@ -963,6 +976,9 @@ def _initialize_text_state(
     trust_labels = [l.label for l in profile.trust_levels]
     stance_center = (len(stance_labels) - 1) // 2
     trust_center = (len(trust_labels) - 1) // 2
+    # "fixed_per_point": all repetitions of a point share the same initial ideology/trust
+    # draw, so only step-level randomness varies across reps — isolates interaction noise.
+    # "fixed_per_run": each repetition gets a unique initial draw.
     seed_salt = point_label if manifest.initialization.seed_policy == "fixed_per_point" else f"{seed}"
     issue_state: dict[tuple[int, str], str] = {}
     trust_state: dict[tuple[int, int], str] = {}
@@ -1152,15 +1168,20 @@ def _complete_trust_with_retries(
     relaxed_schema = json.loads(json.dumps(schema))
     relaxed_schema.get("properties", {}).get("responses", {}).pop("minItems", None)
     relaxed_schema.get("properties", {}).get("responses", {}).pop("maxItems", None)
-    fallback_payload = validate_json_object(
-        provider.complete_json(
-            prompt + "\nSTRICT REQUIREMENT: Return all listed target_agent_id values exactly once.",
+    try:
+        fallback_payload = validate_json_object(
+            provider.complete_json(
+                prompt + "\nSTRICT REQUIREMENT: Return all listed target_agent_id values exactly once.",
+                relaxed_schema,
+                seed + max_attempts,
+                {**metadata, "attempt": max_attempts + 1, "fallback": True},
+            ),
             relaxed_schema,
-            seed + max_attempts,
-            {**metadata, "attempt": max_attempts + 1, "fallback": True},
-        ),
-        relaxed_schema,
-    )
+        )
+    except Exception as fallback_exc:
+        raise ProviderError(
+            f"Trust questionnaire failed after {max_attempts} retries and fallback attempt: {fallback_exc}"
+        ) from fallback_exc
     rows = list(fallback_payload.get("responses", []))
     by_target: dict[int, dict[str, Any]] = {}
     for row in rows:
@@ -1183,8 +1204,6 @@ def _complete_trust_with_retries(
     completed = {"responses": [by_target[tid] for tid in expected_target_ids]}
     _validate_agent_trust_responses(completed, expected_target_ids=expected_target_ids)
     drift = {"retry_attempts": retry_attempts, "fallback_fills": fallback_fills, "used_fallback": 1}
-    if last_error is not None:
-        return completed, drift
     return completed, drift
 
 

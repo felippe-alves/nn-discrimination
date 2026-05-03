@@ -40,6 +40,7 @@ def utc_now() -> str:
 
 def ensure_database(db: LLMSimDatabase) -> None:
     with db.connect() as conn:
+        conn.execute("PRAGMA journal_mode=WAL")
         conn.executescript(
             """
             CREATE TABLE IF NOT EXISTS experiments (
@@ -129,8 +130,9 @@ def initialize_manifest_runs(db: LLMSimDatabase, manifest: LLMSimManifest, *, st
                 (manifest.manifest_hash, manifest.experiment.name, manifest.experiment.sqlite_path, status, utc_now()),
             )
             exp_id = int(conn.execute("SELECT id FROM experiments WHERE manifest_hash = ?", (manifest.manifest_hash,)).fetchone()[0])
+            points = expand_points(manifest)
             point_ids: list[int] = []
-            for p in expand_points(manifest):
+            for p in points:
                 conn.execute(
                     "INSERT INTO points (experiment_id, label, config, d_value, fd_value, num_issues, expected_phase) VALUES (?, ?, ?, ?, ?, ?, ?)",
                     (exp_id, p.label, p.config, p.d_value, p.fd_value, p.num_issues, p.expected_phase),
@@ -138,7 +140,7 @@ def initialize_manifest_runs(db: LLMSimDatabase, manifest: LLMSimManifest, *, st
                 point_ids.append(int(conn.execute("SELECT last_insert_rowid()").fetchone()[0]))
             runs = expand_runs(manifest)
             idx = 0
-            for pid, p in zip(point_ids, expand_points(manifest)):
+            for pid, p in zip(point_ids, points):
                 for rep in range(1, p.repetitions + 1):
                     run = runs[idx]
                     idx += 1
@@ -149,6 +151,12 @@ def initialize_manifest_runs(db: LLMSimDatabase, manifest: LLMSimManifest, *, st
         else:
             exp_id = int(row[0])
         return exp_id
+
+
+def total_run_count(db: LLMSimDatabase, experiment_id: int) -> int:
+    with db.connect() as conn:
+        row = conn.execute("SELECT COUNT(*) FROM runs WHERE experiment_id = ?", (experiment_id,)).fetchone()
+        return int(row[0]) if row else 0
 
 
 def pending_runs(db: LLMSimDatabase, experiment_id: int) -> list[sqlite3.Row]:
@@ -217,7 +225,14 @@ def set_experiment_status(db: LLMSimDatabase, experiment_id: int, status: str) -
 
 
 def render_summary(db: LLMSimDatabase, manifest: LLMSimManifest) -> str:
-    exp_id = initialize_manifest_runs(db, manifest, status="running")
+    ensure_database(db)
+    with db.connect() as conn:
+        row = conn.execute(
+            "SELECT id FROM experiments WHERE manifest_hash = ?", (manifest.manifest_hash,)
+        ).fetchone()
+        exp_id = int(row[0]) if row else None
+    if exp_id is None:
+        return f"Experiment: {manifest.experiment.name}\nNo runs recorded yet.\n"
     with db.connect() as conn:
         rows = conn.execute(
             """

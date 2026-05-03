@@ -58,8 +58,11 @@ def compute_pairwise_order_parameters(
     stance_value = {
         label: ordinal_to_unit_interval(index + 1, likert_width) for index, label in enumerate(stance_labels)
     }
+    # Remap to [-1, +1] to match the theory's η_{I|J} = 1 - 2Φ(μ_{J|I}) convention,
+    # where +1 = fully trusted and -1 = fully distrusted.
     trust_value = {
-        label: ordinal_to_unit_interval(index + 1, likert_width) for index, label in enumerate(trust_labels)
+        label: 2.0 * ordinal_to_unit_interval(index + 1, likert_width) - 1.0
+        for index, label in enumerate(trust_labels)
     }
 
     question_index = {question_id: idx for idx, question_id in enumerate(question_ids)}

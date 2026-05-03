@@ -72,7 +72,7 @@ bank_version = "ideology-realistic-v2-60"
 [runtime]
 repetitions = 3
 base_seed = 42
-parallelism = 1
+parallelism = 6
 replay_mode = "off"
 
 names_dataset_path = "../data/llm_fake_names_v1.json"

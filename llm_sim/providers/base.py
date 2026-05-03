@@ -44,9 +44,20 @@ def _validate_value(value: Any, schema: dict[str, Any], path: str) -> None:
     elif schema_type == "array":
         if not isinstance(value, list):
             raise ProviderError(f"{path} must be an array.")
+        if "minItems" in schema and len(value) < int(schema["minItems"]):
+            raise ProviderError(f"{path} must have at least {schema['minItems']} items.")
+        if "maxItems" in schema and len(value) > int(schema["maxItems"]):
+            raise ProviderError(f"{path} must have at most {schema['maxItems']} items.")
         item_schema = schema.get("items", {})
         for index, item in enumerate(value):
             _validate_value(item, item_schema, f"{path}[{index}]")
+    elif schema_type == "integer":
+        if not isinstance(value, int) or isinstance(value, bool):
+            raise ProviderError(f"{path} must be an integer.")
+        if "minimum" in schema and value < int(schema["minimum"]):
+            raise ProviderError(f"{path} must be >= {schema['minimum']}.")
+        if "maximum" in schema and value > int(schema["maximum"]):
+            raise ProviderError(f"{path} must be <= {schema['maximum']}.")
     elif schema_type == "string":
         if not isinstance(value, str):
             raise ProviderError(f"{path} must be a string.")

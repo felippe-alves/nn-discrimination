@@ -251,6 +251,10 @@ def load_manifest(path: str | Path) -> LLMSimManifest:
 def validate_manifest(manifest: LLMSimManifest) -> LLMSimManifest:
     if manifest.agent_state_mode != "text":
         raise ValueError("v2 supports only agent_state_mode='text'")
+    if manifest.population.num_agents < 2:
+        raise ValueError("population.num_agents must be >= 2")
+    if manifest.population.interaction_steps < 1:
+        raise ValueError("population.interaction_steps must be >= 1")
     if manifest.population.num_agents_A > manifest.population.num_agents:
         raise ValueError("num_agents_A must be <= num_agents")
     if manifest.issues.likert_profile not in {5, 7, 9}:
@@ -281,8 +285,13 @@ def validate_manifest(manifest: LLMSimManifest) -> LLMSimManifest:
 def expand_points(manifest: LLMSimManifest) -> list[ExperimentPoint]:
     points: list[ExperimentPoint] = []
     n = manifest.population.num_agents
+    n_a = manifest.population.num_agents_A
+    n_b = n - n_a
     for p in manifest.sweep.points:
-        num_discriminators = int(round(p.f_d * max(1, n // 2)))
+        num_discriminators = (
+            min(n_a, int(round(p.f_d * max(1, n_a))))
+            + min(n_b, int(round(p.f_d * max(1, n_b))))
+        )
         for cfg in manifest.sweep.configs:
             points.append(
                 ExperimentPoint(

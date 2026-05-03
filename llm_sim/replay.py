@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import threading
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Any, Literal
@@ -12,6 +13,18 @@ from .providers.base import JSONProvider, ProviderError, validate_json_object
 
 
 ReplayMode = Literal["off", "record", "replay"]
+
+# Per-path write locks so concurrent threads recording to the same file don't interleave.
+_path_locks: dict[str, threading.Lock] = {}
+_path_locks_meta: threading.Lock = threading.Lock()
+
+
+def _get_path_lock(path: Path) -> threading.Lock:
+    key = str(path.resolve())
+    with _path_locks_meta:
+        if key not in _path_locks:
+            _path_locks[key] = threading.Lock()
+        return _path_locks[key]
 
 
 @dataclass(frozen=True)
@@ -92,8 +105,9 @@ class ReplayStore:
         record = key.as_record()
         record["response"] = validated
         self.path.parent.mkdir(parents=True, exist_ok=True)
-        with self.path.open("a", encoding="utf-8") as handle:
-            handle.write(json.dumps(record, sort_keys=True, separators=(",", ":")) + "\n")
+        with _get_path_lock(self.path):
+            with self.path.open("a", encoding="utf-8") as handle:
+                handle.write(json.dumps(record, sort_keys=True, separators=(",", ":")) + "\n")
 
     def _records(self) -> list[dict[str, Any]]:
         if not self.path.exists():

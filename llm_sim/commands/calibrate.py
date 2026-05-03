@@ -20,6 +20,12 @@ def run(manifest_path: str, *, output: TextIO) -> int:
         analysis_manifest = _calibration_manifest(manifest)
         report = execute_manifest(analysis_manifest, resume=False)
         print(f"Calibration pilot completed: {report.completed_runs}/{report.planned_runs} runs", file=output)
+        if report.failed_runs > 0:
+            print(
+                f"WARNING: {report.failed_runs} pilot run(s) failed. "
+                "Calibration will be computed from incomplete data and may be unreliable.",
+                file=output,
+            )
 
     db = LLMSimDatabase(analysis_manifest.experiment.sqlite_path)
     rows = _load_point_metrics(db)
