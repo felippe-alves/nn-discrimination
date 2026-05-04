@@ -35,8 +35,8 @@ f_d = 0.5
 expected_phase = ""
 
 [[sweep.points]]
-label = "p4_d_075_fd_050"
-d = 0.75
+label = "p4_d_150_fd_050"
+d = 1.5
 f_d = 0.5
 expected_phase = ""
 
@@ -82,6 +82,7 @@ persona_dataset_path = "../data/llm_persona_cards_v1.json"
 ideology_spread_profile = "medium"
 trust_baseline_profile = "medium"
 seed_policy = "fixed_per_point"
+group_center_shift = false
 
 [calibration]
 enabled = false

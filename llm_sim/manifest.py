@@ -79,6 +79,7 @@ class InitializationConfig:
     ideology_spread_profile: str
     trust_baseline_profile: str
     seed_policy: str
+    group_center_shift: bool
 
 
 @dataclass(frozen=True)
@@ -218,6 +219,7 @@ def load_manifest(path: str | Path) -> LLMSimManifest:
             ideology_spread_profile=str(initialization.get("ideology_spread_profile", "medium")),
             trust_baseline_profile=str(initialization.get("trust_baseline_profile", "medium")),
             seed_policy=str(initialization.get("seed_policy", "fixed_per_run")),
+            group_center_shift=bool(initialization.get("group_center_shift", True)),
         ),
         calibration=CalibrationConfig(
             enabled=bool(calibration.get("enabled", False)),

@@ -40,7 +40,7 @@ from .ideology_questionnaire import (
     load_ideology_question_bank,
     validate_ideology_responses,
 )
-from .order_parameters import compute_pairwise_order_parameters
+from .order_parameters import compute_pairwise_order_parameters, compute_r_c_w_only
 from .providers.base import JSONProvider, ProviderError, validate_json_object
 from .providers.openai_compat import OpenAICompatibleProvider
 from .replay import ReplayProvider, ReplayStore
@@ -239,6 +239,7 @@ def _run_one(
             "interaction_history": [],
         }
 
+    ideology_pre: dict[str, Any] | None = None
     if manifest.ideology_questionnaire.mode == "pre_post":
         ideology_pre = _build_ideology_payload(
             agent_profiles=agent_profiles,
@@ -550,6 +551,16 @@ def _run_one(
         likert_width=manifest.issues.likert_profile,
         question_ids=[question.question_id for question in ideology_bank.questions],
     )
+    r_c_w_pre: float | None = None
+    delta_r_c_w: float | None = None
+    if ideology_pre is not None:
+        r_c_w_pre = compute_r_c_w_only(
+            ideology_responses=list(ideology_pre["responses"]),
+            agent_groups=groups,
+            likert_width=manifest.issues.likert_profile,
+            question_ids=[q.question_id for q in ideology_bank.questions],
+        )
+        delta_r_c_w = float(metric_result.r_c_w) - r_c_w_pre
     store_metrics(
         db,
         run_id,
@@ -557,6 +568,8 @@ def _run_one(
         float(metric_result.r_mu_c),
         float(metric_result.r_c_w),
         "text_questionnaire_v3_draft_pairwise",
+        r_c_w_pre=r_c_w_pre,
+        delta_r_c_w=delta_r_c_w,
     )
     store_questionnaire(
         db,
@@ -983,9 +996,12 @@ def _initialize_text_state(
     issue_state: dict[tuple[int, str], str] = {}
     trust_state: dict[tuple[int, int], str] = {}
     for agent_id in range(1, num_agents + 1):
-        group_shift = 1 if groups[agent_id] == "A" else -1
-        d_shift = 1 if d_value > 0 else (-1 if d_value < 0 else 0)
-        center = max(0, min(len(stance_labels) - 1, stance_center + group_shift * d_shift))
+        if manifest.initialization.group_center_shift:
+            group_shift = 1 if groups[agent_id] == "A" else -1
+            d_shift = 1 if d_value > 0 else (-1 if d_value < 0 else 0)
+            center = max(0, min(len(stance_labels) - 1, stance_center + group_shift * d_shift))
+        else:
+            center = stance_center
         for issue in issue_ids:
             local_rng = _make_deterministic_rng(
                 seed,

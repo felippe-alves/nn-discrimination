@@ -11,6 +11,57 @@ from typing import Any
 from .likert import get_likert_profile, ordinal_to_unit_interval
 
 
+def compute_r_c_w_only(
+    *,
+    ideology_responses: list[dict[Any, Any]],
+    agent_groups: dict[int, str],
+    likert_width: int,
+    question_ids: Sequence[str],
+) -> float:
+    """Compute r_c_w from ideology vectors alone (no trust data needed).
+
+    Used to compute r_c_w at t=0 (pre-run) when only ideology_pre is available.
+    """
+    agent_ids = sorted(int(a) for a in agent_groups.keys())
+    if len(agent_ids) <= 1:
+        return 0.0
+
+    stance_labels = [level.label for level in get_likert_profile(likert_width).stance_levels]
+    stance_value = {
+        label: ordinal_to_unit_interval(index + 1, likert_width)
+        for index, label in enumerate(stance_labels)
+    }
+    question_index = {qid: idx for idx, qid in enumerate(question_ids)}
+    agent_index = {aid: idx for idx, aid in enumerate(agent_ids)}
+    num_agents = len(agent_ids)
+    num_questions = len(question_ids)
+
+    vectors = [[0.0] * num_questions for _ in range(num_agents)]
+    for row in ideology_responses:
+        aid = int(row["agent_id"])
+        qid = str(row["question_id"])
+        if aid in agent_index and qid in question_index:
+            vectors[agent_index[aid]][question_index[qid]] = float(stance_value[str(row["stance_label"])])
+
+    norms = [sqrt(sum(v * v for v in vec)) for vec in vectors]
+    group = [
+        [1.0 if agent_groups[agent_ids[i]] == agent_groups[agent_ids[j]] else 0.0 for j in range(num_agents)]
+        for i in range(num_agents)
+    ]
+
+    r_c_w = 0.0
+    for i in range(num_agents):
+        for j in range(i + 1, num_agents):
+            if norms[i] == 0.0 or norms[j] == 0.0:
+                rho = 0.0
+            else:
+                dot = sum(vectors[i][k] * vectors[j][k] for k in range(num_questions))
+                rho = dot / (norms[i] * norms[j])
+            r_c_w += group[i][j] * rho
+
+    return r_c_w / (num_agents * (num_agents - 1))
+
+
 @dataclass(frozen=True)
 class PairwiseMetricResult:
     r_w_mu: float

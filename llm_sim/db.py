@@ -113,6 +113,8 @@ def ensure_database(db: LLMSimDatabase) -> None:
                 r_w_mu REAL,
                 r_mu_c REAL,
                 r_c_w REAL,
+                r_c_w_pre REAL,
+                delta_r_c_w REAL,
                 computed_by TEXT,
                 computed_at TEXT
             );
@@ -211,12 +213,38 @@ def store_questionnaire(db: LLMSimDatabase, run_id: int, questionnaire_type: str
         )
 
 
-def store_metrics(db: LLMSimDatabase, run_id: int, r_w_mu: float, r_mu_c: float, r_c_w: float, computed_by: str) -> None:
+def store_metrics(
+    db: LLMSimDatabase,
+    run_id: int,
+    r_w_mu: float,
+    r_mu_c: float,
+    r_c_w: float,
+    computed_by: str,
+    *,
+    r_c_w_pre: float | None = None,
+    delta_r_c_w: float | None = None,
+) -> None:
     with db.connect() as conn:
+        conn.execute("PRAGMA journal_mode=WAL")
         conn.execute(
-            "INSERT OR REPLACE INTO run_metrics (run_id, metric_status, r_w_mu, r_mu_c, r_c_w, computed_by, computed_at) VALUES (?, 'completed', ?, ?, ?, ?, ?)",
-            (run_id, r_w_mu, r_mu_c, r_c_w, computed_by, utc_now()),
+            "ALTER TABLE run_metrics ADD COLUMN r_c_w_pre REAL"
+            if not _column_exists(conn, "run_metrics", "r_c_w_pre") else "SELECT 1"
         )
+        conn.execute(
+            "ALTER TABLE run_metrics ADD COLUMN delta_r_c_w REAL"
+            if not _column_exists(conn, "run_metrics", "delta_r_c_w") else "SELECT 1"
+        )
+        conn.execute(
+            "INSERT OR REPLACE INTO run_metrics "
+            "(run_id, metric_status, r_w_mu, r_mu_c, r_c_w, r_c_w_pre, delta_r_c_w, computed_by, computed_at) "
+            "VALUES (?, 'completed', ?, ?, ?, ?, ?, ?, ?)",
+            (run_id, r_w_mu, r_mu_c, r_c_w, r_c_w_pre, delta_r_c_w, computed_by, utc_now()),
+        )
+
+
+def _column_exists(conn: sqlite3.Connection, table: str, column: str) -> bool:
+    rows = conn.execute(f"PRAGMA table_info({table})").fetchall()
+    return any(str(row[1]) == column for row in rows)
 
 
 def set_experiment_status(db: LLMSimDatabase, experiment_id: int, status: str) -> None:
@@ -243,6 +271,8 @@ def render_summary(db: LLMSimDatabase, manifest: LLMSimManifest) -> str:
                    AVG(m.r_w_mu) AS r_w_mu_mean,
                    AVG(m.r_mu_c) AS r_mu_c_mean,
                    AVG(m.r_c_w) AS r_c_w_mean,
+                   AVG(m.r_c_w_pre) AS r_c_w_pre_mean,
+                   AVG(m.delta_r_c_w) AS delta_r_c_w_mean,
                    AVG(CASE WHEN qc.payload_json IS NULL THEN NULL ELSE json_extract(qc.payload_json, '$.compliance_ratio') END) AS compliance_mean
             FROM points p
             JOIN runs r ON r.point_id = p.id
@@ -265,10 +295,15 @@ def render_summary(db: LLMSimDatabase, manifest: LLMSimManifest) -> str:
         "",
     ]
     for row in rows:
+        delta_part = (
+            f" Δr_c_w={_fmt(row['delta_r_c_w_mean'])} (pre={_fmt(row['r_c_w_pre_mean'])})"
+            if row["delta_r_c_w_mean"] is not None
+            else ""
+        )
         lines.append(
             f"{row['label']}: total={row['total_runs']} completed={row['completed_runs']} failed={row['failed_runs']} "
-            f"r_w_mu={_fmt(row['r_w_mu_mean'])} r_mu_c={_fmt(row['r_mu_c_mean'])} r_c_w={_fmt(row['r_c_w_mean'])} "
-            f"compliance={_fmt(row['compliance_mean'])}"
+            f"r_w_mu={_fmt(row['r_w_mu_mean'])} r_mu_c={_fmt(row['r_mu_c_mean'])} r_c_w={_fmt(row['r_c_w_mean'])}"
+            f"{delta_part} compliance={_fmt(row['compliance_mean'])}"
         )
     return "\n".join(lines) + "\n"
 
