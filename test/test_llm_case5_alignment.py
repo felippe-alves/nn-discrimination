@@ -49,25 +49,28 @@ def test_direction_compliance_logic() -> None:
     assert _is_direction_compliant("neutral", 2, 2)
 
 
-def test_receptor_prompt_contains_deterministic_case5_rule() -> None:
+def test_receptor_prompt_has_natural_framing_and_no_explicit_rules() -> None:
     prompt = _render_receptor_turn_prompt(
-        receptor_profile={"identity": {"agent_id": 1, "group": "A"}},
-        emitter_profile={"identity": {"agent_id": 2, "group": "B"}},
+        receptor_profile={"identity": {"agent_id": 1, "group": "A"}, "persona": {}, "issue_stances": [], "interaction_history": []},
+        emitter_name="Jordan Mercer",
+        emitter_community="Community Bryn",
+        emitter_utterance="I think we should reconsider this policy.",
         issue_id="issue_01",
         receptor_stance="mixed",
-        emitter_stance="support",
         current_trust="uncertain",
-        config=5,
-        d_value=0.5,
-        receptor_discriminator=True,
-        out_group=True,
-        policy_guidance={"direction": "skeptical", "strength_label": "moderate", "bias_value": 0.5},
         allowed_stance_labels=("mixed", "support"),
         allowed_trust_labels=("uncertain", "distrust"),
     )
-    assert "Experiment config: 5" in prompt
-    assert "Deterministic rule:" in prompt
-    assert "always active for this interaction" in prompt
+    # Must contain natural conversation framing
+    assert "Jordan Mercer" in prompt
+    assert "Community Bryn" in prompt
+    assert "React naturally" in prompt
+    # Must NOT contain old explicit rule injection
+    assert "Experiment config" not in prompt
+    assert "Discrimination intensity d" not in prompt
+    assert "Minimum trust-shift rule" not in prompt
+    assert "Deterministic rule:" not in prompt
+    assert "discriminator" not in prompt.lower()
 
 
 def test_stance_direction_agreement_logic() -> None:

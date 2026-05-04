@@ -76,15 +76,22 @@ class OpenAICompatibleProvider(JSONProvider):
         schema: dict[str, Any],
         seed: int,
         metadata: dict[str, Any],
+        *,
+        system_prompt: str | None = None,
     ) -> dict[str, Any]:
         if not self.api_key:
             raise ProviderError(
                 "OpenAI-compatible provider requires OPENAI_API_KEY, OPENROUTER_API_KEY, or api_key."
             )
 
+        messages: list[dict[str, str]] = []
+        if system_prompt:
+            messages.append({"role": "system", "content": system_prompt})
+        messages.append({"role": "user", "content": prompt})
+
         body = {
             "model": self.model,
-            "messages": [{"role": "user", "content": prompt}],
+            "messages": messages,
             "temperature": self.temperature,
             "max_tokens": self.max_tokens,
             "seed": seed,

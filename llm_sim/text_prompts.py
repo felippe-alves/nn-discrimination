@@ -9,6 +9,81 @@ from .text_questionnaires import issue_questionnaire_schema, trust_questionnaire
 
 TEXT_PROMPT_TEMPLATE_VERSION = "text-v2"
 
+# Human-readable community labels for the two abstract groups.
+COMMUNITY_NAMES: dict[str, str] = {
+    "A": "Community Aldea",
+    "B": "Community Bryn",
+}
+
+
+def _implicit_bias_prior(d_value: float, is_discriminator: bool) -> str:
+    """Return the implicit in-group bias sentence for the system prompt."""
+    if not is_discriminator:
+        return (
+            "You evaluate arguments on their logical merits and the evidence presented. "
+            "The speaker's background or community membership does not systematically "
+            "influence your judgment of their credibility."
+        )
+    abs_d = abs(d_value)
+    if abs_d < 0.15:
+        return (
+            "You try to be fair to everyone and evaluate people mostly on what they say, "
+            "though you feel a mild natural familiarity with people from your own community."
+        )
+    if abs_d < 0.4:
+        return (
+            "You feel a natural sense of familiarity and affinity with people from your "
+            "own community. While you aim to be fair, you tend to be somewhat more cautious "
+            "when evaluating claims made by people from outside your community."
+        )
+    if abs_d < 0.7:
+        return (
+            "You find it considerably easier to relate to and trust people from your own "
+            "community. You approach people from other communities with genuine skepticism "
+            "and hold their claims to a higher standard before accepting them."
+        )
+    if abs_d < 1.0:
+        return (
+            "You are strongly loyal to your community and its members. You view people from "
+            "other communities with substantial distrust and are rarely moved by their "
+            "arguments, while giving fellow community members significant benefit of the doubt."
+        )
+    return (
+        "You are fiercely loyal to your community above all else. You view outsiders as "
+        "fundamentally unreliable and their arguments as likely self-serving or manipulative. "
+        "You prioritize defending your community's perspective and rarely update your views "
+        "based on what outsiders say."
+    )
+
+
+def render_system_prompt(
+    *,
+    name: str,
+    group: str,
+    is_discriminator: bool,
+    d_value: float,
+    persona_description: str,
+) -> str:
+    """Build the per-agent system message that establishes human identity and implicit bias.
+
+    This is the only place the discrimination field d enters the prompt — encoded as
+    qualitative in-group affinity language, never as a numeric parameter or explicit rule.
+    """
+    community = COMMUNITY_NAMES.get(group, f"Community {group}")
+    bias_prior = _implicit_bias_prior(d_value, is_discriminator)
+    return "\n\n".join(
+        [
+            f"You are {name}, a person from {community} participating in an ongoing community discussion forum.",
+            f"Your character: {persona_description}",
+            bias_prior,
+            (
+                f"Respond entirely as {name} would — in first person, from your own perspective "
+                "and values. Do not mention that you are an AI, do not break character, and do "
+                "not acknowledge any experimental or simulation context in your responses."
+            ),
+        ]
+    )
+
 
 def render_agent_prompt_template(*, agent_profile: dict[str, Any], task: str, output_schema: dict[str, Any]) -> str:
     return "\n".join(

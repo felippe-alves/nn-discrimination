@@ -392,16 +392,14 @@ def deterministic_persona_profile(identity: AgentIdentity, *, seed: int = 0) -> 
     certainty = CERTAINTY_TENDENCIES[(identity.agent_id + seed) % len(CERTAINTY_TENDENCIES)]
     openness = OPENNESS_LABELS[(identity.agent_id + (1 if identity.discriminator else 0) + seed) % len(OPENNESS_LABELS)]
     style = COMMUNICATION_STYLES[rng.randrange(len(COMMUNICATION_STYLES))]
-    group_phrase = "group A" if identity.group == "A" else "group B"
-    discriminator_phrase = " and tends to weigh group membership strongly" if identity.discriminator else ""
     return PersonaProfile(
         value_priorities=priorities,
         communication_style=style,
         certainty_tendency=certainty,
         openness_to_disagreement=openness,
         self_description=(
-            f"Agent {identity.agent_id} belongs to abstract {group_phrase}"
-            f"{discriminator_phrase}; they prefer {style} exchanges."
+            f"A person with {certainty} certainty and {openness} openness to disagreement, "
+            f"preferring {style} exchanges."
         ),
     )
 
@@ -447,8 +445,6 @@ def persona_from_latent_traits(identity: AgentIdentity, latent_traits: LatentTra
     priorities = priorities_by_archetype[latent_traits.archetype_label]
     certainty = "firm" if latent_traits.conviction_rigidity >= 0.65 else "balanced" if latent_traits.conviction_rigidity >= 0.4 else "tentative"
     openness = "open" if latent_traits.out_group_openness >= 0.65 else "selective" if latent_traits.out_group_openness >= 0.35 else "guarded"
-    group_phrase = "group A" if identity.group == "A" else "group B"
-    discriminator_phrase = " and tends to read social cues through group membership" if identity.discriminator else ""
     description_variants = {
         "cautious_communitarian": "values social cohesion and measured compromise",
         "independent_skeptic": "prefers evidence before yielding to consensus",
@@ -462,9 +458,9 @@ def persona_from_latent_traits(identity: AgentIdentity, latent_traits: LatentTra
         certainty_tendency=certainty,
         openness_to_disagreement=openness,
         self_description=(
-            f"Agent {identity.agent_id} belongs to abstract {group_phrase}{discriminator_phrase}, "
-            f"{description_variants[latent_traits.archetype_label]}, and prefers "
-            f"{latent_traits.expressive_style} exchanges."
+            f"A person who {description_variants[latent_traits.archetype_label]}, "
+            f"with {certainty} certainty and {openness} openness to disagreement, "
+            f"preferring {latent_traits.expressive_style} exchanges."
         ),
     )
 

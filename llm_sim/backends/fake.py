@@ -28,6 +28,8 @@ class FakeBackend:
         schema: dict[str, Any],
         seed: int,
         metadata: dict[str, Any],
+        *,
+        system_prompt: str | None = None,
     ) -> dict[str, Any]:
         if metadata.get("turn") == "text_persona" or _is_text_persona_schema(schema):
             return self._text_persona_response(prompt, seed)
@@ -117,20 +119,14 @@ class FakeBackend:
             (seed + agent_id + (1 if discriminator else 0)) % len(CERTAINTY_TENDENCIES)
         ]
         openness = OPENNESS_LABELS[(seed + agent_id + 2) % len(OPENNESS_LABELS)]
-        group = str(agent.get("group", "A"))
-        discriminator_phrase = (
-            "weighs abstract group membership strongly"
-            if discriminator
-            else "weighs claims without group emphasis"
-        )
         return {
             "value_priorities": priorities,
             "communication_style": style,
             "certainty_tendency": certainty,
             "openness_to_disagreement": openness,
             "self_description": (
-                f"Agent {agent_id} belongs to abstract group {group} and {discriminator_phrase}; "
-                f"the agent prefers {style} exchanges."
+                f"A person with {certainty} certainty and {openness} openness to disagreement, "
+                f"preferring {style} exchanges."
             ),
         }
 

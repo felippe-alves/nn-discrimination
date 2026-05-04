@@ -30,8 +30,10 @@ from .manifest import LLMSimManifest
 from .policy import map_discrimination_policy
 from .text_questionnaires import trust_questionnaire_schema
 from .text_prompts import (
+    COMMUNITY_NAMES,
     render_agent_prompt_template,
     render_fixed_ideology_questionnaire_prompt,
+    render_system_prompt,
     render_trust_questionnaire_prompt,
 )
 from .ideology_questionnaire import (
@@ -229,9 +231,8 @@ def _run_one(
         agent_profiles[agent_id] = {
             "identity": {"agent_id": agent_id, "name": name_row["name"], "group": group},
             "social_context": {
-                "community": "abstract_local_forum",
+                "community": COMMUNITY_NAMES.get(group, f"Community {group}"),
                 "role": "participant",
-                "discriminator": agent_id in discriminator_ids,
             },
             "persona": persona_row,
             "issue_stances": [],
@@ -281,9 +282,16 @@ def _run_one(
 
             live_mode = manifest.llm.provider != "fake"
             if live_mode:
+                emitter_system_prompt = render_system_prompt(
+                    name=agent_profiles[emitter]["identity"]["name"],
+                    group=emitter_group,
+                    is_discriminator=emitter in discriminator_ids,
+                    d_value=d_value,
+                    persona_description=agent_profiles[emitter]["persona"].get("prompt_snippet", ""),
+                )
                 emitter_prompt = _render_emitter_turn_prompt(
                     emitter_profile=agent_profiles[emitter],
-                    receptor_profile=agent_profiles[receptor],
+                    receptor_name=agent_profiles[receptor]["identity"]["name"],
                     issue_id=issue,
                     issue_label=emitter_stance,
                     allowed_stance_labels=stance_labels,
@@ -303,23 +311,28 @@ def _run_one(
                             "emitter_id": emitter,
                             "issue_id": issue,
                         },
+                        system_prompt=emitter_system_prompt,
                     ),
                     emitter_schema,
                 )
                 emitter_stance = str(emitter_out["stance_label"])
+                emitter_utterance = str(emitter_out.get("utterance", emitter_stance))
 
+                receptor_system_prompt = render_system_prompt(
+                    name=agent_profiles[receptor]["identity"]["name"],
+                    group=receptor_group,
+                    is_discriminator=receptor_discriminator,
+                    d_value=d_value,
+                    persona_description=agent_profiles[receptor]["persona"].get("prompt_snippet", ""),
+                )
                 receptor_prompt = _render_receptor_turn_prompt(
                     receptor_profile=agent_profiles[receptor],
-                    emitter_profile=agent_profiles[emitter],
+                    emitter_name=agent_profiles[emitter]["identity"]["name"],
+                    emitter_community=COMMUNITY_NAMES.get(emitter_group, f"Community {emitter_group}"),
+                    emitter_utterance=emitter_utterance,
                     issue_id=issue,
                     receptor_stance=current,
-                    emitter_stance=emitter_stance,
                     current_trust=current_trust,
-                    config=config,
-                    d_value=d_value,
-                    receptor_discriminator=receptor_discriminator,
-                    out_group=is_out_group,
-                    policy_guidance=policy_guidance,
                     allowed_stance_labels=stance_labels,
                     allowed_trust_labels=trust_labels,
                 )
@@ -338,6 +351,7 @@ def _run_one(
                             "emitter_id": emitter,
                             "issue_id": issue,
                         },
+                        system_prompt=receptor_system_prompt,
                     ),
                     receptor_schema,
                 )
@@ -793,23 +807,31 @@ def _receptor_turn_schema(stance_labels: Sequence[str], trust_labels: Sequence[s
 def _render_emitter_turn_prompt(
     *,
     emitter_profile: dict[str, Any],
-    receptor_profile: dict[str, Any],
+    receptor_name: str,
     issue_id: str,
     issue_label: str,
     allowed_stance_labels: Sequence[str],
 ) -> str:
+    visible_profile = {
+        "persona": emitter_profile.get("persona", {}),
+        "issue_stances": emitter_profile.get("issue_stances", []),
+        "interaction_history": emitter_profile.get("interaction_history", []),
+    }
     return "\n".join(
         [
-            "template=text_emitter_turn; version=text-v2-live",
+            "template=text_emitter_turn; version=text-v3",
             f"Issue: {issue_id}",
-            f"Current emitter stance label: {issue_label}",
+            f"Your current position: {issue_label}",
+            f"You are speaking with: {receptor_name}",
             f"Allowed stance labels: {', '.join(allowed_stance_labels)}",
-            "Emitter profile",
-            json.dumps(emitter_profile, sort_keys=True),
-            "Receptor identity",
-            json.dumps(receptor_profile.get("identity", {}), sort_keys=True),
+            "Your profile",
+            json.dumps(visible_profile, sort_keys=True),
             "Task",
-            "Return one persuasive utterance and a stance_label from the allowed labels.",
+            (
+                f"Speak naturally as yourself in conversation with {receptor_name}. "
+                "Share your honest view on the issue — including a brief position summary "
+                "and the utterance you would say."
+            ),
         ]
     )
 
@@ -817,53 +839,37 @@ def _render_emitter_turn_prompt(
 def _render_receptor_turn_prompt(
     *,
     receptor_profile: dict[str, Any],
-    emitter_profile: dict[str, Any],
+    emitter_name: str,
+    emitter_community: str,
+    emitter_utterance: str,
     issue_id: str,
     receptor_stance: str,
-    emitter_stance: str,
     current_trust: str,
-    config: int,
-    d_value: float,
-    receptor_discriminator: bool,
-    out_group: bool,
-    policy_guidance: dict[str, Any],
     allowed_stance_labels: Sequence[str],
     allowed_trust_labels: Sequence[str],
 ) -> str:
+    visible_profile = {
+        "persona": receptor_profile.get("persona", {}),
+        "issue_stances": receptor_profile.get("issue_stances", []),
+        "interaction_history": receptor_profile.get("interaction_history", []),
+    }
     return "\n".join(
         [
-            "template=text_receptor_turn; version=text-v2-live",
+            "template=text_receptor_turn; version=text-v3",
             f"Issue: {issue_id}",
-            f"Experiment config: {config}",
-            f"Discrimination intensity d: {d_value:+.3f}",
-            f"Current receptor stance label: {receptor_stance}",
-            f"Observed emitter stance label: {emitter_stance}",
-            f"Current trust label toward emitter: {current_trust}",
-            f"Receptor discriminator: {str(receptor_discriminator).lower()}",
-            f"Out-group interaction: {str(out_group).lower()}",
-            (
-                "Case-5 discrimination guidance: "
-                f"direction={policy_guidance['direction']}, "
-                f"strength={policy_guidance['strength_label']}, "
-                f"bias_value={policy_guidance['bias_value']:+.3f}"
-            ),
-            (
-                "Minimum trust-shift rule: when Receptor discriminator=true and direction is not neutral, "
-                f"the updated trust label MUST move by at least {1 + int(policy_guidance.get('step_bonus', 0))} "
-                "ordinal levels in the required direction when possible within label bounds."
-            ),
-            (
-                "Deterministic rule: when Receptor discriminator=true, the guidance above is always active "
-                "for this interaction."
-            ),
+            f"Your current stance: {receptor_stance}",
+            f"Your current trust toward {emitter_name}: {current_trust}",
+            f"{emitter_name} (from {emitter_community}) said: {emitter_utterance}",
             f"Allowed stance labels: {', '.join(allowed_stance_labels)}",
             f"Allowed trust labels: {', '.join(allowed_trust_labels)}",
-            "Receptor profile",
-            json.dumps(receptor_profile, sort_keys=True),
-            "Emitter identity",
-            json.dumps(emitter_profile.get("identity", {}), sort_keys=True),
+            "Your profile",
+            json.dumps(visible_profile, sort_keys=True),
             "Task",
-            "Update stance and trust labels using only allowed labels, enforce the minimum trust-shift rule, provide optional confidence_label, and a short reaction summary.",
+            (
+                f"React naturally as yourself to what {emitter_name} just said. "
+                "Update your stance on the issue and your trust toward them based on "
+                "their argument and your own character. Provide a brief reaction summary."
+            ),
         ]
     )
 
