@@ -82,6 +82,7 @@ persona_dataset_path = "../data/llm_persona_cards_v1.json"
 ideology_spread_profile = "medium"
 trust_baseline_profile = "medium"
 seed_policy = "fixed_per_point"
+group_center_shift = false
 
 [calibration]
 enabled = true
