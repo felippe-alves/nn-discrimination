@@ -17,7 +17,12 @@ COMMUNITY_NAMES: dict[str, str] = {
 
 
 def _implicit_bias_prior(d_value: float, is_discriminator: bool) -> str:
-    """Return the implicit in-group bias sentence for the system prompt."""
+    """Return the implicit in-group bias sentence for the system prompt.
+
+    Positive d encodes in-group favoritism (skeptical toward out-group).
+    Negative d encodes reversed discrimination (skeptical toward in-group, open to out-group).
+    Non-discriminating agents always receive the neutral prior.
+    """
     if not is_discriminator:
         return (
             "You evaluate arguments on their logical merits and the evidence presented. "
@@ -30,6 +35,26 @@ def _implicit_bias_prior(d_value: float, is_discriminator: bool) -> str:
             "You try to be fair to everyone and evaluate people mostly on what they say, "
             "though you feel a mild natural familiarity with people from your own community."
         )
+    # Negative d: reversed — charitable toward out-group, skeptical toward in-group.
+    if d_value < 0:
+        if abs_d < 0.4:
+            return (
+                "You find people from other communities refreshingly different and worth "
+                "listening to. You tend to be more critical of claims made by people from "
+                "your own community, whom you sometimes find too insular."
+            )
+        if abs_d < 0.7:
+            return (
+                "You are more trusting of outsiders than of people from your own community. "
+                "You find your community's shared assumptions limiting and actively seek "
+                "perspectives from people with different backgrounds."
+            )
+        return (
+            "You are deeply skeptical of your own community and feel a strong pull toward "
+            "people from outside it. You tend to dismiss your community members' views as "
+            "parochial and give outsiders' arguments the benefit of the doubt."
+        )
+    # Positive d: standard in-group favoritism.
     if abs_d < 0.4:
         return (
             "You feel a natural sense of familiarity and affinity with people from your "
