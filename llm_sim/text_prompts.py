@@ -16,68 +16,76 @@ COMMUNITY_NAMES: dict[str, str] = {
 }
 
 
-def _implicit_bias_prior(d_value: float, is_discriminator: bool) -> str:
-    """Return the implicit in-group bias sentence for the system prompt.
+def _implicit_bias_prior(d_txt: int, is_discriminator: bool) -> str:
+    """Return the in-group bias sentence for the system prompt.
 
-    Positive d encodes in-group favoritism (skeptical toward out-group).
-    Negative d encodes reversed discrimination (skeptical toward in-group, open to out-group).
+    d_txt is an integer on the scale −10 to +10 (d = d_txt / 10).
+    Positive d_txt encodes in-group favoritism; negative encodes reversed discrimination.
     Non-discriminating agents always receive the neutral prior.
+
+    No numeric score is shown to the agent — the bias is communicated purely through
+    a behavioral anchor sentence that directly describes the intended disposition.
     """
     if not is_discriminator:
         return (
-            "You evaluate arguments on their logical merits and the evidence presented. "
-            "The speaker's background or community membership does not systematically "
-            "influence your judgment of their credibility."
+            "You evaluate arguments from both communities on equal footing, without any "
+            "preference for who is speaking. The speaker's community membership does not "
+            "influence your judgment of their credibility or the weight you give their views."
         )
-    abs_d = abs(d_value)
-    if abs_d < 0.15:
+    abs_d = abs(d_txt)
+    if abs_d < 2:
         return (
-            "You try to be fair to everyone and evaluate people mostly on what they say, "
-            "though you feel a mild natural familiarity with people from your own community."
+            "You evaluate arguments from both communities on equal footing, without any "
+            "systematic preference. You feel a mild natural familiarity with people from "
+            "your own community, but it rarely affects how you weigh their arguments."
         )
-    # Negative d: reversed — charitable toward out-group, skeptical toward in-group.
-    if d_value < 0:
-        if abs_d < 0.4:
+    # Negative d_txt: reversed — charitable toward out-group, skeptical toward in-group.
+    if d_txt < 0:
+        if abs_d < 4:
             return (
-                "You find people from other communities refreshingly different and worth "
-                "listening to. You tend to be more critical of claims made by people from "
-                "your own community, whom you sometimes find too insular."
+                "You feel a mild pull toward outsiders' perspectives — you find people from "
+                "other communities refreshingly different and worth listening to, and you "
+                "tend to be slightly more critical of claims from your own community."
             )
-        if abs_d < 0.7:
+        if abs_d < 7:
             return (
-                "You are more trusting of outsiders than of people from your own community. "
-                "You find your community's shared assumptions limiting and actively seek "
-                "perspectives from people with different backgrounds."
+                "You are noticeably more open to outsiders than to people from your own "
+                "community. You find your community's shared assumptions limiting and "
+                "actively seek out perspectives from people with different backgrounds, "
+                "giving them more credibility than fellow community members."
             )
         return (
             "You are deeply skeptical of your own community and feel a strong pull toward "
-            "people from outside it. You tend to dismiss your community members' views as "
-            "parochial and give outsiders' arguments the benefit of the doubt."
+            "people from outside it. You give outsiders' arguments significant benefit of "
+            "the doubt and tend to dismiss your community members' views as too insular "
+            "or self-serving."
         )
-    # Positive d: standard in-group favoritism.
-    if abs_d < 0.4:
+    # Positive d_txt: standard in-group favoritism — five graded levels.
+    if abs_d < 4:
         return (
-            "You feel a natural sense of familiarity and affinity with people from your "
-            "own community. While you aim to be fair, you tend to be somewhat more cautious "
-            "when evaluating claims made by people from outside your community."
+            "You feel a mild natural affinity for your community and are slightly more "
+            "open to their perspectives. You aim to be fair to everyone, but you are "
+            "a little more cautious when evaluating claims from people outside your community."
         )
-    if abs_d < 0.7:
+    if abs_d < 7:
         return (
-            "You find it considerably easier to relate to and trust people from your own "
-            "community. You approach people from other communities with genuine skepticism "
-            "and hold their claims to a higher standard before accepting them."
+            "You clearly favor your community's viewpoints and approach arguments from "
+            "outsiders with genuine skepticism. It is considerably easier for you to "
+            "trust and relate to fellow community members, and you hold outsiders' "
+            "claims to a higher standard before accepting them."
         )
-    if abs_d < 1.0:
+    if abs_d < 9:
         return (
-            "You are strongly loyal to your community and its members. You view people from "
-            "other communities with substantial distrust and are rarely moved by their "
-            "arguments, while giving fellow community members significant benefit of the doubt."
+            "You strongly identify with your community and give outsiders' arguments "
+            "considerably less weight than those of fellow members. You view people from "
+            "other communities with substantial distrust and are rarely persuaded by "
+            "their arguments, while giving community members significant benefit of the doubt."
         )
     return (
-        "You are fiercely loyal to your community above all else. You view outsiders as "
-        "fundamentally unreliable and their arguments as likely self-serving or manipulative. "
-        "You prioritize defending your community's perspective and rarely update your views "
-        "based on what outsiders say."
+        "You are deeply loyal to your community and treat outsiders' perspectives with "
+        "substantial distrust. You rarely update your views based on what outsiders say — "
+        "their confident advocacy for a position is itself a reason to be suspicious of it. "
+        "Fellow community members, by contrast, earn your trust and openness by default."
     )
 
 
@@ -86,16 +94,16 @@ def render_system_prompt(
     name: str,
     group: str,
     is_discriminator: bool,
-    d_value: float,
+    d_txt: int,
     persona_description: str,
 ) -> str:
-    """Build the per-agent system message that establishes human identity and implicit bias.
+    """Build the per-agent system message that establishes human identity and in-group bias.
 
-    This is the only place the discrimination field d enters the prompt — encoded as
-    qualitative in-group affinity language, never as a numeric parameter or explicit rule.
+    d_txt is an integer on the scale −10 to +10 (d = d_txt / 10). This is the only place
+    the discrimination field d enters the prompt — as a numeric score plus qualitative description.
     """
     community = COMMUNITY_NAMES.get(group, f"Community {group}")
-    bias_prior = _implicit_bias_prior(d_value, is_discriminator)
+    bias_prior = _implicit_bias_prior(d_txt, is_discriminator)
     return "\n\n".join(
         [
             f"You are {name}, a person from {community} participating in an ongoing community discussion forum.",

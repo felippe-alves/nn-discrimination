@@ -25,11 +25,13 @@ class JSONProvider(ABC):
         metadata: dict[str, Any],
         *,
         system_prompt: str | None = None,
+        max_tokens: int | None = None,
     ) -> dict[str, Any]:
         """Return a plain dict matching ``schema``.
 
         Implementations must not return provider-native wrapper objects.
         ``system_prompt``, when provided, is sent as the system role message before the user prompt.
+        ``max_tokens``, when provided, overrides the provider-level default for this call only.
         """
 
 

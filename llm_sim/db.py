@@ -86,6 +86,13 @@ def ensure_database(db: LLMSimDatabase) -> None:
                 created_at TEXT NOT NULL,
                 FOREIGN KEY(run_id) REFERENCES runs(id)
             );
+            CREATE TABLE IF NOT EXISTS issue_stances_initial (
+                run_id INTEGER NOT NULL,
+                agent_id INTEGER NOT NULL,
+                issue_id TEXT NOT NULL,
+                stance_label TEXT NOT NULL,
+                PRIMARY KEY(run_id, agent_id, issue_id)
+            );
             CREATE TABLE IF NOT EXISTS issue_stances_final (
                 run_id INTEGER NOT NULL,
                 agent_id INTEGER NOT NULL,
@@ -190,6 +197,14 @@ def insert_interaction(db: LLMSimDatabase, run_id: int, i: int, receptor_id: int
         conn.execute(
             "INSERT INTO interactions (run_id, interaction_index, receptor_id, emitter_id, issue_id, utterance, created_at) VALUES (?, ?, ?, ?, ?, ?, ?)",
             (run_id, i, receptor_id, emitter_id, issue_id, utterance, utc_now()),
+        )
+
+
+def store_initial_stances(db: LLMSimDatabase, run_id: int, issue_rows: list[tuple[int, str, str]]) -> None:
+    with db.connect() as conn:
+        conn.executemany(
+            "INSERT OR REPLACE INTO issue_stances_initial (run_id, agent_id, issue_id, stance_label) VALUES (?, ?, ?, ?)",
+            [(run_id, a, issue, label) for a, issue, label in issue_rows],
         )
 
 

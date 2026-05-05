@@ -50,6 +50,11 @@ class LLMConfig:
     temperature: float
     max_tokens: int
     response_format_version: str
+    max_inflight_requests: int
+    use_strict_schema: bool
+    base_url: str | None
+    api_key_env: str | None
+    request_timeout_seconds: float
 
 
 @dataclass(frozen=True)
@@ -186,6 +191,11 @@ def load_manifest(path: str | Path) -> LLMSimManifest:
             temperature=float(llm.get("temperature", 0.0)),
             max_tokens=int(llm.get("max_tokens", 512)),
             response_format_version=str(llm.get("response_format_version", "text-v2")),
+            max_inflight_requests=int(llm.get("max_inflight_requests", 1)),
+            use_strict_schema=bool(llm.get("use_strict_schema", True)),
+            base_url=str(llm["base_url"]) if "base_url" in llm else None,
+            api_key_env=str(llm["api_key_env"]) if "api_key_env" in llm else None,
+            request_timeout_seconds=float(llm.get("request_timeout_seconds", 60.0)),
         ),
         issues=IssuesConfig(
             bank_path=str((resolved.parent / str(issues["bank_path"])).resolve()),

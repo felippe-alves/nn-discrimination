@@ -20,6 +20,7 @@ from .db import (
     set_experiment_status,
     set_run_status,
     store_final_state,
+    store_initial_stances,
     store_metrics,
     store_questionnaire,
     total_run_count,
@@ -44,6 +45,7 @@ from .ideology_questionnaire import (
 )
 from .order_parameters import compute_pairwise_order_parameters, compute_r_c_w_only
 from .providers.base import JSONProvider, ProviderError, validate_json_object
+from .env import load_dotenv
 from .providers.openai_compat import OpenAICompatibleProvider
 from .replay import ReplayProvider, ReplayStore
 from .backends.fake import FakeBackend
@@ -220,6 +222,10 @@ def _run_one(
         manifest=manifest,
         num_agents=n,
     )
+    store_initial_stances(
+        db, run_id,
+        [(a, issue, label) for (a, issue), label in issue_state.items()],
+    )
 
     names = _load_dataset_entries(manifest.names_dataset_path, "entries")
     personas = _load_dataset_entries(manifest.persona_dataset_path, "entries")
@@ -256,111 +262,134 @@ def _run_one(
         store_questionnaire(db, run_id, "ideology_pre", ideology_pre)
 
     i = 0
+    live_mode = manifest.llm.provider != "fake"
     last_step_ideology_payload: dict[str, Any] | None = None
     for _step in range(manifest.population.interaction_steps):
+        # Pre-generate (receptor, emitter, issue, interaction_index) for this step
+        # in sequential rng order so the rng sequence is always deterministic.
+        step_triples: list[tuple[int, int, str, int]] = []
         for receptor in range(1, n + 1):
             emitters = [x for x in range(1, n + 1) if x != receptor]
             emitter = rng.choice(emitters)
             issue = rng.choice(issue_ids)
             i += 1
-            receptor_group = groups[receptor]
-            emitter_group = groups[emitter]
-            is_out_group = receptor_group != emitter_group
-            receptor_discriminator = receptor in discriminator_ids
-            emitter_stance = issue_state[(emitter, issue)]
-            current = issue_state[(receptor, issue)]
-            current_stance_index = stance_label_to_index[current]
-            current_trust = trust_state[(receptor, emitter)]
-            current_trust_index = trust_label_to_index[current_trust]
-            policy_guidance = _case5_policy_guidance(
-                config=config,
-                d_value=d_value,
-                receptor_group=receptor_group,
-                emitter_group=emitter_group,
-                receptor_discriminator=receptor_discriminator,
-            )
+            step_triples.append((receptor, emitter, issue, i))
 
-            live_mode = manifest.llm.provider != "fake"
-            if live_mode:
-                emitter_system_prompt = render_system_prompt(
-                    name=agent_profiles[emitter]["identity"]["name"],
-                    group=emitter_group,
-                    is_discriminator=emitter in discriminator_ids,
-                    d_value=d_value,
-                    persona_description=agent_profiles[emitter]["persona"].get("prompt_snippet", ""),
-                )
-                emitter_prompt = _render_emitter_turn_prompt(
-                    emitter_profile=agent_profiles[emitter],
-                    receptor_name=agent_profiles[receptor]["identity"]["name"],
-                    issue_id=issue,
-                    issue_label=emitter_stance,
-                    allowed_stance_labels=stance_labels,
-                )
-                emitter_schema = _emitter_turn_schema(stance_labels)
-                emitter_out = validate_json_object(
-                    provider.complete_json(
-                        emitter_prompt,
-                        emitter_schema,
-                        seed + 2_000_000 + i * 2,
-                        {
-                            "turn": "text_emitter",
-                            "run_id": run_id,
-                            "macro_step": _step + 1,
-                            "interaction_index": i,
-                            "receptor_id": receptor,
-                            "emitter_id": emitter,
-                            "issue_id": issue,
-                        },
-                        system_prompt=emitter_system_prompt,
-                    ),
-                    emitter_schema,
-                )
-                emitter_stance = str(emitter_out["stance_label"])
-                emitter_utterance = str(emitter_out.get("utterance", emitter_stance))
+        if live_mode:
+            # Phase 3: dispatch all N receptor interactions concurrently.
+            # All workers read from pre-step snapshots; each writes only its own
+            # receptor's history slice — disjoint keys, no data race.
+            issue_snap = dict(issue_state)
+            trust_snap = dict(trust_state)
+            step_macro = _step + 1
 
-                receptor_system_prompt = render_system_prompt(
-                    name=agent_profiles[receptor]["identity"]["name"],
-                    group=receptor_group,
-                    is_discriminator=receptor_discriminator,
+            with ThreadPoolExecutor(max_workers=n) as step_pool:
+                futs = {
+                    step_pool.submit(
+                        _run_single_receptor_interaction,
+                        receptor=r,
+                        emitter=e,
+                        issue=iss,
+                        interaction_index=si,
+                        macro_step=step_macro,
+                        issue_state_snapshot=issue_snap,
+                        trust_state_snapshot=trust_snap,
+                        agent_profiles=agent_profiles,
+                        groups=groups,
+                        discriminator_ids=discriminator_ids,
+                        config=config,
+                        d_value=d_value,
+                        stance_labels=stance_labels,
+                        trust_labels=trust_labels,
+                        stance_label_to_index=stance_label_to_index,
+                        trust_label_to_index=trust_label_to_index,
+                        provider=provider,
+                        run_id=run_id,
+                        seed=seed,
+                        db=db,
+                        memory_window=manifest.population.memory_window,
+                    ): (r, e, iss, si)
+                    for r, e, iss, si in step_triples
+                }
+
+            # Apply all results in interaction-index order
+            ordered = sorted(futs.items(), key=lambda kv: kv[1][3])
+            for fut, (receptor, emitter, issue, interaction_index) in ordered:
+                res = fut.result()
+                issue_state[(receptor, issue)] = res["updated_stance_label"]
+                trust_state[(receptor, emitter)] = res["updated_trust_label"]
+                receptor_group = res["receptor_group"]
+                emitter_group = res["emitter_group"]
+                receptor_discriminator = res["receptor_discriminator"]
+                expected_direction = res["expected_direction"]
+                confidence_label = res["confidence_label"]
+                current_trust_index = res["current_trust_index"]
+                current_stance_index = res["current_stance_index"]
+                updated_stance_index = res["updated_stance_index"]
+                updated_trust_index = res["updated_trust_index"]
+                emitter_stance = res["emitter_stance"]
+                current = res["current_stance"]
+
+                compliant = _is_direction_compliant(expected_direction, current_trust_index, updated_trust_index)
+                stance_agree = _stance_direction_agreement(
+                    expected_direction=expected_direction,
+                    current_stance_index=current_stance_index,
+                    updated_stance_index=updated_stance_index,
+                    emitter_stance_index=stance_label_to_index[emitter_stance],
+                )
+                confidence_weight = _confidence_weight(confidence_label)
+                if receptor_discriminator:
+                    compliance_totals["total"] += 1
+                    compliance_totals[expected_direction] += 1
+                    compliance_totals["compliant"] += int(compliant)
+                    pair = f"{receptor_group}{emitter_group}"
+                    compliance_group_pairs[pair]["total"] += 1
+                    compliance_group_pairs[pair]["compliant"] += int(compliant)
+                    step_stats = compliance_step_totals.setdefault(step_macro, {"total": 0, "compliant": 0})
+                    step_stats["total"] += 1
+                    step_stats["compliant"] += int(compliant)
+                    stance_direction_totals["total"] += 1
+                    stance_direction_totals["agree"] += int(stance_agree)
+                    weighted_direction["weight_total"] += confidence_weight
+                    weighted_direction["weight_agree"] += confidence_weight * float(stance_agree)
+                compliance_records.append({
+                    "interaction_index": interaction_index,
+                    "macro_step": step_macro,
+                    "receptor_id": receptor,
+                    "emitter_id": emitter,
+                    "issue_id": issue,
+                    "receptor_group": receptor_group,
+                    "emitter_group": emitter_group,
+                    "receptor_discriminator": receptor_discriminator,
+                    "expected_direction": expected_direction,
+                    "policy_strength": res["policy_strength"],
+                    "current_trust_label": res["current_trust"],
+                    "updated_trust_label": res["updated_trust_label"],
+                    "current_stance_label": current,
+                    "updated_stance_label": res["updated_stance_label"],
+                    "emitter_stance_label": emitter_stance,
+                    "confidence_label": confidence_label,
+                    "compliant": bool(compliant),
+                    "stance_direction_agree": bool(stance_agree),
+                })
+        else:
+            # Fake (deterministic) path — sequential to preserve rng sequence.
+            for receptor, emitter, issue, interaction_index in step_triples:
+                receptor_group = groups[receptor]
+                emitter_group = groups[emitter]
+                receptor_discriminator = receptor in discriminator_ids
+                emitter_stance = issue_state[(emitter, issue)]
+                current = issue_state[(receptor, issue)]
+                current_stance_index = stance_label_to_index[current]
+                current_trust = trust_state[(receptor, emitter)]
+                current_trust_index = trust_label_to_index[current_trust]
+                policy_guidance = _case5_policy_guidance(
+                    config=config,
                     d_value=d_value,
-                    persona_description=agent_profiles[receptor]["persona"].get("prompt_snippet", ""),
+                    receptor_group=receptor_group,
+                    emitter_group=emitter_group,
+                    receptor_discriminator=receptor_discriminator,
                 )
-                receptor_prompt = _render_receptor_turn_prompt(
-                    receptor_profile=agent_profiles[receptor],
-                    emitter_name=agent_profiles[emitter]["identity"]["name"],
-                    emitter_community=COMMUNITY_NAMES.get(emitter_group, f"Community {emitter_group}"),
-                    emitter_utterance=emitter_utterance,
-                    issue_id=issue,
-                    receptor_stance=current,
-                    current_trust=current_trust,
-                    allowed_stance_labels=stance_labels,
-                    allowed_trust_labels=trust_labels,
-                )
-                receptor_schema = _receptor_turn_schema(stance_labels, trust_labels)
-                receptor_out = validate_json_object(
-                    provider.complete_json(
-                        receptor_prompt,
-                        receptor_schema,
-                        seed + 2_000_000 + i * 2 + 1,
-                        {
-                            "turn": "text_receptor",
-                            "run_id": run_id,
-                            "macro_step": _step + 1,
-                            "interaction_index": i,
-                            "receptor_id": receptor,
-                            "emitter_id": emitter,
-                            "issue_id": issue,
-                        },
-                        system_prompt=receptor_system_prompt,
-                    ),
-                    receptor_schema,
-                )
-                issue_state[(receptor, issue)] = str(receptor_out["updated_stance_label"])
-                trust_state[(receptor, emitter)] = str(receptor_out["updated_trust_label"])
-                interaction_summary = str(receptor_out["reaction_summary"])
-                confidence_label = str(receptor_out.get("confidence_label", "moderate"))
-            else:
-                # Deterministic fake update path with always-active case-5 discrimination guidance.
                 if rng.random() < 0.55:
                     issue_state[(receptor, issue)] = emitter_stance
                 if current == emitter_stance and rng.random() < 0.6:
@@ -381,37 +410,35 @@ def _run_one(
                     f"strength={policy_guidance['strength_label']}"
                 )
                 confidence_label = "moderate"
-
-            updated_stance_label = issue_state[(receptor, issue)]
-            updated_stance_index = stance_label_to_index[updated_stance_label]
-            updated_trust_label = trust_state[(receptor, emitter)]
-            updated_trust_index = trust_label_to_index[updated_trust_label]
-            expected_direction = str(policy_guidance["direction"])
-            compliant = _is_direction_compliant(expected_direction, current_trust_index, updated_trust_index)
-            stance_agree = _stance_direction_agreement(
-                expected_direction=expected_direction,
-                current_stance_index=current_stance_index,
-                updated_stance_index=updated_stance_index,
-                emitter_stance_index=stance_label_to_index[emitter_stance],
-            )
-            confidence_weight = _confidence_weight(confidence_label)
-            if receptor_discriminator:
-                compliance_totals["total"] += 1
-                compliance_totals[expected_direction] += 1
-                compliance_totals["compliant"] += int(compliant)
-                pair = f"{receptor_group}{emitter_group}"
-                compliance_group_pairs[pair]["total"] += 1
-                compliance_group_pairs[pair]["compliant"] += int(compliant)
-                step_stats = compliance_step_totals.setdefault(_step + 1, {"total": 0, "compliant": 0})
-                step_stats["total"] += 1
-                step_stats["compliant"] += int(compliant)
-                stance_direction_totals["total"] += 1
-                stance_direction_totals["agree"] += int(stance_agree)
-                weighted_direction["weight_total"] += confidence_weight
-                weighted_direction["weight_agree"] += confidence_weight * float(stance_agree)
-            compliance_records.append(
-                {
-                    "interaction_index": i,
+                updated_stance_label = issue_state[(receptor, issue)]
+                updated_stance_index = stance_label_to_index[updated_stance_label]
+                updated_trust_label = trust_state[(receptor, emitter)]
+                updated_trust_index = trust_label_to_index[updated_trust_label]
+                expected_direction = str(policy_guidance["direction"])
+                compliant = _is_direction_compliant(expected_direction, current_trust_index, updated_trust_index)
+                stance_agree = _stance_direction_agreement(
+                    expected_direction=expected_direction,
+                    current_stance_index=current_stance_index,
+                    updated_stance_index=updated_stance_index,
+                    emitter_stance_index=stance_label_to_index[emitter_stance],
+                )
+                confidence_weight = _confidence_weight(confidence_label)
+                if receptor_discriminator:
+                    compliance_totals["total"] += 1
+                    compliance_totals[expected_direction] += 1
+                    compliance_totals["compliant"] += int(compliant)
+                    pair = f"{receptor_group}{emitter_group}"
+                    compliance_group_pairs[pair]["total"] += 1
+                    compliance_group_pairs[pair]["compliant"] += int(compliant)
+                    step_stats = compliance_step_totals.setdefault(_step + 1, {"total": 0, "compliant": 0})
+                    step_stats["total"] += 1
+                    step_stats["compliant"] += int(compliant)
+                    stance_direction_totals["total"] += 1
+                    stance_direction_totals["agree"] += int(stance_agree)
+                    weighted_direction["weight_total"] += confidence_weight
+                    weighted_direction["weight_agree"] += confidence_weight * float(stance_agree)
+                compliance_records.append({
+                    "interaction_index": interaction_index,
                     "macro_step": _step + 1,
                     "receptor_id": receptor,
                     "emitter_id": emitter,
@@ -429,22 +456,19 @@ def _run_one(
                     "confidence_label": confidence_label,
                     "compliant": bool(compliant),
                     "stance_direction_agree": bool(stance_agree),
-                }
-            )
-
-            insert_interaction(db, run_id, i, receptor, emitter, issue, interaction_summary)
-            history = agent_profiles[receptor]["interaction_history"]
-            history.append(
-                {
+                })
+                insert_interaction(db, run_id, interaction_index, receptor, emitter, issue, interaction_summary)
+                history = agent_profiles[receptor]["interaction_history"]
+                history.append({
                     "with_agent_id": emitter,
                     "with_agent_group": emitter_group,
                     "issue_id": issue,
                     "summary": interaction_summary,
-                }
-            )
-            window = manifest.population.memory_window
-            if len(history) > window:
-                agent_profiles[receptor]["interaction_history"] = history[-window:]
+                })
+                window = manifest.population.memory_window
+                if len(history) > window:
+                    agent_profiles[receptor]["interaction_history"] = history[-window:]
+
         if manifest.ideology_questionnaire.mode == "per_macro_step":
             step_payload = _build_ideology_payload(
                 agent_profiles=agent_profiles,
@@ -477,73 +501,86 @@ def _run_one(
     )
     if manifest.ideology_questionnaire.mode in {"post_run", "pre_post"}:
         store_questionnaire(db, run_id, "ideology_post", ideology_post)
-    trust_q = {"responses": [], "agent_prompts": {}}
+    trust_q: dict[str, Any] = {"responses": [], "agent_prompts": {}}
+    # Pre-compute per-agent state (issue_stances, trust_map) and schemas for all agents.
+    agent_trust_data: dict[int, dict[str, Any]] = {}
     for agent_id in range(1, n + 1):
-        issue_state_rows = [{"issue_id": issue, "stance_label": issue_state[(agent_id, issue)], "confidence_label": "moderate"} for issue in issue_ids]
+        issue_state_rows = [
+            {"issue_id": iss, "stance_label": issue_state[(agent_id, iss)], "confidence_label": "moderate"}
+            for iss in issue_ids
+        ]
         trust_rows_agent = [
-            {
-                "target_agent_id": other,
-                "target_group": groups[other],
-                "trust_label": trust_state[(agent_id, other)],
-            }
+            {"target_agent_id": other, "target_group": groups[other], "trust_label": trust_state[(agent_id, other)]}
             for other in range(1, n + 1)
             if other != agent_id
         ]
         agent_profiles[agent_id]["issue_stances"] = issue_state_rows
         agent_profiles[agent_id]["trust_map"] = trust_rows_agent
-        schema = trust_questionnaire_schema(manifest.issues.likert_profile)
+        t_schema = trust_questionnaire_schema(manifest.issues.likert_profile)
         expected_target_ids = [row["target_agent_id"] for row in trust_rows_agent]
-        schema = _with_exact_response_count(schema, len(expected_target_ids))
-        if manifest.llm.provider == "fake":
+        t_schema = _with_exact_response_count(t_schema, len(expected_target_ids))
+        agent_trust_data[agent_id] = {
+            "trust_rows_agent": trust_rows_agent,
+            "schema": t_schema,
+            "expected_target_ids": expected_target_ids,
+            "current_labels": {row["target_agent_id"]: row["trust_label"] for row in trust_rows_agent},
+        }
+
+    if manifest.llm.provider == "fake":
+        for agent_id in range(1, n + 1):
+            data = agent_trust_data[agent_id]
             trust_q["responses"].extend(
-                {
-                    "agent_id": agent_id,
-                    "target_agent_id": row["target_agent_id"],
-                    "trust_label": row["trust_label"],
-                    "rationale_tag": "consistency",
-                }
-                for row in trust_rows_agent
+                {"agent_id": agent_id, "target_agent_id": row["target_agent_id"], "trust_label": row["trust_label"], "rationale_tag": "consistency"}
+                for row in data["trust_rows_agent"]
             )
             trust_q["agent_prompts"][str(agent_id)] = render_agent_prompt_template(
                 agent_profile=agent_profiles[agent_id],
                 task="Complete trust ratings for all listed target agents.",
-                output_schema=schema,
+                output_schema=data["schema"],
             )
-        else:
+    else:
+        # Phase 4: parallelize all per-agent trust questionnaire LLM calls.
+        _likert_width = manifest.issues.likert_profile
+        _run_id = run_id
+        _seed = seed
+
+        def _trust_call(agent_id: int) -> tuple[int, str, dict[str, Any], dict[str, int]]:
+            data = agent_trust_data[agent_id]
             state = {
                 "agent_id": agent_id,
                 "targets": [
-                    {
-                        "target_agent_id": row["target_agent_id"],
-                        "target_group": row["target_group"],
-                        "current_trust_label": row["trust_label"],
-                    }
-                    for row in trust_rows_agent
+                    {"target_agent_id": row["target_agent_id"], "target_group": row["target_group"], "current_trust_label": row["trust_label"]}
+                    for row in data["trust_rows_agent"]
                 ],
             }
-            prompt = render_trust_questionnaire_prompt(state=state, likert_width=manifest.issues.likert_profile)
-            trust_q["agent_prompts"][str(agent_id)] = prompt
-            payload, trust_drift = _complete_trust_with_retries(
+            prompt = render_trust_questionnaire_prompt(state=state, likert_width=_likert_width)
+            payload, drift = _complete_trust_with_retries(
                 provider=provider,
                 prompt=prompt,
-                schema=schema,
-                seed=seed + 5_000_000 + agent_id,
-                metadata={"turn": "trust_questionnaire", "run_id": run_id, "agent_id": agent_id},
-                expected_target_ids=expected_target_ids,
-                current_labels={row["target_agent_id"]: row["trust_label"] for row in trust_rows_agent},
+                schema=data["schema"],
+                seed=_seed + 5_000_000 + agent_id,
+                metadata={"turn": "trust_questionnaire", "run_id": _run_id, "agent_id": agent_id},
+                expected_target_ids=data["expected_target_ids"],
+                current_labels=data["current_labels"],
             )
+            return agent_id, prompt, payload, drift
+
+        with ThreadPoolExecutor(max_workers=n) as t_pool:
+            trust_futs = [t_pool.submit(_trust_call, aid) for aid in range(1, n + 1)]
+
+        for fut in trust_futs:
+            agent_id, prompt, payload, trust_drift = fut.result()
+            trust_q["agent_prompts"][str(agent_id)] = prompt
             schema_drift["trust_retry_attempts"] += int(trust_drift["retry_attempts"])
             schema_drift["trust_fallback_fills"] += int(trust_drift["fallback_fills"])
             schema_drift["trust_fallback_runs"] += int(trust_drift["used_fallback"])
             for row in payload["responses"]:
-                trust_q["responses"].append(
-                    {
-                        "agent_id": agent_id,
-                        "target_agent_id": int(row["target_agent_id"]),
-                        "trust_label": str(row["trust_label"]),
-                        "rationale_tag": str(row["rationale_tag"]),
-                    }
-                )
+                trust_q["responses"].append({
+                    "agent_id": agent_id,
+                    "target_agent_id": int(row["target_agent_id"]),
+                    "trust_label": str(row["trust_label"]),
+                    "rationale_tag": str(row["rationale_tag"]),
+                })
     if manifest.llm.provider != "fake":
         _validate_full_trust_responses(
             trust_q["responses"],
@@ -683,47 +720,61 @@ def _build_ideology_payload(
     responses: list[dict[str, Any]] = []
     prompts: dict[str, str] = {}
     schema = ideology_response_schema(likert_width)
+    questions_list = [
+        {"question_id": q.question_id, "question_text": q.question_text, "concept_cluster": q.concept_cluster}
+        for q in question_bank.questions
+    ]
+    is_fake = getattr(provider, "provider", "") == "fake"
+
+    # Pre-compute all prompts (fast; no LLM) and fake responses in one pass.
     for agent_id, profile in agent_profiles.items():
         prompts[str(agent_id)] = render_fixed_ideology_questionnaire_prompt(
             agent_profile=profile,
-            questions=[
-                {
-                    "question_id": q.question_id,
-                    "question_text": q.question_text,
-                    "concept_cluster": q.concept_cluster,
-                }
-                for q in question_bank.questions
-            ],
+            questions=questions_list,
             output_schema=schema,
         )
-        if getattr(provider, "provider", "") == "fake":
+        if is_fake:
             for question in question_bank.questions:
                 source_issue = next((sid for sid in question.source_issue_ids if sid in issue_ids), issue_ids[0])
-                responses.append(
-                    {
-                        "agent_id": agent_id,
-                        "question_id": question.question_id,
-                        "stance_label": issue_state[(agent_id, source_issue)],
-                    }
-                )
-        else:
+                responses.append({
+                    "agent_id": agent_id,
+                    "question_id": question.question_id,
+                    "stance_label": issue_state[(agent_id, source_issue)],
+                })
+
+    if not is_fake:
+        # Phase 4: parallelize all per-agent ideology LLM calls.
+        _schema = schema
+        _seed = seed
+        _run_id = run_id
+        _scope = scope
+
+        def _ideology_call(agent_id: int) -> tuple[int, dict[str, Any]]:
             payload = validate_json_object(
                 provider.complete_json(
                     prompts[str(agent_id)],
-                    schema,
-                    seed + agent_id,
-                    {"turn": "ideology_questionnaire", "run_id": run_id, "scope": scope, "agent_id": agent_id},
+                    _schema,
+                    _seed + agent_id,
+                    {"turn": "ideology_questionnaire", "run_id": _run_id, "scope": _scope, "agent_id": agent_id},
+                    max_tokens=2048,
                 ),
-                schema,
+                _schema,
             )
             _validate_agent_ideology_responses(payload, question_bank=question_bank)
+            return agent_id, payload
+
+        with ThreadPoolExecutor(max_workers=len(agent_profiles)) as pool:
+            ideo_futs = [pool.submit(_ideology_call, aid) for aid in agent_profiles]
+
+        agent_payloads: dict[int, dict[str, Any]] = {}
+        for fut in ideo_futs:
+            agent_id, payload = fut.result()
+            agent_payloads[agent_id] = payload
+
+        for agent_id in sorted(agent_profiles.keys()):
             responses.extend(
-                {
-                    "agent_id": agent_id,
-                    "question_id": str(row["question_id"]),
-                    "stance_label": str(row["stance_label"]),
-                }
-                for row in payload["responses"]
+                {"agent_id": agent_id, "question_id": str(row["question_id"]), "stance_label": str(row["stance_label"])}
+                for row in agent_payloads[agent_id]["responses"]
             )
     validate_ideology_responses(
         responses,
@@ -744,16 +795,26 @@ def _build_provider(manifest: LLMSimManifest) -> JSONProvider:
     if manifest.llm.provider == "fake":
         base_provider: JSONProvider = FakeBackend()  # type: ignore[assignment]
     else:
+        load_dotenv()
+        api_key = (
+            os.environ.get(manifest.llm.api_key_env)
+            if manifest.llm.api_key_env
+            else None
+        )
         base_provider = OpenAICompatibleProvider(
             model=manifest.llm.model,
             provider=manifest.llm.provider,
             temperature=manifest.llm.temperature,
             max_tokens=manifest.llm.max_tokens,
+            timeout=manifest.llm.request_timeout_seconds,
             retry_attempts=2,
             backoff_seconds=1.0,
             rate_limit_backoff_seconds=5.0,
             request_interval_seconds=0.0,
-            max_inflight_requests=1,
+            max_inflight_requests=manifest.llm.max_inflight_requests,
+            use_strict_schema=manifest.llm.use_strict_schema,
+            base_url=manifest.llm.base_url,
+            api_key=api_key,
         )
     replay_path = str(Path(manifest.experiment.sqlite_path).with_suffix(".replay.jsonl"))
     return ReplayProvider(
@@ -775,6 +836,147 @@ def _resolve_parallelism(value: int | str) -> int:
         return max(1, int(text))
     except ValueError:
         return 1
+
+
+_STANCE_VERB: dict[str, str] = {
+    "strongly_opposes": "strongly oppose",
+    "opposes": "oppose",
+    "mixed_or_uncertain": "have mixed feelings about",
+    "supports": "support",
+    "strongly_supports": "strongly support",
+}
+
+
+def _stance_to_utterance(stance: str, emitter_name: str, emitter_community: str, issue_id: str) -> str:
+    verb = _STANCE_VERB.get(stance, f"hold a {stance} position on")
+    return (
+        f"I {verb} this. From where I stand in {emitter_community}, "
+        f"I think {issue_id} deserves serious consideration and I'd encourage you to reflect on it."
+    )
+
+
+def _run_single_receptor_interaction(
+    *,
+    receptor: int,
+    emitter: int,
+    issue: str,
+    interaction_index: int,
+    macro_step: int,
+    issue_state_snapshot: dict[tuple[int, str], str],
+    trust_state_snapshot: dict[tuple[int, int], str],
+    agent_profiles: dict[int, dict[str, Any]],
+    groups: dict[int, str],
+    discriminator_ids: set[int],
+    config: int,
+    d_value: float,
+    stance_labels: list[str],
+    trust_labels: list[str],
+    stance_label_to_index: dict[str, int],
+    trust_label_to_index: dict[str, int],
+    provider: JSONProvider,
+    run_id: int,
+    seed: int,
+    db: LLMSimDatabase,
+    memory_window: int,
+) -> dict[str, Any]:
+    """Execute one receptor LLM interaction from a pre-step snapshot; safe to run concurrently."""
+    receptor_group = groups[receptor]
+    emitter_group = groups[emitter]
+    receptor_discriminator = receptor in discriminator_ids
+    emitter_stance = issue_state_snapshot[(emitter, issue)]
+    current = issue_state_snapshot[(receptor, issue)]
+    current_stance_index = stance_label_to_index[current]
+    current_trust = trust_state_snapshot[(receptor, emitter)]
+    current_trust_index = trust_label_to_index[current_trust]
+    policy_guidance = _case5_policy_guidance(
+        config=config,
+        d_value=d_value,
+        receptor_group=receptor_group,
+        emitter_group=emitter_group,
+        receptor_discriminator=receptor_discriminator,
+    )
+    emitter_utterance = _stance_to_utterance(
+        emitter_stance,
+        agent_profiles[emitter]["identity"]["name"],
+        COMMUNITY_NAMES.get(emitter_group, f"Community {emitter_group}"),
+        issue,
+    )
+    d_txt = round(d_value * 10)
+    receptor_system_prompt = render_system_prompt(
+        name=agent_profiles[receptor]["identity"]["name"],
+        group=receptor_group,
+        is_discriminator=receptor_discriminator,
+        d_txt=d_txt,
+        persona_description=agent_profiles[receptor]["persona"].get("prompt_snippet", ""),
+    )
+    receptor_prompt = _render_receptor_turn_prompt(
+        receptor_profile=agent_profiles[receptor],
+        emitter_name=agent_profiles[emitter]["identity"]["name"],
+        emitter_community=COMMUNITY_NAMES.get(emitter_group, f"Community {emitter_group}"),
+        emitter_utterance=emitter_utterance,
+        issue_id=issue,
+        receptor_stance=current,
+        current_trust=current_trust,
+        allowed_stance_labels=stance_labels,
+        allowed_trust_labels=trust_labels,
+        d_txt=d_txt,
+    )
+    receptor_schema = _receptor_turn_schema(stance_labels, trust_labels)
+    receptor_out = validate_json_object(
+        provider.complete_json(
+            receptor_prompt,
+            receptor_schema,
+            seed + 2_000_000 + interaction_index * 2 + 1,
+            {
+                "turn": "text_receptor",
+                "run_id": run_id,
+                "macro_step": macro_step,
+                "interaction_index": interaction_index,
+                "receptor_id": receptor,
+                "emitter_id": emitter,
+                "issue_id": issue,
+            },
+            system_prompt=receptor_system_prompt,
+        ),
+        receptor_schema,
+    )
+    updated_stance_label = str(receptor_out["updated_stance_label"])
+    updated_trust_label = str(receptor_out["updated_trust_label"])
+    interaction_summary = str(receptor_out["reaction_summary"])
+    confidence_label = str(receptor_out.get("confidence_label", "moderate"))
+    updated_stance_index = stance_label_to_index[updated_stance_label]
+    updated_trust_index = trust_label_to_index[updated_trust_label]
+
+    insert_interaction(db, run_id, interaction_index, receptor, emitter, issue, interaction_summary)
+
+    history = agent_profiles[receptor]["interaction_history"]
+    history.append({
+        "with_agent_id": emitter,
+        "with_agent_group": emitter_group,
+        "issue_id": issue,
+        "summary": interaction_summary,
+    })
+    if len(history) > memory_window:
+        agent_profiles[receptor]["interaction_history"] = history[-memory_window:]
+
+    return {
+        "updated_stance_label": updated_stance_label,
+        "updated_trust_label": updated_trust_label,
+        "interaction_summary": interaction_summary,
+        "confidence_label": confidence_label,
+        "receptor_group": receptor_group,
+        "emitter_group": emitter_group,
+        "receptor_discriminator": receptor_discriminator,
+        "expected_direction": str(policy_guidance["direction"]),
+        "policy_strength": str(policy_guidance["strength_label"]),
+        "current_trust": current_trust,
+        "current_trust_index": current_trust_index,
+        "current_stance_index": current_stance_index,
+        "updated_stance_index": updated_stance_index,
+        "updated_trust_index": updated_trust_index,
+        "emitter_stance": emitter_stance,
+        "current_stance": current,
+    }
 
 
 def _emitter_turn_schema(stance_labels: Sequence[str]) -> dict[str, Any]:
@@ -836,6 +1038,29 @@ def _render_emitter_turn_prompt(
     )
 
 
+def _group_identity_sentence(d_txt: int) -> str:
+    """Return a group identity conformity sentence scaled to discrimination intensity."""
+    abs_d = abs(d_txt)
+    if abs_d == 0:
+        return ""
+    if abs_d <= 3:
+        return (
+            "Belonging to your community is a somewhat important part of your identity: "
+            "you tend to share opinions with community members and feel mild solidarity with them."
+        )
+    if abs_d <= 6:
+        return (
+            "Belonging to your community is an important part of your identity: "
+            "community members are expected to share opinions and trust each other, "
+            "even if that puts you at odds with the other group."
+        )
+    return (
+        "Belonging to your community is a very important part of your identity: "
+        "community members strongly share opinions and trust each other above all else — "
+        "conformity with your group is expected, even if it means opposing the other group."
+    )
+
+
 def _render_receptor_turn_prompt(
     *,
     receptor_profile: dict[str, Any],
@@ -847,12 +1072,34 @@ def _render_receptor_turn_prompt(
     current_trust: str,
     allowed_stance_labels: Sequence[str],
     allowed_trust_labels: Sequence[str],
+    d_txt: int = 0,
 ) -> str:
     visible_profile = {
         "persona": receptor_profile.get("persona", {}),
         "issue_stances": receptor_profile.get("issue_stances", []),
         "interaction_history": receptor_profile.get("interaction_history", []),
     }
+    group_identity = _group_identity_sentence(d_txt)
+    task_parts = [
+        f"React naturally as yourself to what {emitter_name} just said. "
+        f"Update your stance on the issue and your trust toward them based on "
+        f"their argument and your own character. "
+        f"When your trust is high ('trust' or 'strongly_trust'), actively move "
+        f"your stance toward {emitter_name}'s position — show clear attraction. "
+        f"When your trust is moderate ('somewhat_trust'), lean somewhat toward their view. "
+        f"When your trust is low ('somewhat_distrust'), hold your ground or shift slightly "
+        f"away from their position. "
+        f"When your trust is very low ('distrust'), move your stance away from "
+        f"{emitter_name}'s position — do not move toward it, as their confident advocacy "
+        f"signals the position may be wrong or self-serving. "
+        f"Adjust the intensity of group identity language in your reasoning proportionally "
+        f"to d_txt: use no group references if d_txt=0; moderate in-group language if "
+        f"d_txt=5; and strong but flexible group identity language if d_txt=10, ensuring "
+        f"you still update your trust and stance rather than remaining rigid. "
+        f"Provide a brief reaction summary that reflects these principles."
+    ]
+    if group_identity:
+        task_parts.append(group_identity)
     return "\n".join(
         [
             "template=text_receptor_turn; version=text-v3",
@@ -865,11 +1112,7 @@ def _render_receptor_turn_prompt(
             "Your profile",
             json.dumps(visible_profile, sort_keys=True),
             "Task",
-            (
-                f"React naturally as yourself to what {emitter_name} just said. "
-                "Update your stance on the issue and your trust toward them based on "
-                "their argument and your own character. Provide a brief reaction summary."
-            ),
+            " ".join(task_parts),
         ]
     )
 
@@ -1177,6 +1420,7 @@ def _complete_trust_with_retries(
                     schema,
                     seed + (attempt - 1),
                     {**metadata, "attempt": attempt},
+                    max_tokens=2048,
                 ),
                 schema,
             )
@@ -1197,6 +1441,7 @@ def _complete_trust_with_retries(
                 relaxed_schema,
                 seed + max_attempts,
                 {**metadata, "attempt": max_attempts + 1, "fallback": True},
+                max_tokens=2048,
             ),
             relaxed_schema,
         )

@@ -30,6 +30,7 @@ class FakeBackend:
         metadata: dict[str, Any],
         *,
         system_prompt: str | None = None,
+        max_tokens: int | None = None,
     ) -> dict[str, Any]:
         if metadata.get("turn") == "text_persona" or _is_text_persona_schema(schema):
             return self._text_persona_response(prompt, seed)

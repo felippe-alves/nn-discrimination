@@ -43,6 +43,7 @@ class OpenAICompatibleProvider(JSONProvider):
         rate_limit_backoff_seconds: float = 30.0,
         request_interval_seconds: float = 0.0,
         max_inflight_requests: int = 1,
+        use_strict_schema: bool = True,
     ) -> None:
         load_dotenv()
         self.provider = provider
@@ -69,6 +70,7 @@ class OpenAICompatibleProvider(JSONProvider):
         self.rate_limit_backoff_seconds = max(0.0, float(rate_limit_backoff_seconds))
         self.request_interval_seconds = max(0.0, float(request_interval_seconds))
         self.max_inflight_requests = max(1, int(max_inflight_requests))
+        self.use_strict_schema = bool(use_strict_schema)
 
     def complete_json(
         self,
@@ -78,6 +80,7 @@ class OpenAICompatibleProvider(JSONProvider):
         metadata: dict[str, Any],
         *,
         system_prompt: str | None = None,
+        max_tokens: int | None = None,
     ) -> dict[str, Any]:
         if not self.api_key:
             raise ProviderError(
@@ -89,20 +92,21 @@ class OpenAICompatibleProvider(JSONProvider):
             messages.append({"role": "system", "content": system_prompt})
         messages.append({"role": "user", "content": prompt})
 
+        response_format: dict[str, Any] = {
+            "type": "json_schema",
+            "json_schema": {
+                "name": str(metadata.get("turn", "llm_sim_response")),
+                "strict": self.use_strict_schema,
+                "schema": schema,
+            },
+        }
         body = {
             "model": self.model,
             "messages": messages,
             "temperature": self.temperature,
-            "max_tokens": self.max_tokens,
+            "max_tokens": max_tokens if max_tokens is not None else self.max_tokens,
             "seed": seed,
-            "response_format": {
-                "type": "json_schema",
-                "json_schema": {
-                    "name": str(metadata.get("turn", "llm_sim_response")),
-                    "strict": True,
-                    "schema": schema,
-                },
-            },
+            "response_format": response_format,
         }
         last_error: Exception | None = None
         with self._inflight_slot():

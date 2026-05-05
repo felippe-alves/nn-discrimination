@@ -160,6 +160,7 @@ class ReplayProvider(JSONProvider):
         metadata: dict[str, Any],
         *,
         system_prompt: str | None = None,
+        max_tokens: int | None = None,
     ) -> dict[str, Any]:
         key = self._store.build_key(
             prompt=prompt,
@@ -174,7 +175,7 @@ class ReplayProvider(JSONProvider):
 
         assert self._provider is not None
         response = validate_json_object(
-            self._provider.complete_json(prompt, schema, seed, metadata, system_prompt=system_prompt),
+            self._provider.complete_json(prompt, schema, seed, metadata, system_prompt=system_prompt, max_tokens=max_tokens),
             schema,
         )
         if self._mode == "record":
