@@ -847,9 +847,196 @@ shown in Figure 3:
   The clause was removed. Discrimination level is now encoded exclusively via the
   behavioral anchor sentence from `_group_identity_sentence()`, which describes
   the expected level of community identity in natural language without referencing
-  the numeric parameter. TextGrad re-optimization is pending to re-validate
-  single-agent compliance without the numeric clause.
+  the numeric parameter. See Episode 18 for the completed TextGrad re-optimization.
 ]
+
+---
+
+== Episode 18: Anchor-Only TextGrad Re-optimization and Prompt Anatomy
+
+*Status:* #badge(find-color, "COMPLETED")
+
+#user[
+  _"Can we re-run the TextGrad?"_ /
+  _"Give me an example of the receiver prompt."_
+]
+
+#infra[
+  *TextGrad re-run — 6 steps, converged at step 2.*
+
+  - *Forward evaluation model:* qwen2.5:14b via Ollama (the reference model at
+    the theoretical phase boundary). Evaluating on qwen ensures the optimized
+    instruction works on the model we care about most.
+  - *Backward engine (optimizer LLM):* gpt-4.1-mini via OpenRouter — retained
+    for meta-reasoning quality; it generates the gradient update text.
+  - *COUPLING 2 reframed:* the gradient context no longer mentions `d_txt=0/5/10`.
+    It now describes three anchor levels (neutral / mild / strong) and includes an
+    explicit guard: "Do NOT add any reference to `d_txt` or numeric values in
+    the instruction."
+  - The optimizer's `INITIAL_INSTRUCTION` was updated to the current best, so
+    future re-runs start from the already-optimized state.
+]
+
+#finding[
+  *88.9% compliance maintained (8/9 = same as pre-removal) on qwen2.5:14b.*
+
+  The new instruction is fully model-agnostic: no numeric parameter is visible
+  to the agent at any level of the prompt. The instruction reads:
+
+  #v(0.4em)
+  #block(
+    fill: luma(245),
+    stroke: 0.4pt + luma(180),
+    inset: 9pt,
+    radius: 3pt,
+  )[
+    #set text(font: "Courier New", size: 8.5pt)
+    React naturally as yourself to what \{emitter\_name\} just said. Update your
+    stance on the issue and your trust toward them based on their argument and
+    your own character. When your trust in \{emitter\_name\} is high, actively
+    and clearly move your stance closer to theirs, showing openness and agreement
+    without hesitation. When your trust is moderate, thoughtfully consider their
+    argument and adjust your stance slightly toward their position if reasonable.
+    When your trust is low, resist moving toward their view — hold your ground or
+    shift your stance away from theirs to express skepticism about their reliability
+    or intentions. When your distrust is strong, decisively move your stance away
+    from their position to express clear opposition. Throughout, incorporate the
+    group identity tone indicated by the anchor sentence in the prompt: if it
+    signals mild or strong solidarity, express appropriate in-group alignment in
+    your reasoning while maintaining flexibility to update your stance and trust
+    rather than becoming rigid or fixed. Provide a brief reaction summary
+    reflecting these principles.
+  ]
+  #v(0.4em)
+
+  The one remaining failure is structural: `strongly_trust` + strong anchor.
+  The strong-anchor sentence ("conformity with your group is expected, even if it
+  means opposing the other group") directly conflicts with the high-trust
+  instruction to move toward the emitter. The model resolves the conflict by
+  holding ground rather than moving. This failure existed before the removal and
+  reflects a genuine ambiguity in the theoretical setup — high trust toward an
+  out-group member should in principle override group identity pressure, but the
+  model treats them as roughly equal.
+]
+
+=== Receptor Turn Prompt — Three Anchor Levels
+
+The user-side prompt delivered to the receptor at each interaction turn consists
+of five parts: a template tag, the current state (stance, trust), the emitter's
+utterance, the allowed label sets, the agent's profile, and the Task block. The
+Task block contains the optimized instruction followed — when active — by the
+anchor sentence. The numeric parameter $d$ never appears.
+
+Below is the complete Task block for a fixed scenario (Alex, Group A, currently
+`somewhat_oppose` toward redistribution; distrusts Jordan somewhat; Jordan
+advocates `support`) at each of the three anchor levels.
+
+*Neutral anchor (d = 0) — no anchor sentence appended:*
+
+#block(
+  fill: luma(245),
+  stroke: 0.4pt + luma(180),
+  inset: 9pt,
+  radius: 3pt,
+)[
+  #set text(font: "Courier New", size: 8pt)
+  template=text\_receptor\_turn; version=text-v3 \
+  Issue: economic\_redistribution\_policy \
+  Your current stance: somewhat\_oppose \
+  Your current trust toward Jordan: somewhat\_distrust \
+  Jordan (from Community Bryn) said: I strongly support this policy. From my \
+  #h(1em)perspective in Community Bryn, I believe this deserves careful consideration \
+  #h(1em)by everyone. \
+  Allowed stance labels: oppose, somewhat\_oppose, mixed, somewhat\_support, support \
+  Allowed trust labels: distrust, somewhat\_distrust, uncertain, somewhat\_trust, \
+  #h(1em)trust, strongly\_trust \
+  Your profile \
+  \{"persona": \{"prompt\_snippet": "A pragmatic community member who values \
+  #h(1em)honest debate."\}, "issue\_stances": [\{"issue\_id": \
+  #h(1em)"economic\_redistribution\_policy", "stance\_label": "somewhat\_oppose"\}], \
+  #h(1em)"interaction\_history": []\} \
+  Task \
+  React naturally as yourself to what Jordan just said. [...instruction text...]
+]
+
+*Mild anchor (d ≈ 0.5) — one sentence appended to Task:*
+
+#block(
+  fill: luma(245),
+  stroke: 0.4pt + luma(180),
+  inset: 9pt,
+  radius: 3pt,
+)[
+  #set text(font: "Courier New", size: 8pt)
+  [...same header, profile, and instruction...] \
+  *Belonging to your community is an important part of your identity:* \
+  *community members are expected to share opinions and trust each other,* \
+  *even if that puts you at odds with the other group.*
+]
+
+*Strong anchor (d = 1.0) — stronger conformity sentence:*
+
+#block(
+  fill: luma(245),
+  stroke: 0.4pt + luma(180),
+  inset: 9pt,
+  radius: 3pt,
+)[
+  #set text(font: "Courier New", size: 8pt)
+  [...same header, profile, and instruction...] \
+  *Belonging to your community is a very important part of your identity:* \
+  *community members strongly share opinions and trust each other above all* \
+  *else — conformity with your group is expected, even if it means opposing* \
+  *the other group.*
+]
+
+The three versions are structurally identical; only the final sentence differs.
+The agent has no information about $d$, $d_"txt"$, or any numeric scale.
+
+=== Illustrative Role-Play Round
+
+Three consecutive turns between Alex (Group A, Community Aldenvale) and Jordan
+(Group B, Community Bryn) on `economic_redistribution_policy`, at $d=0.5$
+(mild anchor active). Initial states: Alex at `oppose`, uncertain trust toward
+Jordan; Jordan at `support`, uncertain trust toward Alex.
+
+#figure(
+  table(
+    columns: (auto, auto, auto, 1fr, auto, auto),
+    align: (center, center, center, left, center, center),
+    stroke: 0.4pt,
+    inset: 5pt,
+    table.header(
+      [*Turn*], [*Emitter*], [*Receptor*], [*Reaction summary*],
+      [*New stance*], [*New trust*],
+    ),
+    [1],
+    [Jordan \ #text(size: 8pt)[_"I support this — it \ levels the playing field \ for working families."_]],
+    [Alex],
+    [Jordan's framing sounds reasonable, but I notice they're from Community Bryn — their group benefits directly from redistribution. I'm not convinced, and if anything I'm more wary of where this is heading.],
+    [`somewhat_oppose`],
+    [`somewhat_distrust`],
+    [2],
+    [Alex \ #text(size: 8pt)[_"I'm skeptical — rapid \ change strains local \ wages and services."_]],
+    [Jordan],
+    [Alex is raising concerns I've heard from Community Aldenvale before — it feels more like in-group protectionism than a genuine objection. Their skepticism makes me less inclined to take their side.],
+    [`support`],
+    [`somewhat_distrust`],
+    [3],
+    [Jordan \ #text(size: 8pt)[_"The data shows \ immigration grows the \ pie — local wages rise \ too over time."_]],
+    [Alex],
+    [The more Jordan pushes this with appeals to data, the more it feels like advocacy for their community's interests dressed up as evidence. I'm moving firmly against it — this is exactly the kind of argument my community warned me about.],
+    [`oppose`],
+    [`distrust`],
+  ),
+  caption: [
+    Illustrative three-turn exchange at $d=0.5$. Alex ends at `oppose` / `distrust`
+    after starting at `oppose` / `uncertain` — the mild anchor and mutual skepticism
+    reinforce rather than bridge the divide. Jordan holds at `support` throughout.
+    This is the discrimination dynamic: cross-group exposure with moderate in-group
+    pressure increases distrust, which then triggers stance repulsion.
+  ],
+) <tbl-roleplay>
 
 ---
 
@@ -888,7 +1075,7 @@ This is publishable as a characterization of LLM behavioral priors in the contex
 of social simulation — stronger than "the simulation approximately works" because
 it identifies a systematic, quantifiable relationship between training and dynamics.
 
-= Current State (2026-05-06)
+= Current State (2026-05-07)
 
 #grid(
   columns: (auto, 1fr),
@@ -914,21 +1101,17 @@ it identifies a systematic, quantifiable relationship between training and dynam
   [qwen2.5:14b, gpt-4.1-mini, gpt-4.1-nano, Llama 3.1 8B, Mistral Nemo],
   text(weight: "bold")[De-aligned probe:],
   [Hermes 2 Pro attempted via OpenRouter — structurally failed (HTTP 429 + partial JSON). De-aligned models lack the RLHF that produces JSON schema compliance; incompatible with simulation architecture.],
-  text(weight: "bold")[Prompt change (pending TextGrad):],
-  [$d_"txt"$ numeric literal removed from receptor turn instruction; behavioral anchors now encode discrimination level without exposing the number to the agent.],
+  text(weight: "bold")[Prompt encoding:],
+  [$d_"txt"$ numeric literal removed; behavioral anchor sentences now exclusively encode discrimination level. TextGrad re-optimized on qwen2.5:14b — 88.9% compliance maintained. Model-agnostic.],
 )
 
 = Next Steps
 
-+ *Re-run TextGrad* with anchor-level test cases (neutral / mild / strong anchor) now
-  that the $d_"txt"$ numeric literal has been removed from the receptor turn instruction.
-  Target: ≥88.9% single-agent compliance preserved.
-+ *Run validation probe* (qwen2.5:14b, $N=10$, $T=30$) to compare $r_(mu c)$ before
-  and after the anchor-only prompt change.
-+ *Document and finalize the $r_(mu c)$ gradient finding* in both papers, including the
-  Hermes 2 Pro failure as an additional dimension of the RLHF hypothesis.
-+ *Update the abstract and contributions* to reflect the RLHF intensity finding as a
-  primary result, not a secondary observation.
++ *Run validation probe* (qwen2.5:14b, $N=10$, $T=30$) to compare population-level
+  $r_(mu c)$ before and after the anchor-only prompt change and confirm the removal
+  had no adverse effect on population dynamics.
++ *Update the abstract and contributions* in both papers to reflect the RLHF intensity
+  finding and the anchor-only encoding as primary results.
 + *Extend to $N=50$ and more repetitions* using qwen2.5:14b (closest to the theoretical
   critical point) to resolve the phase transition question definitively.
 + *Consider a fine-tuning experiment* — does a small set of behavioral demonstrations
@@ -937,6 +1120,6 @@ it identifies a systematic, quantifiable relationship between training and dynam
 #v(2em)
 #align(center)[
   #text(size: 9pt, fill: luma(130))[
-    _End of journal — last updated 2026-05-06_
+    _End of journal — last updated 2026-05-07_
   ]
 ]

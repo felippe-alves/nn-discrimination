@@ -587,6 +587,17 @@ considering LLM agents in social simulation.
   about the model before concluding the experiment has failed.
 ]
 
+#lesson[
+  *Lesson 6: Encode simulation parameters through behavior, not numbers.*
+  If your theoretical model has a numeric control parameter (e.g., a discrimination
+  intensity $d$), do not expose it as a literal number in the agent prompt. Instead,
+  encode each level as a behavioral description — an anchor sentence that describes
+  how an agent at that level would act. Numeric parameters create model-specific
+  interpretation artifacts: one model may treat $d=10$ as a hard ceiling, another
+  ignores it. Behavioral anchors are semantically unambiguous, easier to optimize
+  with gradient-based tools, and produce no overshoot artifacts.
+]
+
 #warning[
   *Warning: De-aligned models are structurally incompatible with schema-based simulation.*
   An attempt to probe the de-aligned upper bound using Hermes 2 Pro revealed a

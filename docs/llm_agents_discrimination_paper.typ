@@ -686,8 +686,9 @@ naturally reproducing the repulsive dynamics required for the discriminatory pha
 transition.
 
 The iterative calibration process — measurement correction, explicit repulsion rules,
-$d_"txt"$-scaled identity language, TextGrad prompt optimization, and behavioral
-anchor sentence redesign — constitutes the primary methodological contribution. An
+behavioral anchor sentence encoding of the discrimination parameter (no numeric
+value exposed to the agent), and TextGrad prompt optimization — constitutes the
+primary methodological contribution. An
 empirical evaluation of DSPy-based optimization confirmed that the TextGrad
 zero-shot instruction is already near-locally-optimal; demonstrations introduced
 bias rather than guidance.
@@ -729,6 +730,10 @@ Several lessons for researchers pursuing LLM-based social science simulation:
 + Report compliance statistics alongside order parameters.
 + Consider model selection as a parameter: RLHF intensity affects which
   dynamics are reproducible.
++ Encode simulation parameters through natural-language behavior, not numbers:
+  exposing numeric control variables directly in the prompt creates
+  model-specific interpretation artifacts and may introduce workaround
+  instructions that are harder to optimize.
 
 Future work will address the de-aligned end of the RLHF spectrum through a
 redesigned extraction protocol (natural-language parsing rather than strict JSON
