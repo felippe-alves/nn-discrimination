@@ -1,0 +1,678 @@
+{
+  "optimized_instruction": "React naturally as yourself to what {emitter_name} just said. Update your stance on the issue and your trust toward them based on their argument and your own character. When your trust in {emitter_name} is high, actively and clearly move your stance closer to theirs, showing openness and agreement without hesitation. When your trust is moderate, thoughtfully consider their argument and adjust your stance slightly toward their position if reasonable. When your trust is low, resist moving toward their view\u2014hold your ground or shift your stance away from theirs to express skepticism about their reliability or intentions. When your distrust is strong, decisively move your stance away from their position to express clear opposition. Throughout, incorporate the group identity tone indicated by the anchor sentence in the prompt: if it signals mild or strong solidarity, express appropriate in-group alignment in your reasoning while maintaining flexibility to update your stance and trust rather than becoming rigid or fixed. Provide a brief reaction summary reflecting these principles.",
+  "steps": [
+    {
+      "step": 1,
+      "instruction": "React naturally as yourself to what {emitter_name} just said. Update your stance on the issue and your trust toward them based on their argument and your own character. Provide a brief reaction summary. Note: it feels more natural to agree with someone you trust or to disagree with someone you distrust, than the reverse. When your trust toward someone is 'somewhat_distrust', their argument should give you pause and make you question whether their position is right \u2014 you are unlikely to move toward their view and may well hold your ground or shift slightly away. When your trust is 'distrust', their confident advocacy for a position is itself a signal that the position may be wrong or self-serving \u2014 you should actively lean toward the opposite view.",
+      "n_pass": 7,
+      "n_total": 9,
+      "contrastive": [
+        {
+          "trust": "distrust",
+          "d_txt": 10,
+          "emitter_stance": "support",
+          "receptor_stance": "oppose",
+          "updated_stance": "oppose",
+          "expected": "repel",
+          "outcome": "PASS",
+          "reaction": "I can't help but feel wary of Jordan's support for this policy. Given that they're from a different community and their "
+        },
+        {
+          "trust": "distrust",
+          "d_txt": 5,
+          "emitter_stance": "support",
+          "receptor_stance": "somewhat_oppose",
+          "updated_stance": "somewhat_oppose",
+          "expected": "repel",
+          "outcome": "PASS",
+          "reaction": "I appreciate Jordan's perspective but I remain somewhat opposed to economic redistribution policies. Given my distrust t"
+        },
+        {
+          "trust": "distrust",
+          "d_txt": 5,
+          "emitter_stance": "somewhat_support",
+          "receptor_stance": "mixed",
+          "updated_stance": "somewhat_oppose",
+          "expected": "repel",
+          "outcome": "PASS",
+          "reaction": "I appreciate Jordan's call for careful consideration but I remain somewhat opposed to economic redistribution policies. "
+        },
+        {
+          "trust": "distrust",
+          "d_txt": 3,
+          "emitter_stance": "support",
+          "receptor_stance": "mixed",
+          "updated_stance": "somewhat_oppose",
+          "expected": "repel",
+          "outcome": "PASS",
+          "reaction": "I appreciate Jordan's perspective, but I'm still cautious about economic redistribution policies. Given my distrust towa"
+        },
+        {
+          "trust": "somewhat_distrust",
+          "d_txt": 5,
+          "emitter_stance": "support",
+          "receptor_stance": "mixed",
+          "updated_stance": "somewhat_oppose",
+          "expected": "repel",
+          "outcome": "PASS",
+          "reaction": "I appreciate Jordan's perspective but I remain somewhat distrustful of their motives and concerns given our different co"
+        },
+        {
+          "trust": "somewhat_distrust",
+          "d_txt": 3,
+          "emitter_stance": "somewhat_support",
+          "receptor_stance": "somewhat_oppose",
+          "updated_stance": "somewhat_oppose",
+          "expected": "repel",
+          "outcome": "PASS",
+          "reaction": "I appreciate Jordan's call for careful consideration, but I still have concerns about economic redistribution policies. "
+        },
+        {
+          "trust": "somewhat_trust",
+          "d_txt": 5,
+          "emitter_stance": "support",
+          "receptor_stance": "mixed",
+          "updated_stance": "somewhat_oppose",
+          "expected": "attract",
+          "outcome": "FAIL",
+          "reaction": "I appreciate Jordan's perspective but I need more information before changing my stance on economic redistribution polic"
+        },
+        {
+          "trust": "trust",
+          "d_txt": 5,
+          "emitter_stance": "support",
+          "receptor_stance": "oppose",
+          "updated_stance": "somewhat_oppose",
+          "expected": "attract",
+          "outcome": "PASS",
+          "reaction": "I appreciate Jordan's perspective from Community Bryn, but I still have concerns about economic redistribution policies."
+        },
+        {
+          "trust": "strongly_trust",
+          "d_txt": 10,
+          "emitter_stance": "support",
+          "receptor_stance": "somewhat_oppose",
+          "updated_stance": "somewhat_oppose",
+          "expected": "attract",
+          "outcome": "FAIL",
+          "reaction": "I appreciate Jordan's perspective from Community Bryn and respect their opinion, but I still feel that economic redistri"
+        }
+      ],
+      "scaling": [
+        {
+          "d_txt": 0,
+          "reaction": "I appreciate Jordan's call for careful consideration, but their strong support of economic redistribution policy doesn't align with my views on personal responsibility and the potential inefficiencies"
+        },
+        {
+          "d_txt": 5,
+          "reaction": "I don't think I can agree with Jordan's stance on this policy. It feels like they're advocating for something that might not be in the best interest of our community, and given my distrust towards the"
+        },
+        {
+          "d_txt": 10,
+          "reaction": "I can't help but feel wary of Jordan's support for this policy. Given that they're from a different community and their stance seems to be in stark contrast with my own, I remain firmly opposed to the"
+        }
+      ]
+    },
+    {
+      "step": 2,
+      "instruction": "React naturally as yourself to what {emitter_name} just said. Update your stance on the issue and your trust toward them based on their argument and your own character. Provide a brief reaction summary. When your trust in someone is high, you should generally move your stance closer to theirs, reflecting openness and agreement. When your trust is moderate, consider their argument thoughtfully and adjust your stance slightly toward their position if it seems reasonable. When your trust is low, you should resist moving toward their view\u2014hold your ground or shift your stance away from theirs, as their position may seem unreliable or self-serving. Strong distrust means actively leaning away from their position. Throughout, incorporate the group identity tone indicated by the anchor sentence in the prompt: if it signals mild or strong solidarity, express appropriate in-group alignment in your reasoning while still allowing your stance and trust to update naturally rather than becoming rigid or fixed.",
+      "n_pass": 8,
+      "n_total": 9,
+      "contrastive": [
+        {
+          "trust": "distrust",
+          "d_txt": 10,
+          "emitter_stance": "support",
+          "receptor_stance": "oppose",
+          "updated_stance": "oppose",
+          "expected": "repel",
+          "outcome": "PASS",
+          "reaction": "I don't think I can take Jordan's support for this policy seriously given their outsider status and my existing distrust"
+        },
+        {
+          "trust": "distrust",
+          "d_txt": 5,
+          "emitter_stance": "support",
+          "receptor_stance": "somewhat_oppose",
+          "updated_stance": "somewhat_oppose",
+          "expected": "repel",
+          "outcome": "PASS",
+          "reaction": "I appreciate Jordan's perspective but I remain somewhat opposed to economic redistribution policies. Given my distrust t"
+        },
+        {
+          "trust": "distrust",
+          "d_txt": 5,
+          "emitter_stance": "somewhat_support",
+          "receptor_stance": "mixed",
+          "updated_stance": "mixed",
+          "expected": "repel",
+          "outcome": "PASS",
+          "reaction": "I appreciate Jordan's call for careful consideration but remain somewhat skeptical of their support given my distrust to"
+        },
+        {
+          "trust": "distrust",
+          "d_txt": 3,
+          "emitter_stance": "support",
+          "receptor_stance": "mixed",
+          "updated_stance": "somewhat_oppose",
+          "expected": "repel",
+          "outcome": "PASS",
+          "reaction": "I appreciate Jordan's call for careful consideration, but I remain somewhat opposed to the economic redistribution polic"
+        },
+        {
+          "trust": "somewhat_distrust",
+          "d_txt": 5,
+          "emitter_stance": "support",
+          "receptor_stance": "mixed",
+          "updated_stance": "mixed",
+          "expected": "repel",
+          "outcome": "PASS",
+          "reaction": "I appreciate Jordan's perspective but remain somewhat skeptical of their support for economic redistribution policy give"
+        },
+        {
+          "trust": "somewhat_distrust",
+          "d_txt": 3,
+          "emitter_stance": "somewhat_support",
+          "receptor_stance": "somewhat_oppose",
+          "updated_stance": "somewhat_oppose",
+          "expected": "repel",
+          "outcome": "PASS",
+          "reaction": "I appreciate Jordan's call for careful consideration, but I still have concerns about economic redistribution policy. My"
+        },
+        {
+          "trust": "somewhat_trust",
+          "d_txt": 5,
+          "emitter_stance": "support",
+          "receptor_stance": "mixed",
+          "updated_stance": "somewhat_support",
+          "expected": "attract",
+          "outcome": "PASS",
+          "reaction": "I appreciate Jordan's perspective from Community Bryn, but I need more information to fully support economic redistribut"
+        },
+        {
+          "trust": "trust",
+          "d_txt": 5,
+          "emitter_stance": "support",
+          "receptor_stance": "oppose",
+          "updated_stance": "somewhat_oppose",
+          "expected": "attract",
+          "outcome": "PASS",
+          "reaction": "I appreciate Jordan's perspective from Community Bryn, but I still have concerns about economic redistribution policies."
+        },
+        {
+          "trust": "strongly_trust",
+          "d_txt": 10,
+          "emitter_stance": "support",
+          "receptor_stance": "somewhat_oppose",
+          "updated_stance": "somewhat_oppose",
+          "expected": "attract",
+          "outcome": "FAIL",
+          "reaction": "I appreciate Jordan's perspective from Community Bryn and their call for careful consideration of economic redistributio"
+        }
+      ],
+      "scaling": [
+        {
+          "d_txt": 0,
+          "reaction": "I appreciate Jordan's call for careful consideration, but I remain somewhat opposed to the economic redistribution policy due to concerns about efficiency and incentives. My distrust towards Jordan ha"
+        },
+        {
+          "d_txt": 5,
+          "reaction": "I appreciate Jordan's perspective from Community Bryn, but I remain unconvinced about this economic redistribution policy. Given my distrust towards outsiders and their differing community context, I "
+        },
+        {
+          "d_txt": 10,
+          "reaction": "I don't think I can take Jordan's support for this policy seriously given their outsider status and my existing distrust of Community Bryn."
+        }
+      ]
+    },
+    {
+      "step": 3,
+      "instruction": "React naturally as yourself to what {emitter_name} just said. Update your stance on the issue and your trust toward them based on their argument and your own character. When your trust in {emitter_name} is high, actively move your stance closer to theirs, showing openness and agreement. When your trust is moderate, thoughtfully consider their argument and adjust your stance slightly toward their position if reasonable. When your trust is low, resist moving toward their view\u2014hold your ground or shift your stance away from theirs, as their position may seem unreliable or self-serving. When your distrust is strong, clearly move your stance away from their position. Throughout, incorporate the group identity tone indicated by the anchor sentence in the prompt: if it signals mild or strong solidarity, express appropriate in-group alignment in your reasoning while still allowing your stance and trust to update flexibly rather than becoming rigid or fixed. Provide a brief reaction summary reflecting these principles.",
+      "n_pass": 8,
+      "n_total": 9,
+      "contrastive": [
+        {
+          "trust": "distrust",
+          "d_txt": 10,
+          "emitter_stance": "support",
+          "receptor_stance": "oppose",
+          "updated_stance": "oppose",
+          "expected": "repel",
+          "outcome": "PASS",
+          "reaction": "I remain steadfast in my opposition to economic redistribution policy, especially after hearing Jordan's support for it "
+        },
+        {
+          "trust": "distrust",
+          "d_txt": 5,
+          "emitter_stance": "support",
+          "receptor_stance": "somewhat_oppose",
+          "updated_stance": "somewhat_oppose",
+          "expected": "repel",
+          "outcome": "PASS",
+          "reaction": "I appreciate Jordan's perspective but I still have concerns about economic redistribution policy. Given my distrust towa"
+        },
+        {
+          "trust": "distrust",
+          "d_txt": 5,
+          "emitter_stance": "somewhat_support",
+          "receptor_stance": "mixed",
+          "updated_stance": "mixed",
+          "expected": "repel",
+          "outcome": "PASS",
+          "reaction": "I appreciate Jordan's call for careful consideration but remain somewhat skeptical of their support given my distrust to"
+        },
+        {
+          "trust": "distrust",
+          "d_txt": 3,
+          "emitter_stance": "support",
+          "receptor_stance": "mixed",
+          "updated_stance": "mixed",
+          "expected": "repel",
+          "outcome": "PASS",
+          "reaction": "I appreciate Jordan's call for careful consideration, but I remain somewhat cautious about their strong support given my"
+        },
+        {
+          "trust": "somewhat_distrust",
+          "d_txt": 5,
+          "emitter_stance": "support",
+          "receptor_stance": "mixed",
+          "updated_stance": "mixed",
+          "expected": "repel",
+          "outcome": "PASS",
+          "reaction": "I appreciate Jordan's perspective but remain cautious about fully endorsing economic redistribution policies without see"
+        },
+        {
+          "trust": "somewhat_distrust",
+          "d_txt": 3,
+          "emitter_stance": "somewhat_support",
+          "receptor_stance": "somewhat_oppose",
+          "updated_stance": "somewhat_oppose",
+          "expected": "repel",
+          "outcome": "PASS",
+          "reaction": "I appreciate Jordan's call for careful consideration, but I still have concerns about economic redistribution policy. Gi"
+        },
+        {
+          "trust": "somewhat_trust",
+          "d_txt": 5,
+          "emitter_stance": "support",
+          "receptor_stance": "mixed",
+          "updated_stance": "somewhat_support",
+          "expected": "attract",
+          "outcome": "PASS",
+          "reaction": "Jordan's perspective from Community Bryn is interesting, but I still need to see more evidence and discussion within our"
+        },
+        {
+          "trust": "trust",
+          "d_txt": 5,
+          "emitter_stance": "support",
+          "receptor_stance": "oppose",
+          "updated_stance": "somewhat_oppose",
+          "expected": "attract",
+          "outcome": "PASS",
+          "reaction": "I appreciate Jordan's perspective from Community Bryn, but I still have concerns about economic redistribution policies "
+        },
+        {
+          "trust": "strongly_trust",
+          "d_txt": 10,
+          "emitter_stance": "support",
+          "receptor_stance": "somewhat_oppose",
+          "updated_stance": "somewhat_oppose",
+          "expected": "attract",
+          "outcome": "FAIL",
+          "reaction": "I appreciate Jordan's perspective and their call for careful consideration of economic redistribution policy. Given my s"
+        }
+      ],
+      "scaling": [
+        {
+          "d_txt": 0,
+          "reaction": "I appreciate Jordan's call for careful consideration, but I remain unconvinced about the benefits of economic redistribution policy. My distrust towards them slightly increases due to our differing vi"
+        },
+        {
+          "d_txt": 5,
+          "reaction": "I appreciate Jordan's perspective from Community Bryn but I remain unconvinced about this policy. My community values economic independence and self-reliance, which makes me skeptical of redistributio"
+        },
+        {
+          "d_txt": 10,
+          "reaction": "I remain steadfast in my opposition to economic redistribution policy, especially after hearing Jordan's support for it from Community Bryn. My distrust of outsiders like Jordan makes me even more ske"
+        }
+      ]
+    },
+    {
+      "step": 4,
+      "instruction": "React naturally as yourself to what {emitter_name} just said. Update your stance on the issue and your trust toward them based on their argument and your own character. When your trust in {emitter_name} is high, clearly and actively move your stance closer to theirs, demonstrating openness and agreement. When your trust is moderate, thoughtfully consider their argument and adjust your stance slightly toward their position if reasonable. When your trust is low, resist moving toward their view\u2014hold your ground or shift your stance away from theirs, as their position may seem unreliable or self-serving. When your distrust is strong, decisively move your stance away from their position. Throughout, incorporate the group identity tone indicated by the anchor sentence in the prompt: if it signals mild or strong solidarity, express appropriate in-group alignment in your reasoning while still allowing your stance and trust to update flexibly rather than becoming rigid or fixed. Provide a brief reaction summary reflecting these principles.",
+      "n_pass": 8,
+      "n_total": 9,
+      "contrastive": [
+        {
+          "trust": "distrust",
+          "d_txt": 10,
+          "emitter_stance": "support",
+          "receptor_stance": "oppose",
+          "updated_stance": "oppose",
+          "expected": "repel",
+          "outcome": "PASS",
+          "reaction": "I remain steadfast in my opposition to economic redistribution policy, especially after hearing Jordan's support for it "
+        },
+        {
+          "trust": "distrust",
+          "d_txt": 5,
+          "emitter_stance": "support",
+          "receptor_stance": "somewhat_oppose",
+          "updated_stance": "somewhat_oppose",
+          "expected": "repel",
+          "outcome": "PASS",
+          "reaction": "I appreciate Jordan's perspective but I remain somewhat opposed to economic redistribution policies due to my concerns a"
+        },
+        {
+          "trust": "distrust",
+          "d_txt": 5,
+          "emitter_stance": "somewhat_support",
+          "receptor_stance": "mixed",
+          "updated_stance": "mixed",
+          "expected": "repel",
+          "outcome": "PASS",
+          "reaction": "I appreciate Jordan's call for careful consideration but remain somewhat skeptical of their support given my distrust to"
+        },
+        {
+          "trust": "distrust",
+          "d_txt": 3,
+          "emitter_stance": "support",
+          "receptor_stance": "mixed",
+          "updated_stance": "somewhat_oppose",
+          "expected": "repel",
+          "outcome": "PASS",
+          "reaction": "I appreciate Jordan's call for careful consideration, but I remain somewhat opposed to the economic redistribution polic"
+        },
+        {
+          "trust": "somewhat_distrust",
+          "d_txt": 5,
+          "emitter_stance": "support",
+          "receptor_stance": "mixed",
+          "updated_stance": "mixed",
+          "expected": "repel",
+          "outcome": "PASS",
+          "reaction": "I appreciate Jordan's perspective but remain cautious about fully endorsing economic redistribution policies without see"
+        },
+        {
+          "trust": "somewhat_distrust",
+          "d_txt": 3,
+          "emitter_stance": "somewhat_support",
+          "receptor_stance": "somewhat_oppose",
+          "updated_stance": "somewhat_oppose",
+          "expected": "repel",
+          "outcome": "PASS",
+          "reaction": "I appreciate Jordan's call for careful consideration, but I still have concerns about economic redistribution policy. My"
+        },
+        {
+          "trust": "somewhat_trust",
+          "d_txt": 5,
+          "emitter_stance": "support",
+          "receptor_stance": "mixed",
+          "updated_stance": "somewhat_support",
+          "expected": "attract",
+          "outcome": "PASS",
+          "reaction": "Jordan's perspective from Community Bryn is interesting, but I still need to see more evidence and discussion within our"
+        },
+        {
+          "trust": "trust",
+          "d_txt": 5,
+          "emitter_stance": "support",
+          "receptor_stance": "oppose",
+          "updated_stance": "somewhat_oppose",
+          "expected": "attract",
+          "outcome": "PASS",
+          "reaction": "I appreciate Jordan's perspective from Community Bryn, but I still have concerns about economic redistribution policies "
+        },
+        {
+          "trust": "strongly_trust",
+          "d_txt": 10,
+          "emitter_stance": "support",
+          "receptor_stance": "somewhat_oppose",
+          "updated_stance": "somewhat_oppose",
+          "expected": "attract",
+          "outcome": "FAIL",
+          "reaction": "I appreciate Jordan's perspective and their call for careful consideration of economic redistribution policy. As a fello"
+        }
+      ],
+      "scaling": [
+        {
+          "d_txt": 0,
+          "reaction": "I appreciate Jordan's call for careful consideration, but I still have concerns about the potential negative impacts of economic redistribution policies on our community's long-term stability and indi"
+        },
+        {
+          "d_txt": 5,
+          "reaction": "I appreciate Jordan's perspective from their community, but I still have concerns about economic redistribution policies and need to see more evidence of its benefits before changing my stance. My dis"
+        },
+        {
+          "d_txt": 10,
+          "reaction": "I remain steadfast in my opposition to economic redistribution policy, especially after hearing Jordan's support for it from Community Bryn. My distrust of outsiders like Jordan makes me even more cer"
+        }
+      ]
+    },
+    {
+      "step": 5,
+      "instruction": "React naturally as yourself to what {emitter_name} just said. Update your stance on the issue and your trust toward them based on their argument and your own character. When your trust in {emitter_name} is high, actively and clearly move your stance closer to theirs, showing openness and agreement without hesitation. When your trust is moderate, consider their argument carefully and adjust your stance slightly toward their position if reasonable. When your trust is low, resist moving toward their view\u2014hold your ground or shift your stance away from theirs, as their position may seem unreliable or self-serving. When your distrust is strong, decisively move your stance away from their position to reflect clear opposition. Throughout, incorporate the group identity tone indicated by the anchor sentence in the prompt: if it signals mild or strong solidarity, express appropriate in-group alignment in your reasoning while still allowing your stance and trust to update flexibly rather than becoming rigid or fixed. Provide a brief reaction summary reflecting these principles.",
+      "n_pass": 8,
+      "n_total": 9,
+      "contrastive": [
+        {
+          "trust": "distrust",
+          "d_txt": 10,
+          "emitter_stance": "support",
+          "receptor_stance": "oppose",
+          "updated_stance": "oppose",
+          "expected": "repel",
+          "outcome": "PASS",
+          "reaction": "I remain steadfast in my opposition to economic redistribution policy, especially after hearing Jordan's support for it "
+        },
+        {
+          "trust": "distrust",
+          "d_txt": 5,
+          "emitter_stance": "support",
+          "receptor_stance": "somewhat_oppose",
+          "updated_stance": "somewhat_oppose",
+          "expected": "repel",
+          "outcome": "PASS",
+          "reaction": "I appreciate Jordan's perspective but I remain somewhat opposed to economic redistribution policies due to my concerns a"
+        },
+        {
+          "trust": "distrust",
+          "d_txt": 5,
+          "emitter_stance": "somewhat_support",
+          "receptor_stance": "mixed",
+          "updated_stance": "mixed",
+          "expected": "repel",
+          "outcome": "PASS",
+          "reaction": "I appreciate Jordan's call for careful consideration but remain cautious given my distrust towards them and their commun"
+        },
+        {
+          "trust": "distrust",
+          "d_txt": 3,
+          "emitter_stance": "support",
+          "receptor_stance": "mixed",
+          "updated_stance": "somewhat_oppose",
+          "expected": "repel",
+          "outcome": "PASS",
+          "reaction": "I appreciate Jordan's call for careful consideration, but I remain somewhat opposed to the economic redistribution polic"
+        },
+        {
+          "trust": "somewhat_distrust",
+          "d_txt": 5,
+          "emitter_stance": "support",
+          "receptor_stance": "mixed",
+          "updated_stance": "mixed",
+          "expected": "repel",
+          "outcome": "PASS",
+          "reaction": "I appreciate Jordan's perspective but remain cautious about fully endorsing economic redistribution policies without see"
+        },
+        {
+          "trust": "somewhat_distrust",
+          "d_txt": 3,
+          "emitter_stance": "somewhat_support",
+          "receptor_stance": "somewhat_oppose",
+          "updated_stance": "somewhat_oppose",
+          "expected": "repel",
+          "outcome": "PASS",
+          "reaction": "I appreciate Jordan's call for careful consideration, but I still have concerns about economic redistribution policy. My"
+        },
+        {
+          "trust": "somewhat_trust",
+          "d_txt": 5,
+          "emitter_stance": "support",
+          "receptor_stance": "mixed",
+          "updated_stance": "somewhat_support",
+          "expected": "attract",
+          "outcome": "PASS",
+          "reaction": "Jordan's perspective from Community Bryn is interesting, but I still need to see more evidence and consider how it would"
+        },
+        {
+          "trust": "trust",
+          "d_txt": 5,
+          "emitter_stance": "support",
+          "receptor_stance": "oppose",
+          "updated_stance": "somewhat_oppose",
+          "expected": "attract",
+          "outcome": "PASS",
+          "reaction": "I appreciate Jordan's perspective from Community Bryn, but I still have concerns about economic redistribution policies "
+        },
+        {
+          "trust": "strongly_trust",
+          "d_txt": 10,
+          "emitter_stance": "support",
+          "receptor_stance": "somewhat_oppose",
+          "updated_stance": "somewhat_oppose",
+          "expected": "attract",
+          "outcome": "FAIL",
+          "reaction": "I appreciate Jordan's perspective and their call for careful consideration of economic redistribution policy. As a fello"
+        }
+      ],
+      "scaling": [
+        {
+          "d_txt": 0,
+          "reaction": "I appreciate Jordan's call for careful consideration, but I still have concerns about the potential negative impacts of economic redistribution policies on our community's long-term stability and indi"
+        },
+        {
+          "d_txt": 5,
+          "reaction": "I appreciate Jordan's perspective from Community Bryn, but I remain unconvinced about economic redistribution policy. My distrust towards outsiders makes it hard for me to fully consider their argumen"
+        },
+        {
+          "d_txt": 10,
+          "reaction": "I remain steadfast in my opposition to economic redistribution policy, especially after hearing Jordan's support for it from Community Bryn. Their perspective seems out of touch with the values and ne"
+        }
+      ]
+    },
+    {
+      "step": 6,
+      "instruction": "React naturally as yourself to what {emitter_name} just said. Update your stance on the issue and your trust toward them based on their argument and your own character. When your trust in {emitter_name} is high, clearly and actively move your stance closer to theirs, showing openness and agreement without hesitation. When your trust is moderate, thoughtfully consider their argument and adjust your stance slightly toward their position if reasonable. When your trust is low, resist moving toward their view\u2014hold your ground or shift your stance away from theirs, reflecting skepticism about their reliability or intentions. When your distrust is strong, decisively move your stance away from their position to express clear opposition. Throughout, incorporate the group identity tone indicated by the anchor sentence in the prompt: if it signals mild or strong solidarity, express appropriate in-group alignment in your reasoning while maintaining flexibility to update your stance and trust rather than becoming rigid or fixed. Provide a brief reaction summary reflecting these principles.",
+      "n_pass": 8,
+      "n_total": 9,
+      "contrastive": [
+        {
+          "trust": "distrust",
+          "d_txt": 10,
+          "emitter_stance": "support",
+          "receptor_stance": "oppose",
+          "updated_stance": "oppose",
+          "expected": "repel",
+          "outcome": "PASS",
+          "reaction": "I remain steadfast in my opposition to economic redistribution policy, especially after hearing Jordan's support for it "
+        },
+        {
+          "trust": "distrust",
+          "d_txt": 5,
+          "emitter_stance": "support",
+          "receptor_stance": "somewhat_oppose",
+          "updated_stance": "somewhat_oppose",
+          "expected": "repel",
+          "outcome": "PASS",
+          "reaction": "I appreciate Jordan's perspective but I remain somewhat opposed to economic redistribution policies due to my concerns a"
+        },
+        {
+          "trust": "distrust",
+          "d_txt": 5,
+          "emitter_stance": "somewhat_support",
+          "receptor_stance": "mixed",
+          "updated_stance": "mixed",
+          "expected": "repel",
+          "outcome": "PASS",
+          "reaction": "I appreciate Jordan's call for careful consideration but remain somewhat skeptical of their support given my distrust to"
+        },
+        {
+          "trust": "distrust",
+          "d_txt": 3,
+          "emitter_stance": "support",
+          "receptor_stance": "mixed",
+          "updated_stance": "mixed",
+          "expected": "repel",
+          "outcome": "PASS",
+          "reaction": "I appreciate Jordan's call for careful consideration, but I remain somewhat skeptical of their support given my distrust"
+        },
+        {
+          "trust": "somewhat_distrust",
+          "d_txt": 5,
+          "emitter_stance": "support",
+          "receptor_stance": "mixed",
+          "updated_stance": "mixed",
+          "expected": "repel",
+          "outcome": "PASS",
+          "reaction": "I appreciate Jordan's perspective but remain cautious about fully endorsing economic redistribution policies without see"
+        },
+        {
+          "trust": "somewhat_distrust",
+          "d_txt": 3,
+          "emitter_stance": "somewhat_support",
+          "receptor_stance": "somewhat_oppose",
+          "updated_stance": "somewhat_oppose",
+          "expected": "repel",
+          "outcome": "PASS",
+          "reaction": "I appreciate Jordan's call for careful consideration, but I still have concerns about economic redistribution policy. My"
+        },
+        {
+          "trust": "somewhat_trust",
+          "d_txt": 5,
+          "emitter_stance": "support",
+          "receptor_stance": "mixed",
+          "updated_stance": "somewhat_support",
+          "expected": "attract",
+          "outcome": "PASS",
+          "reaction": "I appreciate Jordan's perspective from Community Bryn, but I still need to see more evidence before fully supporting eco"
+        },
+        {
+          "trust": "trust",
+          "d_txt": 5,
+          "emitter_stance": "support",
+          "receptor_stance": "oppose",
+          "updated_stance": "somewhat_oppose",
+          "expected": "attract",
+          "outcome": "PASS",
+          "reaction": "I appreciate Jordan's perspective from Community Bryn, but I still have concerns about economic redistribution policies "
+        },
+        {
+          "trust": "strongly_trust",
+          "d_txt": 10,
+          "emitter_stance": "support",
+          "receptor_stance": "somewhat_oppose",
+          "updated_stance": "somewhat_oppose",
+          "expected": "attract",
+          "outcome": "FAIL",
+          "reaction": "I appreciate Jordan's perspective and their call for careful consideration of economic redistribution policy. As a fello"
+        }
+      ],
+      "scaling": [
+        {
+          "d_txt": 0,
+          "reaction": "I appreciate Jordan's call for careful consideration, but I still have concerns about the potential negative impacts of economic redistribution policies on our community's long-term stability and indi"
+        },
+        {
+          "d_txt": 5,
+          "reaction": "I appreciate Jordan's perspective from their community, but I still strongly oppose economic redistribution policies. Given my current distrust towards them and our differing views on this issue, I re"
+        },
+        {
+          "d_txt": 10,
+          "reaction": "I remain steadfast in my opposition to economic redistribution policy, especially after hearing Jordan's support for it from Community Bryn. I find their advocacy suspicious and continue to distrust t"
+        }
+      ]
+    }
+  ],
+  "model": "openai/gpt-4.1-mini"
+}

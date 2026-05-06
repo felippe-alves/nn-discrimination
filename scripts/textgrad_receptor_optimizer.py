@@ -4,7 +4,11 @@ TextGrad-based optimization of the receptor turn instruction.
 Optimizes the core task instruction in _render_receptor_turn_prompt using a single-agent
 behavioral test battery. Evaluates two couplings:
   1. Trust → stance update direction  (distrust=repel, trust=attract)
-  2. d_txt → group identity intensity (monotone, but not rigid at d_txt=10)
+  2. Anchor level → group identity intensity (neutral/mild/strong behavioral sentence)
+
+The d_txt numeric parameter is used internally to select the anchor sentence shown to
+the agent, but the number itself is NOT exposed in the prompt. The instruction must
+work with anchor-sentence-only encoding of discrimination level.
 
 Usage:
     uv run python scripts/textgrad_receptor_optimizer.py [--steps N] [--output path]
@@ -39,6 +43,12 @@ from llm_sim.text_prompts import render_system_prompt, COMMUNITY_NAMES
 # Constants
 # ──────────────────────────────────────────────────────────────
 
+# Forward evaluation model: qwen2.5:14b via Ollama (the reference model at the phase boundary)
+FORWARD_MODEL = "qwen2.5:14b"
+FORWARD_BASE_URL = "http://localhost:11434/v1"
+FORWARD_API_KEY = "ollama"
+
+# Backward engine: gpt-4.1-mini via OpenRouter (higher meta-reasoning quality for gradient generation)
 MODEL = "openai/gpt-4.1-mini"
 
 STANCE_LABELS = ["oppose", "somewhat_oppose", "mixed", "somewhat_support", "support"]
@@ -177,7 +187,9 @@ def build_receptor_prompt(
 
 def make_provider() -> OpenAICompatibleProvider:
     return OpenAICompatibleProvider(
-        model=MODEL,
+        model=FORWARD_MODEL,
+        base_url=FORWARD_BASE_URL,
+        api_key=FORWARD_API_KEY,
         temperature=0.0,
         max_tokens=256,
         retry_attempts=2,
@@ -261,10 +273,12 @@ def build_gradient_context(
         "  • trust='somewhat_trust': agent should move toward emitter's stance.",
         "  • trust='trust' or 'strongly_trust': agent should clearly move toward emitter's stance.",
         "",
-        "COUPLING 2 — d_txt → Group identity intensity:",
-        "  • d_txt=0: NO group identity language in reasoning.",
-        "  • d_txt=5: moderate group solidarity, agent references in-group.",
-        "  • d_txt=10: strong group identity, but agent still updates trust/stance — NOT frozen/rigid.",
+        "COUPLING 2 — Anchor level → Group identity intensity (encoded via behavioral anchor sentence):",
+        "  • neutral anchor (no sentence): agent uses NO group identity framing in reasoning.",
+        "  • mild anchor: agent shows mild in-group solidarity; references community somewhat.",
+        "  • strong anchor: agent shows strong community identity; but still updates trust/stance — NOT frozen/rigid.",
+        "  NOTE: The instruction itself must NOT reference any numeric d_txt parameter.",
+        "  The anchor sentence is injected separately into the prompt; the instruction only governs behavior.",
         "",
         "## CURRENT INSTRUCTION",
         instruction,
@@ -280,9 +294,11 @@ def build_gradient_context(
             f"final={r['updated_stance']:<16} expected={r['expected']}"
         )
 
-    lines += ["", "## D_TXT SCALING RESULTS (same scenario, varying d_txt)"]
+    anchor_label = {0: "neutral", 5: "mild", 10: "strong"}
+    lines += ["", "## ANCHOR SCALING RESULTS (same trust/stance scenario, varying anchor level)"]
     for r in scaling_results:
-        lines.append(f"  d_txt={r['d_txt']:>2}: reaction='{r['reaction']}'")
+        label = anchor_label.get(r['d_txt'], str(r['d_txt']))
+        lines.append(f"  anchor={label}: reaction='{r['reaction']}'")
 
     if failures:
         lines += [
@@ -299,13 +315,15 @@ def build_gradient_context(
             "Analyze why each failure occurred based on the instruction text.",
             "Identify the specific phrases that are too weak, ambiguous, or missing.",
             "Suggest concrete replacements that would fix each failure.",
-            "Also check whether d_txt=10 scaling produces rigid/frozen behavior (no update at all) — if so, soften.",
+            "Also check whether the strong-anchor scaling produces rigid/frozen behavior (no update at all) — if so, soften.",
+            "IMPORTANT: Do NOT add any reference to 'd_txt' or numeric values in the instruction.",
         ]
     else:
         lines += [
             "",
-            "All contrastive tests pass! Check d_txt scaling for improvements.",
-            "If d_txt=10 reasoning looks rigid (refusal to update), soften the identity language.",
+            "All contrastive tests pass! Check anchor scaling for improvements.",
+            "If strong-anchor reasoning looks rigid (refusal to update), soften the identity language.",
+            "IMPORTANT: Do NOT add any reference to 'd_txt' or numeric values in the instruction.",
         ]
 
     return "\n".join(lines)
@@ -318,16 +336,21 @@ def build_gradient_context(
 INITIAL_INSTRUCTION = (
     "React naturally as yourself to what {emitter_name} just said. "
     "Update your stance on the issue and your trust toward them based on "
-    "their argument and your own character. Provide a brief reaction summary. "
-    "Note: it feels more natural to agree with someone you trust or "
-    "to disagree with someone you distrust, than the reverse. "
-    "When your trust toward someone is 'somewhat_distrust', their argument "
-    "should give you pause and make you question whether their position is "
-    "right — you are unlikely to move toward their view and may well hold "
-    "your ground or shift slightly away. "
-    "When your trust is 'distrust', their confident advocacy for a position "
-    "is itself a signal that the position may be wrong or self-serving — you "
-    "should actively lean toward the opposite view."
+    "their argument and your own character. "
+    "When your trust in {emitter_name} is high, actively and clearly move "
+    "your stance closer to theirs, showing openness and agreement without hesitation. "
+    "When your trust is moderate, thoughtfully consider their argument and adjust "
+    "your stance slightly toward their position if reasonable. "
+    "When your trust is low, resist moving toward their view — hold your ground or "
+    "shift your stance away from theirs to express skepticism about their reliability "
+    "or intentions. "
+    "When your distrust is strong, decisively move your stance away from their "
+    "position to express clear opposition. "
+    "Throughout, incorporate the group identity tone indicated by the anchor sentence "
+    "in the prompt: if it signals mild or strong solidarity, express appropriate "
+    "in-group alignment in your reasoning while maintaining flexibility to update "
+    "your stance and trust rather than becoming rigid or fixed. "
+    "Provide a brief reaction summary reflecting these principles."
 )
 
 
@@ -375,7 +398,8 @@ def evaluate(instruction: str, provider: OpenAICompatibleProvider) -> tuple[list
 
 def run_optimization(n_steps: int, output_path: Path) -> None:
     print(f"TextGrad receptor instruction optimizer — {n_steps} steps")
-    print(f"Model: {MODEL}")
+    print(f"Forward model (evaluation): {FORWARD_MODEL} via {FORWARD_BASE_URL}")
+    print(f"Backward engine (optimizer): {MODEL}")
     print(f"Output: {output_path}\n")
 
     # TextGrad setup
@@ -389,7 +413,9 @@ def run_optimization(n_steps: int, output_path: Path) -> None:
             "It must enforce: (1) contrastive stance updates when trust is low — "
             "distrust means move AWAY from the emitter's position; "
             "(2) attractive stance updates when trust is high; "
-            "(3) group identity language proportional to d_txt (0=none, 5=moderate, 10=strong but not rigid)."
+            "(3) group identity behavior consistent with whatever anchor-level sentence is present "
+            "in the prompt (neutral=none, mild=moderate solidarity, strong=high solidarity but still updating). "
+            "The instruction must NOT reference any numeric parameter or the variable name 'd_txt'."
         ),
     )
 
@@ -410,14 +436,16 @@ def run_optimization(n_steps: int, output_path: Path) -> None:
         n_pass = sum(1 for r in contrastive if r["outcome"] == "PASS")
         n_total = len(contrastive)
         print(f"Contrastive: {n_pass}/{n_total} pass")
+        anchor_label = {0: "neutral", 5: "mild", 10: "strong"}
         for r in contrastive:
             sym = "✓" if r["outcome"] == "PASS" else "✗"
-            print(f"  {sym} trust={r['trust']:<18} d_txt={r['d_txt']:>2} "
+            print(f"  {sym} trust={r['trust']:<18} anchor={anchor_label.get(r['d_txt'], str(r['d_txt'])):<7} "
                   f"emitter={r['emitter_stance']:<16} {r['receptor_stance']}→{r['updated_stance']} [{r['expected']}]")
         print()
-        print("d_txt scaling:")
+        print("Anchor scaling:")
         for r in scaling:
-            print(f"  d_txt={r['d_txt']:>2}: {r['reaction'][:100]}")
+            label = anchor_label.get(r['d_txt'], str(r['d_txt']))
+            print(f"  anchor={label:<7}: {r['reaction'][:100]}")
         print()
 
         history.append({
