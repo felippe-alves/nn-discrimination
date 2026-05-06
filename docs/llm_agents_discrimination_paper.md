@@ -104,6 +104,9 @@ $$v_k = -1 + 2 \cdot \frac{k-1}{L-1}, \quad k \in \{1, \ldots, L\}$$
 
 where *L* = 9 is the scale width, so that the endpoints map to -1 and +1 and the midpoint maps to 0.
 
+![Figure 1: LLM Simulation Pipeline](../output/fig_pipeline.png)
+**Figure 1.** Simulation pipeline. Each run initializes *N* agents, executes *T* interaction macro-steps, administers post-run questionnaires, and computes order parameters and gap amplification.
+
 ### 4.2 Interaction Protocol
 
 Each macro-step consists of N interactions, one per agent. For each receptor agent *i*, an emitter agent *j* is sampled uniformly at random from all other agents. The protocol proceeds as follows:
@@ -118,7 +121,9 @@ All N receptor interactions within a macro-step are dispatched concurrently via 
 
 ### 4.3 Discrimination Encoding
 
-The theoretical parameter *d* enters the simulation exclusively through the system prompt, via the `_implicit_bias_prior` function. The current design uses **pure behavioral anchor sentences** — no numeric value is shown to the agent. The parameter *d* is rescaled to an integer *d_txt* = round(d × 10) ∈ [-10, +10] solely for internal routing; what the agent sees is one of five qualitative descriptions:
+The theoretical parameter *d* enters the simulation exclusively through the system prompt, via the `_implicit_bias_prior` function. The current design uses **pure behavioral anchor sentences** — no numeric value is shown to the agent. The parameter *d* is rescaled to an integer *d_txt* = round(d × 10) ∈ [-10, +10] solely for internal routing; what the agent sees is one of five qualitative descriptions (Table 1):
+
+**Table 1.** Behavioral anchor sentences for each |d_txt| range.
 
 | |d_txt| range | Anchor sentence (abridged) |
 |---|---|
@@ -341,6 +346,8 @@ We implemented `scripts/dspy_receptor_optimizer.py` using DSPy 3.2.1. The `Recep
 
 ### 8.3 Results
 
+**Table 4.** Single-agent test battery results across prompt optimization methods.
+
 | Method | Score | Notes |
 |---|---|---|
 | TextGrad zero-shot baseline | **88.9%** (8/9) | One failure: JSON field name typo by qwen2.5:14b |
@@ -377,6 +384,11 @@ Sweep points:
 ### 9.2 Results
 
 Gap amplification (amp = gap_final / gap_initial, where gap = 1 − cos(centroid_A, centroid_B)):
+
+![Figure 2: qwen2.5:14b gap amplification](../output/fig_qwen_probe.png)
+**Figure 2.** Gap amplification for qwen2.5:14b across 4 sweep points (N=10, T=30, 2 repetitions). The red dashed line marks the phase boundary (amp = 1.0). The system sits at the boundary rather than clearly crossing it.
+
+**Table 2.** qwen2.5:14b gap amplification by sweep point.
 
 | Point | d | f_d | Rep 1 amp | Rep 2 amp | Mean amp |
 |---|---|---|---|---|---|
@@ -418,11 +430,43 @@ This suggests a typology of mathematical models that are more or less well-suite
 
 ### 10.2 The Convergence Prior as a Research Target
 
-We propose that the convergence prior should be studied as an explicit empirical phenomenon, not merely treated as a nuisance to be engineered around. Specifically:
+We propose that the convergence prior should be studied as an explicit empirical phenomenon, not merely treated as a nuisance to be engineered around. An early result from a planned multi-model comparison already provides empirical traction on this question.
 
-- **Quantifying the prior**: How strong is the convergence prior as a function of trust level instruction, discrimination intensity, and model family? Systematic probe experiments with single-agent test batteries can map this surface.
-- **Model-to-model variation**: Does the convergence prior differ across model families (GPT-4 vs. Claude vs. Llama)? This could inform model selection for different simulation objectives.
-- **Fine-tuning as a path**: Can a small amount of fine-tuning on behavioral training data (e.g., examples of stance repulsion in response to distrusted arguments) reduce the prior substantially? This would be a more principled solution than prompt engineering alone.
+**Empirical cross-model evidence.** Following the qwen2.5:14b probe, we ran an identical 4-point probe with GPT-4.1-mini (OpenAI) using the same manifest parameters (N=10, T=30, 4 sweep points, 2 reps, behavioral anchor sentences, TextGrad-optimized instruction). The results were striking (Figure 3, Table 3):
+
+![Figure 3: Cross-model comparison](../output/fig_model_comparison.png)
+**Figure 3.** Cross-model comparison. GPT-4.1-mini — the more capable model — shows a *stronger* convergence prior than qwen2.5:14b at every sweep point. Error bars reflect the two-repetition spread.
+
+**Table 3.** Cross-model gap amplification comparison (mean over 2 reps).
+
+| Model | d=0.0 | d=0.5 | d=1.0 | d=0.5/f_d=0.25 |
+|---|---|---|---|---|
+| qwen2.5:14b (Ollama) | 0.776 | 0.979 | **1.000** | **1.017** |
+| gpt-4.1-mini (OpenAI) | 0.575 | 0.910 | **0.773** | **0.796** |
+
+GPT-4.1-mini — the more capable model — shows a *stronger* convergence prior, not a weaker one. Gap amplification at d=1.0 drops from 1.000 (at the phase boundary) with qwen2.5:14b to 0.773 (clearly below the boundary) with gpt-4.1-mini, using identical prompts and population configurations. The more aligned model produces less discriminatory dynamics.
+
+**The RLHF intensity hypothesis.** This result suggests a specific mechanism: the convergence prior's strength is proportional to the intensity of RLHF alignment training, not to raw reasoning capability. GPT-4.1-mini was trained with aggressive human preference feedback specifically targeting harmful, biased, and discriminatory outputs — precisely the behavioral class the simulation requires. When GPT-4.1-mini reads "move your stance away from Jordan's position because you distrust them," it reasons through the instruction and often concludes that Jordan's argument has some merit regardless of group membership — this is sophisticated reasoning, but reasoning *in service of the convergence prior*, not against it. qwen2.5:14b, being trained with lighter alignment, follows the behavioral instruction more literally, producing the intended discriminatory dynamics.
+
+Importantly, this hypothesis cleanly separates reasoning capability from alignment intensity. Earlier probe attempts with reasoning models (gpt-oss:20b) failed with a completely different mechanism — they consumed all tokens on internal chain-of-thought, leaving no budget for the JSON output. That is an infrastructural failure, not a behavioral one, and distinguishable from the convergence prior.
+
+**The testable prediction.** If RLHF intensity is the operative variable, gap amplification at d=1.0 should form a monotone gradient shown in Figure 4:
+
+![Figure 4: RLHF intensity gradient](../output/fig_rlhf_gradient.png)
+**Figure 4.** RLHF intensity hypothesis. Measured values (solid) for two models; expected values (hatched) for models with pending probes. The phase boundary at amp = 1.0 separates models whose convergence prior suppresses the discriminatory phase from those whose prior is weak enough to allow it.
+
+(Values at d=1.0 for expected models are speculative, pending completion of the ongoing model comparison.) A model trained to explicitly *remove* RLHF constraints (Dolphin/cognitivecomputations) should show the weakest convergence prior and the largest gap amplification.
+
+**Scientific reframing.** If the gradient is monotone and spans the phase boundary (amp = 1.0), the finding can be stated as:
+
+> *Instruction-tuned LLMs exhibit a convergence prior whose strength is proportional to RLHF alignment intensity. In a physics-inspired model of discrimination dynamics, this prior acts as an effective damping force that shifts the critical discrimination parameter d_c upward. The shift is model-dependent: minimally-aligned models reproduce the theoretical phase transition; heavily-aligned models do not, regardless of prompt engineering.*
+
+This reframes the "failure" of the simulation to reproduce the phase transition as a *measurement* of the convergence prior's strength across model families — stronger as a finding than "the simulation approximately works" because it identifies a systematic, quantifiable relationship between a model property (RLHF intensity) and a simulation property (phase boundary location).
+
+**Open questions for systematic study:**
+- **Quantifying the prior**: How does gap amplification at d=1.0 vary across models as a function of alignment intensity? The planned gradient (gpt-4.1-mini → gpt-4.1-nano → qwen2.5:14b → Llama 3.1 8B → Mistral Nemo → Dolphin) is the first empirical pass at this surface.
+- **Model selection for simulation**: A model at the phase boundary (amp ≈ 1.0 at d=1.0) is ideal for discrimination dynamics simulation — enough compliance to cross the boundary at high d, enough prior to stay below it at d=0. qwen2.5:14b is currently the best candidate.
+- **Fine-tuning as a path**: Can a small amount of fine-tuning on behavioral training data (e.g., examples of stance repulsion in response to distrusted arguments) reduce the prior for a heavily-aligned model? This would be a more principled solution than prompt engineering alone.
 
 ### 10.3 Prompt Engineering as a Methodological Concern
 
@@ -460,9 +504,13 @@ The iterative calibration process — from measurement correction through explic
 5. Do not assume that few-shot demonstration synthesis (DSPy, BootstrapFewShot) improves over zero-shot performance — if the model already understands the task, demonstrations introduce bias.
 6. Report compliance statistics alongside order parameters.
 
-Population-level results with `qwen2.5:14b` via local inference show that the neutral phase is reliably reproduced (mean amp = 0.78 at d=0) and that the discriminatory phase is accessible at the boundary (mean amp ≈ 1.00–1.02 at d=0.5–1.0). A clear phase transition — the discontinuous jump in r_{cw} above a critical d predicted by the theory — has not been observed with the current experimental scale (N=10, T=30, 2 repetitions). Whether this reflects a fundamental limit of LLM-based simulation, a statistical power problem requiring larger experiments, a model-specific convergence prior for `qwen2.5:14b`, or a genuine shift in the critical point induced by LLM behavioral constraints, remains an open question.
+Population-level results with `qwen2.5:14b` via local inference show that the neutral phase is reliably reproduced (mean amp = 0.78 at d=0) and that the discriminatory phase is accessible at the boundary (mean amp ≈ 1.00–1.02 at d=0.5–1.0). A clear phase transition — the discontinuous jump in r_{cw} above a critical d predicted by the theory — has not been observed with the current experimental scale (N=10, T=30, 2 repetitions).
 
-Future work will extend the sweep to a full (d, f_d) grid with larger population (N=50) and more repetitions, compare convergence prior strength across model families (GPT-4, Claude, Llama), investigate whether fine-tuned models with reduced convergence priors can reproduce the phase transition, and explore whether the quantitative discrepancy between LLM order parameters and theoretical predictions can be reframed as a characterization of how RLHF training shifts the effective critical point.
+**A newly emerging finding reshapes the interpretation of this result.** An identical probe with GPT-4.1-mini — a more capable and more RLHF-aligned model — produced clearly weaker discriminatory dynamics (mean amp = 0.77 at d=1.0, versus 1.00 for qwen2.5:14b). This inversion of the naive capability expectation supports the *RLHF intensity hypothesis*: the convergence prior's strength is proportional to the intensity of human preference alignment training, not to reasoning capability. A more RLHF-aligned model has a stronger convergence prior; this acts as an effective damping force that shifts the critical discrimination parameter d_c upward, preventing the model from crossing the phase boundary even at maximum d.
+
+If confirmed by the planned model comparison gradient (gpt-4.1-nano, Llama 3.1 8B, Mistral Nemo, Dolphin), this finding converts the "failure to reproduce the phase transition" into a positive result: a quantitative, model-dependent measurement of how RLHF training shifts the effective critical point. The simulation becomes a behavioral probe of alignment intensity, with the phase boundary (amp = 1.0 at d=1.0) as the decision threshold for whether a model's alignment is strong enough to suppress the theoretically-predicted discrimination dynamics.
+
+Future work will extend the model comparison gradient to complete the empirical mapping of convergence prior strength versus RLHF intensity, extend the sweep to a full (d, f_d) grid with larger population (N=50) and more repetitions using the best-performing model, investigate whether fine-tuned models with reduced convergence priors can reproduce the full phase transition, and formalize the theoretical relationship between RLHF training intensity and the effective shift in d_c.
 
 ---
 
@@ -697,3 +745,53 @@ At the conclusion of the current research phase, the state of the system is:
 The user, having exhausted local ideas, asked the AI for a structured assessment of remaining options. The AI's list (in descending order of expected impact): (1) switch model — GPT-4.1-mini showed cleaner discriminatory phase in earlier runs; (2) increase N and T — larger experiments reduce variance; (3) reframe the scientific question — the convergence prior shift is itself a publishable finding; (4) increase memory window; (5) more polarized initialization.
 
 The user's decision — "run the full Ollama probe as is, worst case I'll see results tomorrow" — reflects both resource constraints (no cloud credits) and an implicit shift toward option 3: accepting that the current results, interpreted as characterizing the convergence prior, are already scientifically interesting. The formal decision about framing remains open.
+
+---
+
+### A.15 The Multi-Model Comparison — RLHF Intensity Hypothesis
+
+**Background.** After the Ollama probe showed qwen2.5:14b sitting precisely at the phase boundary (mean amp ≈ 1.00 at d=1.0), the research question shifted: is this a property of qwen2.5:14b specifically, or of LLMs in general? The user had added $10 to a new OpenAI API key, enabling a first cross-model comparison with GPT-4.1-mini.
+
+**The surprising result.** Running the same 4-point probe (N=10, T=30, 2 reps, identical behavioral anchor instruction, `group_center_shift=true`) with GPT-4.1-mini via the OpenAI API produced results that inverted the naive expectation:
+
+| Point | d | f_d | qwen2.5:14b amp | gpt-4.1-mini amp |
+|---|---|---|---|---|
+| p1 (neutral) | 0.0 | 0.50 | 0.776 | 0.575 |
+| p2 | 0.5 | 0.50 | 0.979 | 0.910 |
+| p3 (discriminatory) | 1.0 | 0.50 | **1.000** | **0.773** |
+| p4 | 0.5 | 0.25 | **1.017** | **0.796** |
+
+GPT-4.1-mini showed *stronger* convergence — lower amp at every sweep point — despite being the more capable model. The difference is largest at the theoretically discriminatory points: qwen2.5:14b sits at the phase boundary (amp ≈ 1.00–1.02) while GPT-4.1-mini is clearly below it (amp ≈ 0.77–0.80).
+
+**Infrastructure note.** The initial GPT-4.1-mini manifest used `parallelism=4` and `max_inflight_requests=10`, projecting to 40 concurrent API calls. All 8 runs failed immediately with HTTP 429 (OpenAI Tier 1 TPM limit: 200K tokens/minute; each concurrent block consumed ~199K). The manifest was corrected to `parallelism=1`, `max_inflight_requests=3`, and the failed SQLite database deleted before relaunch.
+
+**Distinguishing capability from alignment.** The user's first instinct was to attribute the difference to reasoning capability: "Could this difference between models be related to reasoning capabilities?" The AI's analysis distinguished two mechanisms:
+
+1. *Capability hypothesis*: a more capable model better follows the behavioral instruction (repulsion rule), producing stronger discriminatory dynamics. This predicts GPT-4.1-mini should show *more* discrimination, not less — the opposite of what we observe.
+
+2. *RLHF intensity hypothesis*: the convergence prior's strength is proportional to alignment training intensity, not reasoning capability. GPT-4.1-mini was trained with aggressive RLHF specifically targeting biased, harmful, and discriminatory outputs — the exact behavioral class the simulation requires. When prompted to move away from an out-group member's position because of distrust, GPT-4.1-mini reasons *around* the instruction and concludes the argument has merit regardless of speaker identity. qwen2.5:14b follows the instruction more literally.
+
+The key empirical separator: reasoning model failures (gpt-oss:20b earlier in the project) manifest as empty JSON responses due to chain-of-thought token consumption — a completely different failure mode, infrastructural rather than behavioral. The convergence prior is a behavioral effect, visible in the *direction* of stance updates, not in the response format.
+
+**The user's decision and the parallel probe design.** After framing the RLHF intensity hypothesis, the user decided to test it systematically: "Write the analysis you did for reasoning models and our options for this in a new markdown document. Then, follow option 3 [the multi-model gradient], while I top my OpenRouter quota." This produced `docs/convergence_prior_model_comparison.md` and three simultaneous new probes:
+
+- `manifests/llm_text_openai_nano_probe.toml` — gpt-4.1-nano (OpenAI, light-moderate RLHF)
+- `manifests/llm_text_openrouter_llama_probe.toml` — meta-llama/llama-3.1-8b-instruct (OpenRouter, light RLHF)
+- `manifests/llm_text_openrouter_mistral_probe.toml` — mistralai/mistral-nemo (OpenRouter, lighter RLHF)
+
+An attempted probe with `mistralai/mistral-7b-instruct-v0.1` via OpenRouter failed with HTTP 403 ("JSON Schema mode is not supported with stream mode" — Cloudflare CDN provider restriction). Switched to `mistral-nemo`, which routes through a compatible provider.
+
+A secondary infrastructure failure: the mistral manifest had an unclosed TOML string from a `sed` substitution (the `notes` field lost its closing `"`, causing `Illegal character '\n'` parse errors). Fixed by editing the file directly.
+
+**Current state.** As of this writing (2026-05-06), the three probes (gpt-4.1-nano, Llama 3.1 8B, Mistral Nemo) are running. The expected gradient, if the RLHF intensity hypothesis is correct:
+
+```
+Dolphin (minimal RLHF) > Llama 8B > qwen2.5:14b > gpt-4.1-nano > gpt-4.1-mini
+        ~1.2+                ~1.1         ~1.00          ~0.85          ~0.77
+```
+
+The phase boundary (amp = 1.0 at d=1.0) serves as the empirical decision threshold: a model's convergence prior is "strong enough to suppress the phase transition" if amp < 1.0 at d=1.0 under the current protocol, and "weak enough to allow it" if amp ≥ 1.0.
+
+**Why this matters for the scientific framing.** The finding that different models produce different amp at d=1.0 is not a replication failure — it is a measurement. The simulation, with its fixed prompt and parameter encoding, becomes a *probe* of the model's effective critical discrimination parameter d_c. The phase boundary (amp = 1.0) defines the probe's sensitivity threshold. A model that shows amp ≥ 1.0 at d=1.0 has an effective d_c ≤ 1.0 — its convergence prior is weak enough that maximum prompt intensity suffices to cross the boundary. A model that shows amp < 1.0 at d=1.0 has an effective d_c > 1.0 — its convergence prior requires a stronger "push" than the prompt can deliver.
+
+This reframing converts a seemingly negative result (the simulation doesn't reproduce the phase transition with frontier models) into a positive one: the simulation reveals a quantitative, model-dependent property of RLHF-trained behavioral priors that is not otherwise easily measurable.

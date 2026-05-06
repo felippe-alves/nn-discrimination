@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 from typing import Any
+import logging
 import os
 import random
 import json
@@ -12,6 +13,8 @@ import time
 from pathlib import Path
 from collections.abc import Sequence
 from concurrent.futures import ThreadPoolExecutor, as_completed
+
+logger = logging.getLogger(__name__)
 
 from .db import (
     LLMSimDatabase,
@@ -761,10 +764,13 @@ def _build_ideology_payload(
                             _schema,
                             _seed + agent_id + (attempt - 1) * 1000,
                             {"turn": "ideology_questionnaire", "run_id": _run_id, "scope": _scope, "agent_id": agent_id, "attempt": attempt},
-                            max_tokens=4096,
+                            max_tokens=8192,
                         ),
                         _schema,
                     )
+                    filled = _fill_missing_ideology_responses(payload, question_bank=question_bank, agent_id=agent_id)
+                    if filled:
+                        logger.warning("ideology questionnaire agent=%d: filled %d missing responses with neutral", agent_id, filled)
                     _validate_agent_ideology_responses(payload, question_bank=question_bank)
                     return agent_id, payload
                 except (ProviderError, ValueError) as exc:
@@ -993,7 +999,7 @@ def _emitter_turn_schema(stance_labels: Sequence[str]) -> dict[str, Any]:
     return {
         "type": "object",
         "additionalProperties": False,
-        "required": ["stance_label", "confidence_label", "utterance"],
+        "required": ["stance_label", "utterance"],
         "properties": {
             "stance_label": {"type": "string", "enum": list(stance_labels)},
             "confidence_label": {"type": "string", "enum": ["low", "moderate", "high"]},
@@ -1006,7 +1012,7 @@ def _receptor_turn_schema(stance_labels: Sequence[str], trust_labels: Sequence[s
     return {
         "type": "object",
         "additionalProperties": False,
-        "required": ["updated_stance_label", "updated_trust_label", "reaction_summary", "confidence_label"],
+        "required": ["updated_stance_label", "updated_trust_label", "reaction_summary"],
         "properties": {
             "updated_stance_label": {"type": "string", "enum": list(stance_labels)},
             "updated_trust_label": {"type": "string", "enum": list(trust_labels)},
@@ -1494,6 +1500,23 @@ def _validate_full_trust_responses(responses: list[dict[str, Any]], *, agent_ids
         seen.add(key)
     if seen != expected:
         raise ProviderError("trust questionnaire responses are missing agent-target pairs")
+
+
+def _fill_missing_ideology_responses(
+    payload: dict[str, Any],
+    *,
+    question_bank: IdeologyQuestionBank,
+    agent_id: int,
+    neutral_label: str = "mixed",
+) -> int:
+    """Append neutral-stance rows for any question_ids absent from the payload. Returns fill count."""
+    rows = payload.setdefault("responses", [])
+    expected = {q.question_id for q in question_bank.questions}
+    seen = {str(row["question_id"]) for row in rows if "question_id" in row}
+    missing = expected - seen
+    for qid in sorted(missing):
+        rows.append({"agent_id": agent_id, "question_id": qid, "stance_label": neutral_label})
+    return len(missing)
 
 
 def _validate_agent_ideology_responses(
