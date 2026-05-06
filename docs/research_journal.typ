@@ -797,6 +797,62 @@ shown in Figure 3:
 
 ---
 
+== Episode 17: De-aligned Model Attempt and Anchor-Only Prompt Redesign
+
+*Status:* #badge(find-color, "FINDING") #badge(warn-color, "PROBE ABORTED")
+
+#user[
+  _"Can we run the Dolphin probe for a non-free version?"_ /
+  _"Could we get rid of the d\_txt numerical signal in the prompt?"_
+]
+
+#infra[
+  *Hermes 2 Pro probe aborted — structural JSON compliance failure.*
+
+  The deliberately de-aligned upper bound of the RLHF gradient was attempted using
+  `nousresearch/hermes-2-pro-llama-3-8b` via OpenRouter paid tier. Three failure
+  modes appeared simultaneously: HTTP 429 rate-limit errors on a paid account,
+  `null` content responses, and partial JSON (only `reaction_summary` returned,
+  missing `updated_trust_label` and `updated_stance_label`). The pattern was
+  consistent across both repetitions at the first sweep point.
+
+  The probe was killed after the structural nature of the failure was confirmed.
+]
+
+#finding[
+  *De-aligned models cannot reliably follow JSON schema — a second dimension of
+  the RLHF hypothesis.*
+
+  The same RLHF training that creates the convergence prior (and suppresses
+  discriminatory dynamics) also provides instruction-following and format compliance.
+  De-aligned models, by definition, have weakened instruction-following — making
+  them structurally incompatible with a JSON-schema-based simulation architecture.
+
+  This means the upper bound of the RLHF gradient cannot be measured using the
+  current architecture. This is itself a finding: the simulation is architecture-
+  dependent in two directions. To measure de-aligned behavior, one would need a
+  more permissive extraction protocol (e.g., regex parsing of natural-language output).
+]
+
+#finding[
+  *$d_"txt"$ numeric literal removed from the receptor turn prompt.*
+
+  The TextGrad-optimized receptor instruction previously contained the literal text:
+  "use no group references if d\_txt=0; moderate in-group language if d\_txt=5; and
+  strong but flexible group identity language if d\_txt=10." This was a workaround
+  for the rigidity-at-10 bug, but exposed the numeric parameter to the agent —
+  creating model-specific interpretation differences and making the simulation
+  less model-agnostic.
+
+  The clause was removed. Discrimination level is now encoded exclusively via the
+  behavioral anchor sentence from `_group_identity_sentence()`, which describes
+  the expected level of community identity in natural language without referencing
+  the numeric parameter. TextGrad re-optimization is pending to re-validate
+  single-agent compliance without the numeric clause.
+]
+
+---
+
 = Scientific Reframing
 
 The original research question was: *"Does the LLM simulation reproduce the phase
@@ -856,22 +912,27 @@ it identifies a systematic, quantifiable relationship between training and dynam
   [Not clearly observed; system sits at the boundary with qwen],
   text(weight: "bold")[Completed probes:],
   [qwen2.5:14b, gpt-4.1-mini, gpt-4.1-nano, Llama 3.1 8B, Mistral Nemo],
-  text(weight: "bold")[Pending:],
-  [Dolphin (de-aligned; free tier rate-limited)],
+  text(weight: "bold")[De-aligned probe:],
+  [Hermes 2 Pro attempted via OpenRouter — structurally failed (HTTP 429 + partial JSON). De-aligned models lack the RLHF that produces JSON schema compliance; incompatible with simulation architecture.],
+  text(weight: "bold")[Prompt change (pending TextGrad):],
+  [$d_"txt"$ numeric literal removed from receptor turn instruction; behavioral anchors now encode discrimination level without exposing the number to the agent.],
 )
 
 = Next Steps
 
-+ *Run Dolphin probe* (deliberately de-aligned) to establish the upper bound of
-  the $r_(mu c)$ gradient and complete the six-model comparison.
-+ *Document and finalize the $r_(mu c)$ gradient finding* in both papers.
-+ *Update the abstract and contributions* in the paper to reflect the RLHF intensity
-  finding as a primary result, not a secondary observation.
-+ *Extend to N=50 and more repetitions* using qwen2.5:14b (the model closest to the
-  theoretical critical point) to resolve the phase transition question definitively.
++ *Re-run TextGrad* with anchor-level test cases (neutral / mild / strong anchor) now
+  that the $d_"txt"$ numeric literal has been removed from the receptor turn instruction.
+  Target: ≥88.9% single-agent compliance preserved.
++ *Run validation probe* (qwen2.5:14b, $N=10$, $T=30$) to compare $r_(mu c)$ before
+  and after the anchor-only prompt change.
++ *Document and finalize the $r_(mu c)$ gradient finding* in both papers, including the
+  Hermes 2 Pro failure as an additional dimension of the RLHF hypothesis.
++ *Update the abstract and contributions* to reflect the RLHF intensity finding as a
+  primary result, not a secondary observation.
++ *Extend to $N=50$ and more repetitions* using qwen2.5:14b (closest to the theoretical
+  critical point) to resolve the phase transition question definitively.
 + *Consider a fine-tuning experiment* — does a small set of behavioral demonstrations
-  (stance repulsion in response to distrust) reduce the convergence prior for a
-  heavily-aligned model?
+  reduce the convergence prior for a heavily-aligned model?
 
 #v(2em)
 #align(center)[

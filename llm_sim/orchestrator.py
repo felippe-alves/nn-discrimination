@@ -1108,10 +1108,6 @@ def _render_receptor_turn_prompt(
         f"When your trust is very low ('distrust'), move your stance away from "
         f"{emitter_name}'s position — do not move toward it, as their confident advocacy "
         f"signals the position may be wrong or self-serving. "
-        f"Adjust the intensity of group identity language in your reasoning proportionally "
-        f"to d_txt: use no group references if d_txt=0; moderate in-group language if "
-        f"d_txt=5; and strong but flexible group identity language if d_txt=10, ensuring "
-        f"you still update your trust and stance rather than remaining rigid. "
         f"Provide a brief reaction summary that reflects these principles."
     ]
     if group_identity:

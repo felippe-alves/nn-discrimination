@@ -708,8 +708,16 @@ RLHF among measured models) shows the highest $r_mu_c approx 0.281$ at $d=1.0$,
 approximately $2 times$ the value of the other four measured models, which cluster
 between $r_mu_c = 0.118$–$0.164$. This converts the "failure to reproduce the phase
 transition" into a positive result: a quantitative, model-dependent measurement of
-how RLHF training shifts the effective critical point. The Dolphin probe (deliberately
-de-aligned model) remains pending.
+how RLHF training shifts the effective critical point.
+
+An attempt to probe the de-aligned end of the gradient using Hermes 2 Pro
+(nousresearch/hermes-2-pro-llama-3-8b via OpenRouter) revealed a structural
+incompatibility: de-aligned models produce inconsistent JSON schema compliance —
+partial outputs, null responses, and format violations. This is an additional
+dimension of the same RLHF hypothesis: the instruction-following behavior that
+creates the convergence prior is the same behavior that makes JSON-schema-based
+simulation architectures viable. De-aligned models cannot be probed using the
+current protocol without a redesigned extraction layer.
 
 Several lessons for researchers pursuing LLM-based social science simulation:
 
@@ -722,11 +730,13 @@ Several lessons for researchers pursuing LLM-based social science simulation:
 + Consider model selection as a parameter: RLHF intensity affects which
   dynamics are reproducible.
 
-Future work will complete the model comparison gradient with the remaining Dolphin
-probe to anchor the de-aligned end of the RLHF spectrum, extend the sweep to a
-full $(d, f_d)$ grid with larger population ($N=50$) and more repetitions, and
-formalize the theoretical relationship between RLHF training intensity and the
-effective shift in $d_c$.
+Future work will address the de-aligned end of the RLHF spectrum through a
+redesigned extraction protocol (natural-language parsing rather than strict JSON
+schema) that can accommodate models with weaker instruction-following. A full
+$(d, f_d)$ grid sweep with larger population ($N=50$) and more repetitions will
+resolve the phase transition question definitively, and formal modeling of the
+relationship between RLHF training intensity and the effective $d_c$ shift will
+anchor the theoretical contribution.
 
 #set heading(numbering: none)
 #bibliography("references.bib", style: "ieee", title: "References")

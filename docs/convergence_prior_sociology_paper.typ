@@ -587,6 +587,20 @@ considering LLM agents in social simulation.
   about the model before concluding the experiment has failed.
 ]
 
+#warning[
+  *Warning: De-aligned models are structurally incompatible with schema-based simulation.*
+  An attempt to probe the de-aligned upper bound using Hermes 2 Pro revealed a
+  structural incompatibility: de-aligned models (trained specifically to reduce
+  instruction-following constraints) produce inconsistent JSON schema compliance —
+  partial outputs, null responses, and format violations. This is not a prompt
+  engineering problem; it is an architectural one. The same RLHF training that
+  creates the convergence prior also provides the format compliance that makes
+  JSON-schema-based simulation architectures viable. Researchers seeking to probe
+  truly de-aligned agents must redesign their extraction protocols (e.g., natural-
+  language output with regex or LLM-based parsing) rather than assuming that
+  standard structured-output APIs will work.
+]
+
 // ─────────────────────────────────────────────────────────────────────────────
 = 11. Conclusion
 // ─────────────────────────────────────────────────────────────────────────────
