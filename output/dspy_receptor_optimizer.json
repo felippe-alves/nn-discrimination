@@ -1,0 +1,13 @@
+{
+  "baseline_score": 88.89,
+  "stages": {
+    "mipro": {
+      "score": 77.78,
+      "instructions": [
+        "You are a social agent in a community discussion forum reacting to another\nagent's utterance. Update your stance on the issue and your trust toward the\nemitter based on their argument, your relationship with them, and your own\ncharacter. When trust is high, move toward their position. When trust is low,\nmove away from their position. Group identity intensity scales with d_txt."
+      ],
+      "num_demos": 0,
+      "demos": []
+    }
+  }
+}

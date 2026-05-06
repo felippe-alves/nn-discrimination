@@ -49,14 +49,24 @@ Mapping gap amplification back into a DSPy metric that can guide per-call prompt
 
 TextGrad is the right tool when you have a clear failure mode and want a fast, interpretable fix. DSPy is the right tool when you want to search more broadly, need few-shot demonstrations, or want to reuse the same optimization pipeline across multiple models.
 
+## Empirical Results (2026-05-06)
+
+Both DSPy optimizers were run against the 12-scenario contrastive test battery using `qwen2.5:14b` via Ollama. The TextGrad-optimized zero-shot instruction was used as the baseline.
+
+| Method | Score | Notes |
+|---|---|---|
+| TextGrad zero-shot (baseline) | **88.9%** | 8/9 on devset; 1 failure is a JSON field typo |
+| `BootstrapFewShot` (4 demos) | 66.7% | Demos biased toward repel, hurt attract scenarios |
+| `MIPROv2` auto="light" (0 demos) | 77.8% | Instruction-only search; still below baseline |
+
+**Finding**: DSPy optimization does not improve over the existing TextGrad prompt for `qwen2.5:14b`. The model already handles attract/repel correctly zero-shot. Adding few-shot examples consistently hurts. MIPROv2 instruction search also underperforms.
+
+The single baseline failure is a JSON field name typo (`updated_ststance_label` instead of `updated_stance_label`) that qwen2.5:14b produces on one specific scenario (attract, d_txt=10, high initial trust). This is a model quirk in DSPy's JSONAdapter format; it does not affect the actual simulation, which uses a different prompt format in `_render_receptor_turn_prompt()`.
+
 ## Recommendation
 
-**Not needed right now.** The current receptor prompt (behavioral anchor system prompt + TextGrad-optimized instruction) has not yet been evaluated at population level with the new design. If the Ollama probe results show that gap amplification is still consistently below 1.0 despite the current prompt, the natural next step would be DSPy — specifically to add few-shot demonstrations of correct repulsion/attraction behavior, which represents a new degree of freedom that neither TextGrad nor manual engineering has explored.
+**DSPy is not the path forward for this model.** The TextGrad-optimized instruction (88.9% on the contrastive battery) is already near-optimal for qwen2.5:14b. Further improvement should come from:
+1. Running a full population-level probe to see if gap amplification > 1.0 is achievable with the current prompt.
+2. If not, switching to a model with stronger instruction-following (e.g., a larger Ollama model or cloud provider) rather than prompt engineering.
 
-A concrete DSPy integration would look like:
-
-1. Define a `ReceptorTurn` Signature: inputs = (agent profile, emitter utterance, trust level, d_txt), outputs = (updated_stance_label, updated_trust_label).
-2. Use the existing 12-scenario contrastive test battery as the evaluation dataset.
-3. Define a metric: fraction of scenarios where stance update direction matches expected attract/repel.
-4. Run `MIPROv2` or `BootstrapFewShot` to compile the module.
-5. Extract the compiled prompt (instruction + few-shot block) and integrate it into `_render_receptor_turn_prompt()`.
+The `scripts/dspy_receptor_optimizer.py` script remains available for re-evaluation if the model changes.

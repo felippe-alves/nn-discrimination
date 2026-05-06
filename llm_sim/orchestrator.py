@@ -8,6 +8,7 @@ import os
 import random
 import json
 import hashlib
+import time
 from pathlib import Path
 from collections.abc import Sequence
 from concurrent.futures import ThreadPoolExecutor, as_completed
@@ -750,18 +751,27 @@ def _build_ideology_payload(
         _scope = scope
 
         def _ideology_call(agent_id: int) -> tuple[int, dict[str, Any]]:
-            payload = validate_json_object(
-                provider.complete_json(
-                    prompts[str(agent_id)],
-                    _schema,
-                    _seed + agent_id,
-                    {"turn": "ideology_questionnaire", "run_id": _run_id, "scope": _scope, "agent_id": agent_id},
-                    max_tokens=2048,
-                ),
-                _schema,
-            )
-            _validate_agent_ideology_responses(payload, question_bank=question_bank)
-            return agent_id, payload
+            max_attempts = 3
+            last_err: Exception | None = None
+            for attempt in range(1, max_attempts + 1):
+                try:
+                    payload = validate_json_object(
+                        provider.complete_json(
+                            prompts[str(agent_id)],
+                            _schema,
+                            _seed + agent_id + (attempt - 1) * 1000,
+                            {"turn": "ideology_questionnaire", "run_id": _run_id, "scope": _scope, "agent_id": agent_id, "attempt": attempt},
+                            max_tokens=4096,
+                        ),
+                        _schema,
+                    )
+                    _validate_agent_ideology_responses(payload, question_bank=question_bank)
+                    return agent_id, payload
+                except (ProviderError, ValueError) as exc:
+                    last_err = exc
+                    if attempt < max_attempts:
+                        time.sleep(1.0)
+            raise ProviderError(f"ideology questionnaire failed after {max_attempts} attempts: {last_err}")
 
         with ThreadPoolExecutor(max_workers=len(agent_profiles)) as pool:
             ideo_futs = [pool.submit(_ideology_call, aid) for aid in agent_profiles]
