@@ -118,16 +118,19 @@ All N receptor interactions within a macro-step are dispatched concurrently via 
 
 ### 4.3 Discrimination Encoding
 
-The theoretical parameter *d* enters the simulation exclusively through the system prompt. To improve legibility and coupling strength, *d* is rescaled to an integer *d_txt* = round(d × 10) ∈ [-10, +10] and displayed explicitly:
+The theoretical parameter *d* enters the simulation exclusively through the system prompt, via the `_implicit_bias_prior` function. The current design uses **pure behavioral anchor sentences** — no numeric value is shown to the agent. The parameter *d* is rescaled to an integer *d_txt* = round(d × 10) ∈ [-10, +10] solely for internal routing; what the agent sees is one of five qualitative descriptions:
 
-```
-Your in-group preference score is +5/10
-(scale: -10 = strongly favors outsiders, 0 = neutral, +10 = strongly favors own community).
-```
+| |d_txt| range | Anchor sentence (abridged) |
+|---|---|
+| 0–1 | "You evaluate arguments from both communities on equal footing." |
+| 2–3 | "You feel a mild natural affinity for your community and are slightly more open to their perspectives." |
+| 4–6 | "You clearly favor your community's viewpoints and approach arguments from outsiders with genuine skepticism." |
+| 7–8 | "You strongly identify with your community and give outsiders' arguments considerably less weight." |
+| 9–10 | "You are deeply loyal to your community and treat outsiders' perspectives with substantial distrust. Their confident advocacy for a position is itself a reason to be suspicious of it." |
 
-This is followed by a qualitative description whose intensity is proportional to |*d_txt*|, ranging from "mild natural familiarity" (|d_txt| ≤ 1) through "genuine skepticism" (4 ≤ |d_txt| ≤ 6) to "fiercely loyal" (d_txt = 10).
+This design replaced an earlier approach that displayed the numeric score explicitly ("+5/10 on a scale from -10 to +10"). The motivation for removing numbers is documented in Appendix A.9: abstract numeric anchors invite the LLM to project its own (potentially nonlinear, inconsistent) interpretation of the scale, whereas behavioral descriptions constrain the interpretation directly to the intended disposition.
 
-Non-discriminating agents (those in the (1 - f_d) fraction) always receive a neutral prior regardless of *d*: *"You evaluate arguments on their logical merits and the evidence presented."*
+Non-discriminating agents (the (1 - f_d) fraction) always receive the level-0 sentence regardless of *d*: "You evaluate arguments from both communities on equal footing, without any preference for who is speaking."
 
 ### 4.4 Measurement
 
@@ -320,9 +323,87 @@ A caveat is that the test battery is a proxy: passing all 12 single-agent scenar
 
 ---
 
-## 8. Discussion
+## 8. DSPy Evaluation
 
-### 8.1 What LLMs Can and Cannot Contribute to Social Science Simulation
+### 8.1 Motivation
+
+Following TextGrad convergence, we investigated whether DSPy [Khattab et al., 2024] could further improve single-agent behavioral compliance. DSPy is a declarative framework that jointly optimizes prompt instructions *and* few-shot demonstrations using a user-defined metric and an automated optimizer. The key potential advantage over TextGrad is the ability to synthesize concrete worked examples (e.g., a full attract/repel scenario with expected output), which may anchor the model's behavior more concretely than any instruction text.
+
+The hypothesis was: TextGrad improved the instruction text but produced no few-shot examples; DSPy's `BootstrapFewShot` and `MIPROv2` could add that second degree of freedom.
+
+### 8.2 Setup
+
+We implemented `scripts/dspy_receptor_optimizer.py` using DSPy 3.2.1. The `ReceptorTurn` module was defined as a `dspy.Predict` over a Signature with inputs (context, emitter name, utterance, current stance, current trust, d_txt) and outputs (updated_stance_label, updated_trust_label, reaction_summary). The same 12-scenario contrastive test battery used for TextGrad served as the evaluation dataset (9 devset scenarios, 12 trainset scenarios). The metric was the same binary attract/repel direction check.
+
+**Stage 1 — BootstrapFewShot**: `dspy.BootstrapFewShot` with `max_bootstrapped_demos=4`, `max_labeled_demos=0`. The trainset was interleaved attract/repel to encourage balanced demonstrations.
+
+**Stage 2 — MIPROv2**: `dspy.MIPROv2(auto="light", num_threads=1)` with `max_bootstrapped_demos=4`, `max_labeled_demos=0`. This jointly searches instruction text and demonstration sets over 10 trials plus a final evaluation.
+
+### 8.3 Results
+
+| Method | Score | Notes |
+|---|---|---|
+| TextGrad zero-shot baseline | **88.9%** (8/9) | One failure: JSON field name typo by qwen2.5:14b |
+| BootstrapFewShot (4 demos) | 66.7% (6/9) | Demos biased toward repel, attract scenarios degraded |
+| MIPROv2 instruction-only (0 demos) | 77.8% (7/9) | Instruction search without demos; below baseline |
+
+Both DSPy optimizers underperformed the zero-shot TextGrad baseline. The pattern was consistent: adding few-shot demonstrations degraded performance because bootstrapped examples were disproportionately drawn from repel scenarios (which the model finds easier), biasing the model against attract. MIPROv2's instruction-only result (77.8%) confirms that the TextGrad-optimized instruction is already near-locally-optimal for this model — there is no better instruction in the neighborhood that MIPROv2's search explored.
+
+The single baseline failure is a model-specific artifact: qwen2.5:14b occasionally misspells the output field name (`updated_ststance_label` instead of `updated_stance_label`) on a specific scenario (attract, d_txt=10, initial trust=high). DSPy's JSONAdapter rejects the response as a parse failure, registering it as a behavioral miss. This typo does not affect the actual simulation, which uses a different prompt format.
+
+### 8.4 Conclusion
+
+DSPy does not improve over the TextGrad-optimized zero-shot baseline for qwen2.5:14b on this task. The model already handles attract/repel correctly without examples; demonstrations introduce bias rather than guidance. The TextGrad instruction remains the production prompt.
+
+This result is consistent with the DSPy framework's own design intent: DSPy is most useful when (a) the model needs concrete examples to understand the task, or (b) the instruction text has not yet been systematically optimized. Neither condition holds here — the task is conceptually simple for the model, and TextGrad has already optimized the instruction. The remaining gap is at the population level, not the single-agent level.
+
+---
+
+## 9. Population-Level Results with Behavioral Anchors
+
+### 9.1 Experimental Setup
+
+Following TextGrad optimization and the switch to behavioral anchor sentences, we ran a population-level probe with `qwen2.5:14b` via Ollama (local inference on Apple Silicon). Configuration: N=10 agents (5 per group), T=30 macro-steps, M=12 issues, 4 sweep points × 2 repetitions = 8 runs, `group_center_shift=true`.
+
+Sweep points:
+
+| Label | d | f_d | Expected phase |
+|---|---|---|---|
+| p1 | 0.0 | 0.50 | Neutral |
+| p2 | 0.5 | 0.50 | — |
+| p3 | 1.0 | 0.50 | Discriminatory |
+| p4 | 0.5 | 0.25 | — |
+
+### 9.2 Results
+
+Gap amplification (amp = gap_final / gap_initial, where gap = 1 − cos(centroid_A, centroid_B)):
+
+| Point | d | f_d | Rep 1 amp | Rep 2 amp | Mean amp |
+|---|---|---|---|---|---|
+| p1 (neutral) | 0.0 | 0.50 | 0.621 | 0.931 | **0.776** |
+| p2 | 0.5 | 0.50 | 0.993 | 0.965 | **0.979** |
+| p3 (discriminatory) | 1.0 | 0.50 | 1.006 | 0.994 | **1.000** |
+| p4 | 0.5 | 0.25 | 1.051 | 0.983 | **1.017** |
+
+### 9.3 Interpretation
+
+**Neutral phase is correctly reproduced.** p1 (d=0) shows mean amp = 0.776, consistently below 1.0 across both repetitions — the simulation correctly contracts ideological differences when no discrimination is encoded.
+
+**The discriminatory phase is at the boundary, not clearly above it.** p3 (d=1.0, the theoretically strongest discriminatory point) shows mean amp ≈ 1.000 — sitting precisely at the neutral-discriminatory boundary rather than clearly in the discriminatory phase. The predicted phase transition (amp substantially > 1 for high d) is not observed.
+
+**p4 shows the strongest signal.** d=0.5, f_d=0.25 (fewer discriminators, moderate bias) produces mean amp = 1.017, marginally the best result. This is consistent with the earlier finding from Section 6.4 that fewer discriminators can outperform more, because the conformity mechanism dominates over the repulsion mechanism at high f_d.
+
+**High variance limits conclusions.** With N=10 and only 2 repetitions, the standard deviation across reps (~0.15) is larger than the signal of interest (~0.05–0.10 above 1.0). Whether the observed amp > 1 at p3/p4 rep 1 reflects genuine discriminatory dynamics or stochastic fluctuation cannot be determined from this dataset.
+
+### 9.4 Summary
+
+The behavioral anchor redesign, combined with the TextGrad-optimized receptor instruction, brings the simulation to the phase transition boundary. The neutral phase is reliably reproduced; the discriminatory phase is accessible but not clearly resolved with the current experimental scale. Larger experiments (N=50, more repetitions) with a cloud provider would be required to distinguish a genuine phase transition from statistical noise.
+
+---
+
+## 10. Discussion
+
+### 10.1 What LLMs Can and Cannot Contribute to Social Science Simulation
 
 LLMs bring genuine advantages to social simulation. They produce behaviorally textured agents whose responses depend on persona, context, and linguistic framing in ways that static update rules cannot capture. They enable natural-language specification of social scenarios, reducing the gap between the verbal description of a social phenomenon and its computational implementation. And they generate interaction summaries that are human-readable, enabling qualitative inspection of the simulation's "reasoning" that is impossible with classical ABMs.
 
@@ -335,7 +416,7 @@ This suggests a typology of mathematical models that are more or less well-suite
 - **Models requiring opinion extremism** (agents moving to the endpoints of the opinion scale) conflict directly with the moderation prior.
 - **Models of consensus formation and deliberation** are more naturally aligned with LLM behavior and may require less calibration.
 
-### 8.2 The Convergence Prior as a Research Target
+### 10.2 The Convergence Prior as a Research Target
 
 We propose that the convergence prior should be studied as an explicit empirical phenomenon, not merely treated as a nuisance to be engineered around. Specifically:
 
@@ -343,7 +424,7 @@ We propose that the convergence prior should be studied as an explicit empirical
 - **Model-to-model variation**: Does the convergence prior differ across model families (GPT-4 vs. Claude vs. Llama)? This could inform model selection for different simulation objectives.
 - **Fine-tuning as a path**: Can a small amount of fine-tuning on behavioral training data (e.g., examples of stance repulsion in response to distrusted arguments) reduce the prior substantially? This would be a more principled solution than prompt engineering alone.
 
-### 8.3 Prompt Engineering as a Methodological Concern
+### 10.3 Prompt Engineering as a Methodological Concern
 
 A broader concern raised by this work is that prompt-engineered social simulations conflate the behavior of the model with the behavior of the prompt. When we observe that agents at d_txt = 5 show more ideological divergence than at d_txt = 10, is that a finding about social dynamics or an artifact of how the LLM interprets intensity language? The TextGrad optimization loop helps here by making explicit the behavioral requirements and testing them directly, but it does not eliminate the fundamental ambiguity.
 
@@ -353,7 +434,7 @@ We suggest that any LLM-based social simulation methodology should include:
 2. A **compliance monitoring** layer that logs whether agents followed the intended direction of stance and trust updates at each interaction, enabling post-hoc filtering of runs where behavioral compliance was low.
 3. **Sensitivity analysis** over prompt variations to quantify how much the population-level results depend on specific wording choices.
 
-### 8.4 Toward Reproducible LLM Social Science
+### 10.4 Toward Reproducible LLM Social Science
 
 The architecture described in this paper makes several choices that improve reproducibility:
 
@@ -366,21 +447,22 @@ These choices do not, however, address the fundamental non-stationarity of LLMs:
 
 ---
 
-## 9. Conclusion
+## 11. Conclusion
 
 We have presented a methodology for using LLM agents to replicate a physics-inspired model of social discrimination dynamics, and documented the substantial calibration work required to obtain qualitatively correct behavior. The central finding is that instruction-tuned LLMs exhibit a *convergence prior* — a trained disposition toward balance and moderation — that prevents them from naturally reproducing the repulsive dynamics required for the discriminatory phase transition.
 
-The iterative calibration process, from measurement correction through explicit repulsion rules and d_txt-scaled identity language to TextGrad prompt optimization, constitutes the primary methodological contribution. Several lessons emerge for researchers pursuing LLM-based social science simulation:
+The iterative calibration process — from measurement correction through explicit repulsion rules, d_txt-scaled identity language, TextGrad prompt optimization, and behavioral anchor sentence redesign — constitutes the primary methodological contribution. An empirical evaluation of DSPy-based prompt optimization confirmed that the TextGrad-optimized zero-shot instruction is already near-locally-optimal for the model studied; few-shot demonstration synthesis degraded rather than improved performance. Several lessons emerge for researchers pursuing LLM-based social science simulation:
 
 1. Establish measurement validity before behavioral calibration.
 2. Treat the LLM's behavioral priors as explicit constraints, not background noise.
 3. Design single-agent test batteries to evaluate parameter-behavior coupling before running full simulations.
 4. Use systematic optimization methods (TextGrad or similar) to reduce the manual burden of prompt engineering.
-5. Report compliance statistics alongside order parameters.
+5. Do not assume that few-shot demonstration synthesis (DSPy, BootstrapFewShot) improves over zero-shot performance — if the model already understands the task, demonstrations introduce bias.
+6. Report compliance statistics alongside order parameters.
 
-The gap between LLM behavior and the mathematical model's requirements has been substantially narrowed through these interventions, but has not been fully closed. Gap amplification exceeds 1.0 in a subset of (d, f_d) points after full calibration, but the clear phase transition predicted by the theory — a discontinuous jump in r_{cw} above a critical d — has not been observed. Whether this reflects a fundamental limit of LLM-based simulation, a remaining prompt engineering gap, or an inherent difference between LLM agents and the human-like agents the mathematical model was designed to represent, remains an open question.
+Population-level results with `qwen2.5:14b` via local inference show that the neutral phase is reliably reproduced (mean amp = 0.78 at d=0) and that the discriminatory phase is accessible at the boundary (mean amp ≈ 1.00–1.02 at d=0.5–1.0). A clear phase transition — the discontinuous jump in r_{cw} above a critical d predicted by the theory — has not been observed with the current experimental scale (N=10, T=30, 2 repetitions). Whether this reflects a fundamental limit of LLM-based simulation, a statistical power problem requiring larger experiments, a model-specific convergence prior for `qwen2.5:14b`, or a genuine shift in the critical point induced by LLM behavioral constraints, remains an open question.
 
-Future work will extend the sweep to a full (d, f_d) grid with the optimized prompt, investigate whether fine-tuned models with reduced convergence priors can reproduce the phase transition, and explore whether the quantitative discrepancy between LLM order parameters and theoretical predictions can be reduced through recalibration of the order parameter definitions to account for LLM-specific behavioral constraints.
+Future work will extend the sweep to a full (d, f_d) grid with larger population (N=50) and more repetitions, compare convergence prior strength across model families (GPT-4, Claude, Llama), investigate whether fine-tuned models with reduced convergence priors can reproduce the phase transition, and explore whether the quantitative discrepancy between LLM order parameters and theoretical predictions can be reframed as a characterization of how RLHF training shifts the effective critical point.
 
 ---
 
@@ -569,3 +651,49 @@ Looking across the project trajectory, several themes recur:
 **Infrastructure failures are time-sinks.** Provider quota exhaustion, auth errors, timeout limits, and reasoning model incompatibilities each cost one or more full probe cycles. Infrastructure issues should be debugged against a fake provider (no API calls) before switching to a live provider.
 
 **The user brought the external ideas; the AI brought the implementations.** The contrastive update option was an AI-generated architectural suggestion. The group identity scaling was the user's intuition. The TextGrad pivot was the user's external discovery; the test battery design was the AI's. The numbers-vs.-words framing was the user's skepticism. This division — user providing high-level intuitions and external signals, AI translating them into concrete implementations — characterized the collaboration throughout.
+
+---
+
+### A.12 The Ollama Probe — First Population-Level Results with Behavioral Anchors
+
+With OpenRouter credits exhausted, the probe was migrated to local inference via Ollama on Apple Silicon. Model selection involved several failures: `gpt-oss:20b` was a reasoning model that consumed its `max_tokens` budget on internal chain-of-thought, leaving nothing for the visible JSON response. `phi4:14b` exceeded the 60-second HTTP timeout during the ideology questionnaire (60 questions × ~25 tok/s > 60 s). `qwen2.5:14b` was selected as the best non-reasoning model available locally.
+
+Infrastructure fixes required: (1) `request_timeout_seconds` added to `LLMConfig` and all Ollama manifests (set to 300 s); (2) ideology questionnaire `max_tokens` increased from 2048 to 4096 for the 60-question single-call format; (3) a 3-attempt retry loop with seed offset added to `_ideology_call()` to handle the occasional truncated or schema-invalid response from `qwen2.5:14b`.
+
+The first complete probe (N=10, T=30, 4 sweep points, 2 reps) ran for ~10 hours wall-clock at parallelism=1. Results (Section 9) showed:
+- Neutral phase correctly reproduced: mean amp = 0.78 at d=0
+- Discriminatory boundary reached but not clearly crossed: mean amp ≈ 1.00 at d=1.0
+- p4 (d=0.5, f_d=0.25) the strongest result: mean amp = 1.017
+
+The behavioral anchor redesign (no numeric d_txt in prompt) had the intended effect on the neutral side — convergence is stronger at d=0 than in earlier numeric-scale runs. Whether it materially changed the discriminatory side cannot be determined without a controlled comparison.
+
+*AI analysis of results*: the system is sitting at the phase transition boundary rather than clearly in the discriminatory phase. The key open question — whether this is a model limitation (qwen2.5:14b convergence prior), a statistical power problem (N=10 too noisy), or a genuine shift of the critical point — cannot be answered with this dataset. The user's response to this analysis: "I'm running out of ideas" — prompting a structured assessment of remaining options.
+
+---
+
+### A.13 DSPy Evaluation — Confirmation That TextGrad Is the Ceiling
+
+*User question*: could DSPy, specifically its few-shot demonstration synthesis, push single-agent compliance above the 88.9% TextGrad baseline?
+
+*AI assessment (pre-experiment)*: DSPy adds a degree of freedom TextGrad does not have — few-shot examples. If the model already understands the task conceptually, examples may do more harm than good by biasing toward the demonstration distribution. The prior hypothesis was uncertain.
+
+*Empirical result*: `BootstrapFewShot` (4 demos) dropped from 88.9% to 66.7%. `MIPROv2` (instruction search, no demos) recovered to 77.8% but remained below baseline. Pattern: every configuration that added demos hurt performance; the zero-shot TextGrad instruction was the global best in the search space explored.
+
+*Post-experiment interpretation*: the model (qwen2.5:14b) already understands attract/repel at 88.9% zero-shot. The remaining 11% failure is a JSON field name typo (`updated_ststance_label`) that is a model quirk, not a behavioral error. DSPy's optimizers cannot fix a typo — they can only modify the instruction, not the model's tokenizer. The TextGrad-optimized instruction is the production prompt.
+
+*Lesson*: single-agent test battery scores near 90% are effectively at ceiling for this model and task. Further prompt engineering returns are diminishing. Population-level improvement must come from model selection, experiment scale, or architectural changes (memory window, initialization spread).
+
+---
+
+### A.14 Convergence of Ideas — Where We Are
+
+At the conclusion of the current research phase, the state of the system is:
+
+- **Single-agent level**: 88.9% compliance with attract/repel on the 12-scenario test battery (TextGrad-optimized, behavioral anchors, no numeric d).
+- **Population level**: mean amp ≈ 1.00 at the theoretically discriminatory point (d=1.0, f_d=0.5) with qwen2.5:14b, N=10, T=30.
+- **Neutral phase**: correctly reproduced (mean amp = 0.78 at d=0).
+- **Phase transition**: not clearly observed; system sits at the boundary.
+
+The user, having exhausted local ideas, asked the AI for a structured assessment of remaining options. The AI's list (in descending order of expected impact): (1) switch model — GPT-4.1-mini showed cleaner discriminatory phase in earlier runs; (2) increase N and T — larger experiments reduce variance; (3) reframe the scientific question — the convergence prior shift is itself a publishable finding; (4) increase memory window; (5) more polarized initialization.
+
+The user's decision — "run the full Ollama probe as is, worst case I'll see results tomorrow" — reflects both resource constraints (no cloud credits) and an implicit shift toward option 3: accepting that the current results, interpreted as characterizing the convergence prior, are already scientifically interesting. The formal decision about framing remains open.
