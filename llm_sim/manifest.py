@@ -97,6 +97,11 @@ class CalibrationConfig:
 
 
 @dataclass(frozen=True)
+class InteractionConfig:
+    emitter_information: str  # "full_label" | "binary"
+
+
+@dataclass(frozen=True)
 class LLMSimManifest:
     path: str
     manifest_hash: str
@@ -111,6 +116,7 @@ class LLMSimManifest:
     ideology_questionnaire: IdeologyQuestionnaireConfig
     initialization: InitializationConfig
     calibration: CalibrationConfig
+    interaction: InteractionConfig
     names_dataset_path: str
     persona_dataset_path: str
 
@@ -150,6 +156,7 @@ def load_manifest(path: str | Path) -> LLMSimManifest:
     ideology_questionnaire = parsed.get("ideology_questionnaire", {})
     initialization = parsed.get("initialization", {})
     calibration = parsed.get("calibration", {})
+    interaction = parsed.get("interaction", {})
 
     points_raw = sweep.get("points", [])
     if not points_raw:
@@ -243,6 +250,9 @@ def load_manifest(path: str | Path) -> LLMSimManifest:
             )
             if calibration.get("theory_reference_path")
             else "",
+        ),
+        interaction=InteractionConfig(
+            emitter_information=str(interaction.get("emitter_information", "full_label")),
         ),
         names_dataset_path=str(
             (

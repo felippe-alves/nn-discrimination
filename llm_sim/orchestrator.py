@@ -312,6 +312,7 @@ def _run_one(
                         seed=seed,
                         db=db,
                         memory_window=manifest.population.memory_window,
+                        emitter_information=manifest.interaction.emitter_information,
                     ): (r, e, iss, si)
                     for r, e, iss, si in step_triples
                 }
@@ -863,6 +864,25 @@ _STANCE_VERB: dict[str, str] = {
 }
 
 
+def _binarize_stance(stance: str, stance_labels: list[str], rng: random.Random) -> str:
+    """Collapse a full stance label to a binary oppose/support signal.
+
+    Any opposing label maps to the "oppose" label (or the label just below center
+    if "oppose" is absent). Any supporting label maps to "support". Neutral maps to
+    a uniform random draw between the two binary poles.
+    """
+    mid = len(stance_labels) // 2
+    idx = stance_labels.index(stance) if stance in stance_labels else mid
+    oppose_label = next((l for l in stance_labels if l == "oppose"), stance_labels[max(mid - 1, 0)])
+    support_label = next((l for l in stance_labels if l == "support"), stance_labels[min(mid + 1, len(stance_labels) - 1)])
+    if idx < mid:
+        return oppose_label
+    elif idx > mid:
+        return support_label
+    else:
+        return rng.choice([oppose_label, support_label])
+
+
 def _stance_to_utterance(stance: str, emitter_name: str, emitter_community: str, issue_id: str) -> str:
     verb = _STANCE_VERB.get(stance, f"hold a {stance} position on")
     return (
@@ -894,6 +914,7 @@ def _run_single_receptor_interaction(
     seed: int,
     db: LLMSimDatabase,
     memory_window: int,
+    emitter_information: str = "full_label",
 ) -> dict[str, Any]:
     """Execute one receptor LLM interaction from a pre-step snapshot; safe to run concurrently."""
     receptor_group = groups[receptor]
@@ -911,8 +932,12 @@ def _run_single_receptor_interaction(
         emitter_group=emitter_group,
         receptor_discriminator=receptor_discriminator,
     )
+    utterance_stance = emitter_stance
+    if emitter_information == "binary":
+        _binarize_rng = random.Random(seed + interaction_index * 997 + 3)
+        utterance_stance = _binarize_stance(emitter_stance, stance_labels, _binarize_rng)
     emitter_utterance = _stance_to_utterance(
-        emitter_stance,
+        utterance_stance,
         agent_profiles[emitter]["identity"]["name"],
         COMMUNITY_NAMES.get(emitter_group, f"Community {emitter_group}"),
         issue,
