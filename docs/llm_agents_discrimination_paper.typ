@@ -720,6 +720,19 @@ creates the convergence prior is the same behavior that makes JSON-schema-based
 simulation architectures viable. De-aligned models cannot be probed using the
 current protocol without a redesigned extraction layer.
 
+*An additional experiment varied the information available to the receptor.* A new
+manifest option (`emitter_information = "binary"`) collapses the emitter's full
+stance label to a binary oppose/support signal before generating the utterance.
+Under this condition, gpt-4.1-mini shows consistently higher $r_(mu c)$ across all
+sweep points compared to the full-label baseline: $+0.014$ at $d=0$, $+0.031$ at
+$d=0.5$, $+0.045$ at $d=1.0$, and $+0.052$ at $(d=0.5, f_d=0.25)$. The mechanism
+is consistent with theory: stripping the stance gradient removes the hedging space
+that allows a receptor to partially discount a nuanced out-group signal. A bare
+`support` from a distrusted source cannot be moderated the way `somewhat_support`
+can, leading to stronger trust-based repulsion and higher ideological separation.
+This suggests that information granularity is a meaningful parameter in its own
+right — not just the discrimination intensity $d$.
+
 Several lessons for researchers pursuing LLM-based social science simulation:
 
 + Establish measurement validity before behavioral calibration.
@@ -734,6 +747,9 @@ Several lessons for researchers pursuing LLM-based social science simulation:
   exposing numeric control variables directly in the prompt creates
   model-specific interpretation artifacts and may introduce workaround
   instructions that are harder to optimize.
++ Treat information granularity as a model parameter: the resolution of
+  inter-agent signals (full label vs. binary) affects population-level
+  dynamics independently of the discrimination parameter $d$.
 
 Future work will address the de-aligned end of the RLHF spectrum through a
 redesigned extraction protocol (natural-language parsing rather than strict JSON
@@ -741,7 +757,9 @@ schema) that can accommodate models with weaker instruction-following. A full
 $(d, f_d)$ grid sweep with larger population ($N=50$) and more repetitions will
 resolve the phase transition question definitively, and formal modeling of the
 relationship between RLHF training intensity and the effective $d_c$ shift will
-anchor the theoretical contribution.
+anchor the theoretical contribution. The binary emitter information effect warrants
+replication across models to determine whether it reflects a universal property of
+the trust-repulsion mechanism or a gpt-4.1-mini-specific calibration artifact.
 
 #set heading(numbering: none)
 #bibliography("references.bib", style: "ieee", title: "References")

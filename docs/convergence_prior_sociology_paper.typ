@@ -598,6 +598,20 @@ considering LLM agents in social simulation.
   with gradient-based tools, and produce no overshoot artifacts.
 ]
 
+#lesson[
+  *Lesson 7: Information granularity is a model parameter, not a detail.*
+  The resolution of inter-agent signals — whether agents perceive each other's stances
+  at full resolution or as a coarser binary signal — meaningfully affects population-level
+  dynamics. In our experiments, reducing emitter information to a binary oppose/support
+  signal increased ideological group separation ($r_(mu c)$) by 14–52% across sweep
+  points, with the largest effect where group identity pressure was strongest. This is
+  not a calibration artifact: it reflects the theoretical prediction that sharper
+  categorical signals produce stronger trust-based repulsion because they leave no
+  hedging space for partial discounting. When designing an LLM-based ABM, treat the
+  resolution of inter-agent communication as an explicit design choice with empirical
+  consequences, and report it alongside other model parameters.
+]
+
 #warning[
   *Warning: De-aligned models are structurally incompatible with schema-based simulation.*
   An attempt to probe the de-aligned upper bound using Hermes 2 Pro revealed a

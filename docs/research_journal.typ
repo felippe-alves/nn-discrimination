@@ -1040,6 +1040,73 @@ Jordan; Jordan at `support`, uncertain trust toward Alex.
 
 ---
 
+== Episode 19: Binary Emitter Information — Information Reduction Experiment
+
+*Status:* #badge(find-color, "COMPLETED")
+
+#user[
+  _"I would like to reduce the amount of information that the emitter sends to the
+  receiver... only for the receiver, the emitter keeps its full label... Make this
+  change an option in the experiment manifest."_
+]
+
+#infra[
+  *New manifest option:* `[interaction] emitter_information = "binary"` (default:
+  `"full_label"`). When `binary`, the utterance delivered to the receptor collapses
+  the emitter's full stance to a two-valued signal: any opposing label → `oppose`;
+  any supporting label → `support`; neutral → uniform random draw (seeded per
+  interaction for reproducibility). The emitter's full stance is preserved in
+  internal state, DB records, and order parameter computation — only the utterance
+  string is coarsened.
+
+  Implementation: `_binarize_stance()` helper in `orchestrator.py`; `InteractionConfig`
+  dataclass in `manifest.py`. The binarization uses `_STANCE_VERB` labels and works
+  across all Likert profiles (5, 7, 9-point) without special-casing.
+
+  The probe ran in three parts due to network timeouts in the initial run (the first
+  attempt failed runs 3–8 with read timeouts and DNS failures). A p234 retry and a
+  p2 single retry completed the sweep.
+]
+
+#finding[
+  *Binary emitter information increases $r_(mu c)$ across all sweep points, with
+  the largest effect at high $d$.*
+
+  #figure(
+    table(
+      columns: (1fr, auto, auto, auto, auto, auto),
+      align: (left, center, center, center, center, center),
+      stroke: 0.4pt,
+      inset: 5pt,
+      table.header(
+        [*Point*], [*d*], [*f_d*], [*full\_label*], [*binary*], [*Δ*],
+      ),
+      [p1 neutral],    [0.0], [0.50], [0.138], [0.152], [+0.014],
+      [p2 mid],        [0.5], [0.50], [0.129], [0.160], [+0.031],
+      [p3 discrim.],   [1.0], [0.50], [0.159], [0.204], [*+0.045*],
+      [p4 low-$f_d$],  [0.5], [0.25], [0.122], [0.174], [*+0.052*],
+    ),
+    caption: [
+      $r_(mu c)$ for gpt-4.1-mini under full-label vs. binary emitter information.
+      Each cell is the mean over 2 completed repetitions.
+    ],
+  ) <tbl-binary-emitter>
+
+  The binary condition systematically amplifies ideological polarization. The
+  mechanism is consistent with the theoretical model: when the receptor can only
+  detect _whether_ the emitter opposes or supports (not _how strongly_), the
+  trust-based repulsion rule operates on a sharper signal. A nuanced `somewhat_support`
+  from a distrusted out-group member can be partially discounted; a bare `support`
+  cannot. Stripping the gradient removes the hedging space and forces starker
+  in-group/out-group dynamics.
+
+  The effect is largest at $d=1.0$ (strong anchor, maximum group identity pressure)
+  and at p4 (low discriminator fraction — binary information compensates for
+  weaker structural exposure by making each interaction more informationally salient).
+]
+
+---
+
 = Scientific Reframing
 
 The original research question was: *"Does the LLM simulation reproduce the phase
@@ -1075,7 +1142,7 @@ This is publishable as a characterization of LLM behavioral priors in the contex
 of social simulation — stronger than "the simulation approximately works" because
 it identifies a systematic, quantifiable relationship between training and dynamics.
 
-= Current State (2026-05-07)
+= Current State (2026-05-14)
 
 #grid(
   columns: (auto, 1fr),
@@ -1103,15 +1170,16 @@ it identifies a systematic, quantifiable relationship between training and dynam
   [Hermes 2 Pro attempted via OpenRouter — structurally failed (HTTP 429 + partial JSON). De-aligned models lack the RLHF that produces JSON schema compliance; incompatible with simulation architecture.],
   text(weight: "bold")[Prompt encoding:],
   [$d_"txt"$ numeric literal removed; behavioral anchor sentences now exclusively encode discrimination level. TextGrad re-optimized on qwen2.5:14b — 88.9% compliance maintained. Model-agnostic.],
+  text(weight: "bold")[Binary emitter (gpt-4.1-mini):],
+  [emitter\_information=binary increases $r_(mu c)$ across all sweep points: +0.014 at d=0, +0.031 at d=0.5, +0.045 at d=1.0, +0.052 at p4. Effect largest where group identity pressure is highest.],
 )
 
 = Next Steps
 
-+ *Run validation probe* (qwen2.5:14b, $N=10$, $T=30$) to compare population-level
-  $r_(mu c)$ before and after the anchor-only prompt change and confirm the removal
-  had no adverse effect on population dynamics.
++ *Run validation probe* (qwen2.5:14b, $N=10$, $T=30$) with binary emitter to
+  confirm the information-reduction effect holds across models, not just gpt-4.1-mini.
 + *Update the abstract and contributions* in both papers to reflect the RLHF intensity
-  finding and the anchor-only encoding as primary results.
+  finding, anchor-only encoding, and binary emitter information results.
 + *Extend to $N=50$ and more repetitions* using qwen2.5:14b (closest to the theoretical
   critical point) to resolve the phase transition question definitively.
 + *Consider a fine-tuning experiment* — does a small set of behavioral demonstrations
@@ -1120,6 +1188,6 @@ it identifies a systematic, quantifiable relationship between training and dynam
 #v(2em)
 #align(center)[
   #text(size: 9pt, fill: luma(130))[
-    _End of journal — last updated 2026-05-07_
+    _End of journal — last updated 2026-05-14_
   ]
 ]
