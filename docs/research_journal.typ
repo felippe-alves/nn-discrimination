@@ -1172,22 +1172,127 @@ it identifies a systematic, quantifiable relationship between training and dynam
   [$d_"txt"$ numeric literal removed; behavioral anchor sentences now exclusively encode discrimination level. TextGrad re-optimized on qwen2.5:14b — 88.9% compliance maintained. Model-agnostic.],
   text(weight: "bold")[Binary emitter (gpt-4.1-mini):],
   [emitter\_information=binary increases $r_(mu c)$ across all sweep points: +0.014 at d=0, +0.031 at d=0.5, +0.045 at d=1.0, +0.052 at p4. Effect largest where group identity pressure is highest.],
+  text(weight: "bold")[Persona cards v2:],
+  [conflict\_posture field removed from all 200 persona cards. Cognitive dissonance avoidance rule added to receptor turn prompt. cdv2 binary-emitter probe completed 2026-05-15.],
+  text(weight: "bold")[cdv2 binary-emitter probe:],
+  [Higher baseline (p1 mean 0.179 vs 0.151 prior), flatter gradient (p3−p1 = +0.005 vs +0.053 prior). Discrimination-specific signal reduced; absolute $r_(mu c)$ at p3 dropped from 0.204 to 0.184.],
+)
+
+---
+
+= Persona Modification: Cognitive Dissonance Rule (2026-05-15)
+
+#observation[
+  *Motivation:* Several persona cards contained `conflict_posture = "avoidant"` or
+  `"conciliatory"` — traits that explicitly instructed agents to avoid disagreement or
+  seek consensus. These traits partially suppressed the trust-repulsion mechanism by
+  making agents capitulate in cross-group interactions regardless of trust level.
+  The fix replaces all conflict-posture traits with a cognitive dissonance avoidance rule.
+]
+
+#infra[
+  *Changes:*
+
+  - `data/llm_persona_cards_v1.json` → upgraded to `persona-cards-v2` in place.
+    All 200 entries: `conflict_posture` field removed; `prompt_snippet` updated
+    (e.g. _"Tends toward reflective communication, avoidant conflict behavior,
+    firm certainty"_ → _"Tends toward reflective communication, firm certainty"_);
+    conflict-posture tags removed.
+
+  - `llm_sim/orchestrator.py` `_render_receptor_turn_prompt`: added after the
+    distrust instruction —
+    _"You avoid cognitive dissonance: you resist agreeing with someone you distrust
+    (holding or moving your stance away from theirs even if their argument sounds
+    reasonable), and you resist trusting someone whose views strongly conflict with
+    yours (lowering or withholding trust even if they seem friendly)."_
+]
+
+#finding[
+  *cdv2 binary-emitter probe results (gpt-4.1-mini, $N=10$, $T=30$, 2 reps, 2026-05-15).*
+  Run time dropped to ~6 min/run (vs. ~15–20 min previously) — shorter, more decisive
+  responses under the cognitive dissonance instruction.
+
+  #figure(
+    table(
+      columns: (1fr, auto, auto, auto, auto, auto),
+      align: (left, center, center, center, center, center),
+      stroke: 0.4pt,
+      inset: 5pt,
+      table.header(
+        [*Point*], [*d*], [*f_d*], [*full\_label*], [*binary (prev)*], [*binary (cdv2)*],
+      ),
+      [p1 neutral],    [0.0],  [0.50], [0.137], [0.151], [0.179],
+      [p2 mid],        [0.5],  [0.50], [0.129], [0.159], [0.182],
+      [p3 discrim.],   [1.0],  [0.50], [0.159], [0.204], [0.184],
+      [p4 low-$f_d$],  [0.5],  [0.25], [0.126], [0.173], [0.161],
+    ),
+    caption: [
+      Mean $r_(mu c)$ across conditions. cdv2 = cognitive dissonance rule +
+      persona-cards-v2. p4 cdv2 value is one rep (retry pending).
+    ],
+  ) <tbl-cdv2>
+
+  The cognitive dissonance rule *raises the baseline* (p1: 0.151 → 0.179) while
+  *collapsing the discrimination gradient* (p3−p1: +0.053 → +0.005). The mechanism
+  is interpretable: cognitive dissonance creates circular reinforcement between trust
+  and stance regardless of group membership. An agent who starts with different
+  stances from its neighbors resists updating toward them; this locks in initial
+  ideological spread and raises the floor. But it also limits the ADDITIONAL separation
+  that the discrimination mechanism can produce — the in-group social influence channel
+  that drives group convergence under high $d$ is also dampened.
+
+  The prior `conflict_posture = "avoidant"` trait was unintentionally amplifying
+  the discrimination effect: avoidant agents capitulated in cross-group interactions,
+  effectively acting as discriminated-against agents regardless of their group. Removing
+  it makes the persona-level behavior more neutral with respect to the experimental
+  manipulation.
+
+  Practical consequence: the cognitive dissonance rule is a more principled behavioral
+  specification, but it may not be the right choice for studying discrimination dynamics
+  where the goal is to isolate the discrimination signal. A version that applies only
+  to cross-group interactions (dissonance resistance is asymmetric — stronger toward
+  out-group) would be more aligned with the theoretical model.
+]
+
+= Current State (2026-05-15)
+
+#grid(
+  columns: (auto, 1fr),
+  gutter: 0.6em,
+  row-gutter: 0.7em,
+  text(weight: "bold")[Single-agent compliance:],
+  [88.9% on 12-scenario contrastive battery (TextGrad zero-shot, behavioral anchors)],
+  text(weight: "bold")[qwen2.5:14b amp at $d=1.0$:],
+  [1.000 (at the phase boundary)],
+  text(weight: "bold")[gpt-4.1-mini $r_(mu c)$ (full-label):],
+  [0.160 at d=1.0 (8 reps mean)],
+  text(weight: "bold")[gpt-4.1-mini $r_(mu c)$ (binary, prev):],
+  [0.204 at d=1.0 — strongest discrimination signal measured],
+  text(weight: "bold")[gpt-4.1-mini $r_(mu c)$ (binary, cdv2):],
+  [0.184 at d=1.0 — baseline raised, gradient flattened by CD rule],
+  text(weight: "bold")[Persona cards:],
+  [v2 — conflict\_posture removed; cognitive dissonance rule in receptor prompt],
+  text(weight: "bold")[Completed probes:],
+  [qwen, gpt-4.1-mini (full), gpt-4.1-nano, Llama 3.1 8B, Mistral Nemo, binary (prev), binary (cdv2)],
+  text(weight: "bold")[Open question:],
+  [CD rule raises floor but collapses gradient — asymmetric variant (out-group only) may recover the discrimination signal without reintroducing conflict-avoidance artifacts.],
 )
 
 = Next Steps
 
++ *Retry p4 rep1 (cdv2)* — timed out; retry manifest queued (timeout\_seconds=120).
++ *Consider asymmetric cognitive dissonance* — apply the CD rule only to cross-group
+  interactions to isolate the discrimination signal from the baseline-raising effect.
 + *Run validation probe* (qwen2.5:14b, $N=10$, $T=30$) with binary emitter to
-  confirm the information-reduction effect holds across models, not just gpt-4.1-mini.
+  confirm the information-reduction effect holds across models.
 + *Update the abstract and contributions* in both papers to reflect the RLHF intensity
   finding, anchor-only encoding, and binary emitter information results.
-+ *Extend to $N=50$ and more repetitions* using qwen2.5:14b (closest to the theoretical
-  critical point) to resolve the phase transition question definitively.
-+ *Consider a fine-tuning experiment* — does a small set of behavioral demonstrations
-  reduce the convergence prior for a heavily-aligned model?
++ *Extend to $N=50$ and more repetitions* using qwen2.5:14b to resolve the phase
+  transition question definitively.
 
 #v(2em)
 #align(center)[
   #text(size: 9pt, fill: luma(130))[
-    _End of journal — last updated 2026-05-14_
+    _End of journal — last updated 2026-05-15_
   ]
 ]

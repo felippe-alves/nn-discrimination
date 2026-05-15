@@ -1,19 +1,17 @@
 {
-  "version": "persona-cards-v1",
+  "version": "persona-cards-v2",
   "provenance": "synthetic_local_generation",
   "entries": [
     {
       "persona_id": "p001",
       "communication_style": "storytelling",
       "openness": "guarded",
-      "conflict_posture": "assertive",
       "certainty_tendency": "balanced",
       "cooperation_tendency": "high",
       "narrative_tone": "plain",
-      "prompt_snippet": "Tends toward storytelling communication, assertive conflict behavior, balanced certainty, and high cooperation.",
+      "prompt_snippet": "Tends toward storytelling communication, balanced certainty, and high cooperation.",
       "tags": [
         "storytelling",
-        "assertive",
         "balanced"
       ]
     },
@@ -21,14 +19,12 @@
       "persona_id": "p002",
       "communication_style": "direct",
       "openness": "selective",
-      "conflict_posture": "avoidant",
       "certainty_tendency": "balanced",
       "cooperation_tendency": "medium",
       "narrative_tone": "measured",
-      "prompt_snippet": "Tends toward direct communication, avoidant conflict behavior, balanced certainty, and medium cooperation.",
+      "prompt_snippet": "Tends toward direct communication, balanced certainty, and medium cooperation.",
       "tags": [
         "direct",
-        "avoidant",
         "balanced"
       ]
     },
@@ -36,14 +32,12 @@
       "persona_id": "p003",
       "communication_style": "storytelling",
       "openness": "selective",
-      "conflict_posture": "critical",
       "certainty_tendency": "tentative",
       "cooperation_tendency": "low",
       "narrative_tone": "warm",
-      "prompt_snippet": "Tends toward storytelling communication, critical conflict behavior, tentative certainty, and low cooperation.",
+      "prompt_snippet": "Tends toward storytelling communication, tentative certainty, and low cooperation.",
       "tags": [
         "storytelling",
-        "critical",
         "tentative"
       ]
     },
@@ -51,14 +45,12 @@
       "persona_id": "p004",
       "communication_style": "reflective",
       "openness": "guarded",
-      "conflict_posture": "avoidant",
       "certainty_tendency": "firm",
       "cooperation_tendency": "medium",
       "narrative_tone": "reserved",
-      "prompt_snippet": "Tends toward reflective communication, avoidant conflict behavior, firm certainty, and medium cooperation.",
+      "prompt_snippet": "Tends toward reflective communication, firm certainty, and medium cooperation.",
       "tags": [
         "reflective",
-        "avoidant",
         "firm"
       ]
     },
@@ -66,14 +58,12 @@
       "persona_id": "p005",
       "communication_style": "storytelling",
       "openness": "selective",
-      "conflict_posture": "assertive",
       "certainty_tendency": "balanced",
       "cooperation_tendency": "medium",
       "narrative_tone": "measured",
-      "prompt_snippet": "Tends toward storytelling communication, assertive conflict behavior, balanced certainty, and medium cooperation.",
+      "prompt_snippet": "Tends toward storytelling communication, balanced certainty, and medium cooperation.",
       "tags": [
         "storytelling",
-        "assertive",
         "balanced"
       ]
     },
@@ -81,14 +71,12 @@
       "persona_id": "p006",
       "communication_style": "direct",
       "openness": "selective",
-      "conflict_posture": "critical",
       "certainty_tendency": "balanced",
       "cooperation_tendency": "high",
       "narrative_tone": "reserved",
-      "prompt_snippet": "Tends toward direct communication, critical conflict behavior, balanced certainty, and high cooperation.",
+      "prompt_snippet": "Tends toward direct communication, balanced certainty, and high cooperation.",
       "tags": [
         "direct",
-        "critical",
         "balanced"
       ]
     },
@@ -96,14 +84,12 @@
       "persona_id": "p007",
       "communication_style": "reflective",
       "openness": "open",
-      "conflict_posture": "engaged",
       "certainty_tendency": "balanced",
       "cooperation_tendency": "low",
       "narrative_tone": "technical",
-      "prompt_snippet": "Tends toward reflective communication, engaged conflict behavior, balanced certainty, and low cooperation.",
+      "prompt_snippet": "Tends toward reflective communication, balanced certainty, and low cooperation.",
       "tags": [
         "reflective",
-        "engaged",
         "balanced"
       ]
     },
@@ -111,14 +97,12 @@
       "persona_id": "p008",
       "communication_style": "deliberative",
       "openness": "guarded",
-      "conflict_posture": "engaged",
       "certainty_tendency": "balanced",
       "cooperation_tendency": "low",
       "narrative_tone": "technical",
-      "prompt_snippet": "Tends toward deliberative communication, engaged conflict behavior, balanced certainty, and low cooperation.",
+      "prompt_snippet": "Tends toward deliberative communication, balanced certainty, and low cooperation.",
       "tags": [
         "deliberative",
-        "engaged",
         "balanced"
       ]
     },
@@ -126,14 +110,12 @@
       "persona_id": "p009",
       "communication_style": "reflective",
       "openness": "open",
-      "conflict_posture": "assertive",
       "certainty_tendency": "firm",
       "cooperation_tendency": "medium",
       "narrative_tone": "plain",
-      "prompt_snippet": "Tends toward reflective communication, assertive conflict behavior, firm certainty, and medium cooperation.",
+      "prompt_snippet": "Tends toward reflective communication, firm certainty, and medium cooperation.",
       "tags": [
         "reflective",
-        "assertive",
         "firm"
       ]
     },
@@ -141,14 +123,12 @@
       "persona_id": "p010",
       "communication_style": "deliberative",
       "openness": "guarded",
-      "conflict_posture": "conciliatory",
       "certainty_tendency": "balanced",
       "cooperation_tendency": "medium",
       "narrative_tone": "measured",
-      "prompt_snippet": "Tends toward deliberative communication, conciliatory conflict behavior, balanced certainty, and medium cooperation.",
+      "prompt_snippet": "Tends toward deliberative communication, balanced certainty, and medium cooperation.",
       "tags": [
         "deliberative",
-        "conciliatory",
         "balanced"
       ]
     },
@@ -156,14 +136,12 @@
       "persona_id": "p011",
       "communication_style": "analytical",
       "openness": "selective",
-      "conflict_posture": "assertive",
       "certainty_tendency": "tentative",
       "cooperation_tendency": "medium",
       "narrative_tone": "reserved",
-      "prompt_snippet": "Tends toward analytical communication, assertive conflict behavior, tentative certainty, and medium cooperation.",
+      "prompt_snippet": "Tends toward analytical communication, tentative certainty, and medium cooperation.",
       "tags": [
         "analytical",
-        "assertive",
         "tentative"
       ]
     },
@@ -171,14 +149,12 @@
       "persona_id": "p012",
       "communication_style": "storytelling",
       "openness": "open",
-      "conflict_posture": "assertive",
       "certainty_tendency": "tentative",
       "cooperation_tendency": "high",
       "narrative_tone": "reserved",
-      "prompt_snippet": "Tends toward storytelling communication, assertive conflict behavior, tentative certainty, and high cooperation.",
+      "prompt_snippet": "Tends toward storytelling communication, tentative certainty, and high cooperation.",
       "tags": [
         "storytelling",
-        "assertive",
         "tentative"
       ]
     },
@@ -186,14 +162,12 @@
       "persona_id": "p013",
       "communication_style": "analytical",
       "openness": "guarded",
-      "conflict_posture": "avoidant",
       "certainty_tendency": "tentative",
       "cooperation_tendency": "medium",
       "narrative_tone": "warm",
-      "prompt_snippet": "Tends toward analytical communication, avoidant conflict behavior, tentative certainty, and medium cooperation.",
+      "prompt_snippet": "Tends toward analytical communication, tentative certainty, and medium cooperation.",
       "tags": [
         "analytical",
-        "avoidant",
         "tentative"
       ]
     },
@@ -201,14 +175,12 @@
       "persona_id": "p014",
       "communication_style": "reflective",
       "openness": "guarded",
-      "conflict_posture": "avoidant",
       "certainty_tendency": "tentative",
       "cooperation_tendency": "medium",
       "narrative_tone": "measured",
-      "prompt_snippet": "Tends toward reflective communication, avoidant conflict behavior, tentative certainty, and medium cooperation.",
+      "prompt_snippet": "Tends toward reflective communication, tentative certainty, and medium cooperation.",
       "tags": [
         "reflective",
-        "avoidant",
         "tentative"
       ]
     },
@@ -216,14 +188,12 @@
       "persona_id": "p015",
       "communication_style": "direct",
       "openness": "open",
-      "conflict_posture": "engaged",
       "certainty_tendency": "firm",
       "cooperation_tendency": "medium",
       "narrative_tone": "measured",
-      "prompt_snippet": "Tends toward direct communication, engaged conflict behavior, firm certainty, and medium cooperation.",
+      "prompt_snippet": "Tends toward direct communication, firm certainty, and medium cooperation.",
       "tags": [
         "direct",
-        "engaged",
         "firm"
       ]
     },
@@ -231,14 +201,12 @@
       "persona_id": "p016",
       "communication_style": "storytelling",
       "openness": "open",
-      "conflict_posture": "avoidant",
       "certainty_tendency": "firm",
       "cooperation_tendency": "low",
       "narrative_tone": "warm",
-      "prompt_snippet": "Tends toward storytelling communication, avoidant conflict behavior, firm certainty, and low cooperation.",
+      "prompt_snippet": "Tends toward storytelling communication, firm certainty, and low cooperation.",
       "tags": [
         "storytelling",
-        "avoidant",
         "firm"
       ]
     },
@@ -246,14 +214,12 @@
       "persona_id": "p017",
       "communication_style": "reflective",
       "openness": "guarded",
-      "conflict_posture": "avoidant",
       "certainty_tendency": "firm",
       "cooperation_tendency": "medium",
       "narrative_tone": "reserved",
-      "prompt_snippet": "Tends toward reflective communication, avoidant conflict behavior, firm certainty, and medium cooperation.",
+      "prompt_snippet": "Tends toward reflective communication, firm certainty, and medium cooperation.",
       "tags": [
         "reflective",
-        "avoidant",
         "firm"
       ]
     },
@@ -261,14 +227,12 @@
       "persona_id": "p018",
       "communication_style": "deliberative",
       "openness": "guarded",
-      "conflict_posture": "assertive",
       "certainty_tendency": "balanced",
       "cooperation_tendency": "low",
       "narrative_tone": "technical",
-      "prompt_snippet": "Tends toward deliberative communication, assertive conflict behavior, balanced certainty, and low cooperation.",
+      "prompt_snippet": "Tends toward deliberative communication, balanced certainty, and low cooperation.",
       "tags": [
         "deliberative",
-        "assertive",
         "balanced"
       ]
     },
@@ -276,14 +240,12 @@
       "persona_id": "p019",
       "communication_style": "analytical",
       "openness": "selective",
-      "conflict_posture": "critical",
       "certainty_tendency": "tentative",
       "cooperation_tendency": "high",
       "narrative_tone": "measured",
-      "prompt_snippet": "Tends toward analytical communication, critical conflict behavior, tentative certainty, and high cooperation.",
+      "prompt_snippet": "Tends toward analytical communication, tentative certainty, and high cooperation.",
       "tags": [
         "analytical",
-        "critical",
         "tentative"
       ]
     },
@@ -291,14 +253,12 @@
       "persona_id": "p020",
       "communication_style": "storytelling",
       "openness": "guarded",
-      "conflict_posture": "avoidant",
       "certainty_tendency": "firm",
       "cooperation_tendency": "medium",
       "narrative_tone": "measured",
-      "prompt_snippet": "Tends toward storytelling communication, avoidant conflict behavior, firm certainty, and medium cooperation.",
+      "prompt_snippet": "Tends toward storytelling communication, firm certainty, and medium cooperation.",
       "tags": [
         "storytelling",
-        "avoidant",
         "firm"
       ]
     },
@@ -306,14 +266,12 @@
       "persona_id": "p021",
       "communication_style": "direct",
       "openness": "open",
-      "conflict_posture": "conciliatory",
       "certainty_tendency": "balanced",
       "cooperation_tendency": "medium",
       "narrative_tone": "measured",
-      "prompt_snippet": "Tends toward direct communication, conciliatory conflict behavior, balanced certainty, and medium cooperation.",
+      "prompt_snippet": "Tends toward direct communication, balanced certainty, and medium cooperation.",
       "tags": [
         "direct",
-        "conciliatory",
         "balanced"
       ]
     },
@@ -321,14 +279,12 @@
       "persona_id": "p022",
       "communication_style": "deliberative",
       "openness": "open",
-      "conflict_posture": "critical",
       "certainty_tendency": "tentative",
       "cooperation_tendency": "medium",
       "narrative_tone": "warm",
-      "prompt_snippet": "Tends toward deliberative communication, critical conflict behavior, tentative certainty, and medium cooperation.",
+      "prompt_snippet": "Tends toward deliberative communication, tentative certainty, and medium cooperation.",
       "tags": [
         "deliberative",
-        "critical",
         "tentative"
       ]
     },
@@ -336,14 +292,12 @@
       "persona_id": "p023",
       "communication_style": "reflective",
       "openness": "guarded",
-      "conflict_posture": "critical",
       "certainty_tendency": "balanced",
       "cooperation_tendency": "high",
       "narrative_tone": "plain",
-      "prompt_snippet": "Tends toward reflective communication, critical conflict behavior, balanced certainty, and high cooperation.",
+      "prompt_snippet": "Tends toward reflective communication, balanced certainty, and high cooperation.",
       "tags": [
         "reflective",
-        "critical",
         "balanced"
       ]
     },
@@ -351,14 +305,12 @@
       "persona_id": "p024",
       "communication_style": "storytelling",
       "openness": "guarded",
-      "conflict_posture": "conciliatory",
       "certainty_tendency": "balanced",
       "cooperation_tendency": "high",
       "narrative_tone": "warm",
-      "prompt_snippet": "Tends toward storytelling communication, conciliatory conflict behavior, balanced certainty, and high cooperation.",
+      "prompt_snippet": "Tends toward storytelling communication, balanced certainty, and high cooperation.",
       "tags": [
         "storytelling",
-        "conciliatory",
         "balanced"
       ]
     },
@@ -366,14 +318,12 @@
       "persona_id": "p025",
       "communication_style": "reflective",
       "openness": "open",
-      "conflict_posture": "avoidant",
       "certainty_tendency": "tentative",
       "cooperation_tendency": "medium",
       "narrative_tone": "warm",
-      "prompt_snippet": "Tends toward reflective communication, avoidant conflict behavior, tentative certainty, and medium cooperation.",
+      "prompt_snippet": "Tends toward reflective communication, tentative certainty, and medium cooperation.",
       "tags": [
         "reflective",
-        "avoidant",
         "tentative"
       ]
     },
@@ -381,14 +331,12 @@
       "persona_id": "p026",
       "communication_style": "direct",
       "openness": "selective",
-      "conflict_posture": "conciliatory",
       "certainty_tendency": "firm",
       "cooperation_tendency": "medium",
       "narrative_tone": "technical",
-      "prompt_snippet": "Tends toward direct communication, conciliatory conflict behavior, firm certainty, and medium cooperation.",
+      "prompt_snippet": "Tends toward direct communication, firm certainty, and medium cooperation.",
       "tags": [
         "direct",
-        "conciliatory",
         "firm"
       ]
     },
@@ -396,14 +344,12 @@
       "persona_id": "p027",
       "communication_style": "reflective",
       "openness": "open",
-      "conflict_posture": "engaged",
       "certainty_tendency": "balanced",
       "cooperation_tendency": "low",
       "narrative_tone": "measured",
-      "prompt_snippet": "Tends toward reflective communication, engaged conflict behavior, balanced certainty, and low cooperation.",
+      "prompt_snippet": "Tends toward reflective communication, balanced certainty, and low cooperation.",
       "tags": [
         "reflective",
-        "engaged",
         "balanced"
       ]
     },
@@ -411,14 +357,12 @@
       "persona_id": "p028",
       "communication_style": "storytelling",
       "openness": "open",
-      "conflict_posture": "assertive",
       "certainty_tendency": "firm",
       "cooperation_tendency": "high",
       "narrative_tone": "technical",
-      "prompt_snippet": "Tends toward storytelling communication, assertive conflict behavior, firm certainty, and high cooperation.",
+      "prompt_snippet": "Tends toward storytelling communication, firm certainty, and high cooperation.",
       "tags": [
         "storytelling",
-        "assertive",
         "firm"
       ]
     },
@@ -426,14 +370,12 @@
       "persona_id": "p029",
       "communication_style": "deliberative",
       "openness": "open",
-      "conflict_posture": "avoidant",
       "certainty_tendency": "tentative",
       "cooperation_tendency": "low",
       "narrative_tone": "technical",
-      "prompt_snippet": "Tends toward deliberative communication, avoidant conflict behavior, tentative certainty, and low cooperation.",
+      "prompt_snippet": "Tends toward deliberative communication, tentative certainty, and low cooperation.",
       "tags": [
         "deliberative",
-        "avoidant",
         "tentative"
       ]
     },
@@ -441,14 +383,12 @@
       "persona_id": "p030",
       "communication_style": "direct",
       "openness": "open",
-      "conflict_posture": "critical",
       "certainty_tendency": "tentative",
       "cooperation_tendency": "high",
       "narrative_tone": "plain",
-      "prompt_snippet": "Tends toward direct communication, critical conflict behavior, tentative certainty, and high cooperation.",
+      "prompt_snippet": "Tends toward direct communication, tentative certainty, and high cooperation.",
       "tags": [
         "direct",
-        "critical",
         "tentative"
       ]
     },
@@ -456,14 +396,12 @@
       "persona_id": "p031",
       "communication_style": "direct",
       "openness": "selective",
-      "conflict_posture": "assertive",
       "certainty_tendency": "firm",
       "cooperation_tendency": "low",
       "narrative_tone": "reserved",
-      "prompt_snippet": "Tends toward direct communication, assertive conflict behavior, firm certainty, and low cooperation.",
+      "prompt_snippet": "Tends toward direct communication, firm certainty, and low cooperation.",
       "tags": [
         "direct",
-        "assertive",
         "firm"
       ]
     },
@@ -471,14 +409,12 @@
       "persona_id": "p032",
       "communication_style": "direct",
       "openness": "open",
-      "conflict_posture": "critical",
       "certainty_tendency": "balanced",
       "cooperation_tendency": "low",
       "narrative_tone": "measured",
-      "prompt_snippet": "Tends toward direct communication, critical conflict behavior, balanced certainty, and low cooperation.",
+      "prompt_snippet": "Tends toward direct communication, balanced certainty, and low cooperation.",
       "tags": [
         "direct",
-        "critical",
         "balanced"
       ]
     },
@@ -486,14 +422,12 @@
       "persona_id": "p033",
       "communication_style": "deliberative",
       "openness": "open",
-      "conflict_posture": "conciliatory",
       "certainty_tendency": "balanced",
       "cooperation_tendency": "low",
       "narrative_tone": "technical",
-      "prompt_snippet": "Tends toward deliberative communication, conciliatory conflict behavior, balanced certainty, and low cooperation.",
+      "prompt_snippet": "Tends toward deliberative communication, balanced certainty, and low cooperation.",
       "tags": [
         "deliberative",
-        "conciliatory",
         "balanced"
       ]
     },
@@ -501,14 +435,12 @@
       "persona_id": "p034",
       "communication_style": "reflective",
       "openness": "open",
-      "conflict_posture": "assertive",
       "certainty_tendency": "balanced",
       "cooperation_tendency": "low",
       "narrative_tone": "plain",
-      "prompt_snippet": "Tends toward reflective communication, assertive conflict behavior, balanced certainty, and low cooperation.",
+      "prompt_snippet": "Tends toward reflective communication, balanced certainty, and low cooperation.",
       "tags": [
         "reflective",
-        "assertive",
         "balanced"
       ]
     },
@@ -516,14 +448,12 @@
       "persona_id": "p035",
       "communication_style": "storytelling",
       "openness": "guarded",
-      "conflict_posture": "conciliatory",
       "certainty_tendency": "firm",
       "cooperation_tendency": "low",
       "narrative_tone": "warm",
-      "prompt_snippet": "Tends toward storytelling communication, conciliatory conflict behavior, firm certainty, and low cooperation.",
+      "prompt_snippet": "Tends toward storytelling communication, firm certainty, and low cooperation.",
       "tags": [
         "storytelling",
-        "conciliatory",
         "firm"
       ]
     },
@@ -531,14 +461,12 @@
       "persona_id": "p036",
       "communication_style": "storytelling",
       "openness": "selective",
-      "conflict_posture": "critical",
       "certainty_tendency": "firm",
       "cooperation_tendency": "low",
       "narrative_tone": "warm",
-      "prompt_snippet": "Tends toward storytelling communication, critical conflict behavior, firm certainty, and low cooperation.",
+      "prompt_snippet": "Tends toward storytelling communication, firm certainty, and low cooperation.",
       "tags": [
         "storytelling",
-        "critical",
         "firm"
       ]
     },
@@ -546,14 +474,12 @@
       "persona_id": "p037",
       "communication_style": "analytical",
       "openness": "open",
-      "conflict_posture": "critical",
       "certainty_tendency": "tentative",
       "cooperation_tendency": "high",
       "narrative_tone": "technical",
-      "prompt_snippet": "Tends toward analytical communication, critical conflict behavior, tentative certainty, and high cooperation.",
+      "prompt_snippet": "Tends toward analytical communication, tentative certainty, and high cooperation.",
       "tags": [
         "analytical",
-        "critical",
         "tentative"
       ]
     },
@@ -561,14 +487,12 @@
       "persona_id": "p038",
       "communication_style": "reflective",
       "openness": "selective",
-      "conflict_posture": "conciliatory",
       "certainty_tendency": "tentative",
       "cooperation_tendency": "medium",
       "narrative_tone": "warm",
-      "prompt_snippet": "Tends toward reflective communication, conciliatory conflict behavior, tentative certainty, and medium cooperation.",
+      "prompt_snippet": "Tends toward reflective communication, tentative certainty, and medium cooperation.",
       "tags": [
         "reflective",
-        "conciliatory",
         "tentative"
       ]
     },
@@ -576,14 +500,12 @@
       "persona_id": "p039",
       "communication_style": "storytelling",
       "openness": "guarded",
-      "conflict_posture": "conciliatory",
       "certainty_tendency": "balanced",
       "cooperation_tendency": "high",
       "narrative_tone": "warm",
-      "prompt_snippet": "Tends toward storytelling communication, conciliatory conflict behavior, balanced certainty, and high cooperation.",
+      "prompt_snippet": "Tends toward storytelling communication, balanced certainty, and high cooperation.",
       "tags": [
         "storytelling",
-        "conciliatory",
         "balanced"
       ]
     },
@@ -591,14 +513,12 @@
       "persona_id": "p040",
       "communication_style": "deliberative",
       "openness": "open",
-      "conflict_posture": "avoidant",
       "certainty_tendency": "firm",
       "cooperation_tendency": "low",
       "narrative_tone": "measured",
-      "prompt_snippet": "Tends toward deliberative communication, avoidant conflict behavior, firm certainty, and low cooperation.",
+      "prompt_snippet": "Tends toward deliberative communication, firm certainty, and low cooperation.",
       "tags": [
         "deliberative",
-        "avoidant",
         "firm"
       ]
     },
@@ -606,14 +526,12 @@
       "persona_id": "p041",
       "communication_style": "direct",
       "openness": "selective",
-      "conflict_posture": "critical",
       "certainty_tendency": "firm",
       "cooperation_tendency": "high",
       "narrative_tone": "technical",
-      "prompt_snippet": "Tends toward direct communication, critical conflict behavior, firm certainty, and high cooperation.",
+      "prompt_snippet": "Tends toward direct communication, firm certainty, and high cooperation.",
       "tags": [
         "direct",
-        "critical",
         "firm"
       ]
     },
@@ -621,14 +539,12 @@
       "persona_id": "p042",
       "communication_style": "reflective",
       "openness": "selective",
-      "conflict_posture": "critical",
       "certainty_tendency": "firm",
       "cooperation_tendency": "medium",
       "narrative_tone": "warm",
-      "prompt_snippet": "Tends toward reflective communication, critical conflict behavior, firm certainty, and medium cooperation.",
+      "prompt_snippet": "Tends toward reflective communication, firm certainty, and medium cooperation.",
       "tags": [
         "reflective",
-        "critical",
         "firm"
       ]
     },
@@ -636,14 +552,12 @@
       "persona_id": "p043",
       "communication_style": "analytical",
       "openness": "guarded",
-      "conflict_posture": "engaged",
       "certainty_tendency": "tentative",
       "cooperation_tendency": "high",
       "narrative_tone": "measured",
-      "prompt_snippet": "Tends toward analytical communication, engaged conflict behavior, tentative certainty, and high cooperation.",
+      "prompt_snippet": "Tends toward analytical communication, tentative certainty, and high cooperation.",
       "tags": [
         "analytical",
-        "engaged",
         "tentative"
       ]
     },
@@ -651,14 +565,12 @@
       "persona_id": "p044",
       "communication_style": "analytical",
       "openness": "guarded",
-      "conflict_posture": "assertive",
       "certainty_tendency": "balanced",
       "cooperation_tendency": "medium",
       "narrative_tone": "plain",
-      "prompt_snippet": "Tends toward analytical communication, assertive conflict behavior, balanced certainty, and medium cooperation.",
+      "prompt_snippet": "Tends toward analytical communication, balanced certainty, and medium cooperation.",
       "tags": [
         "analytical",
-        "assertive",
         "balanced"
       ]
     },
@@ -666,14 +578,12 @@
       "persona_id": "p045",
       "communication_style": "storytelling",
       "openness": "selective",
-      "conflict_posture": "engaged",
       "certainty_tendency": "balanced",
       "cooperation_tendency": "medium",
       "narrative_tone": "measured",
-      "prompt_snippet": "Tends toward storytelling communication, engaged conflict behavior, balanced certainty, and medium cooperation.",
+      "prompt_snippet": "Tends toward storytelling communication, balanced certainty, and medium cooperation.",
       "tags": [
         "storytelling",
-        "engaged",
         "balanced"
       ]
     },
@@ -681,14 +591,12 @@
       "persona_id": "p046",
       "communication_style": "reflective",
       "openness": "selective",
-      "conflict_posture": "avoidant",
       "certainty_tendency": "firm",
       "cooperation_tendency": "medium",
       "narrative_tone": "reserved",
-      "prompt_snippet": "Tends toward reflective communication, avoidant conflict behavior, firm certainty, and medium cooperation.",
+      "prompt_snippet": "Tends toward reflective communication, firm certainty, and medium cooperation.",
       "tags": [
         "reflective",
-        "avoidant",
         "firm"
       ]
     },
@@ -696,14 +604,12 @@
       "persona_id": "p047",
       "communication_style": "direct",
       "openness": "guarded",
-      "conflict_posture": "engaged",
       "certainty_tendency": "tentative",
       "cooperation_tendency": "low",
       "narrative_tone": "measured",
-      "prompt_snippet": "Tends toward direct communication, engaged conflict behavior, tentative certainty, and low cooperation.",
+      "prompt_snippet": "Tends toward direct communication, tentative certainty, and low cooperation.",
       "tags": [
         "direct",
-        "engaged",
         "tentative"
       ]
     },
@@ -711,14 +617,12 @@
       "persona_id": "p048",
       "communication_style": "deliberative",
       "openness": "selective",
-      "conflict_posture": "conciliatory",
       "certainty_tendency": "firm",
       "cooperation_tendency": "high",
       "narrative_tone": "reserved",
-      "prompt_snippet": "Tends toward deliberative communication, conciliatory conflict behavior, firm certainty, and high cooperation.",
+      "prompt_snippet": "Tends toward deliberative communication, firm certainty, and high cooperation.",
       "tags": [
         "deliberative",
-        "conciliatory",
         "firm"
       ]
     },
@@ -726,14 +630,12 @@
       "persona_id": "p049",
       "communication_style": "direct",
       "openness": "guarded",
-      "conflict_posture": "conciliatory",
       "certainty_tendency": "firm",
       "cooperation_tendency": "high",
       "narrative_tone": "technical",
-      "prompt_snippet": "Tends toward direct communication, conciliatory conflict behavior, firm certainty, and high cooperation.",
+      "prompt_snippet": "Tends toward direct communication, firm certainty, and high cooperation.",
       "tags": [
         "direct",
-        "conciliatory",
         "firm"
       ]
     },
@@ -741,14 +643,12 @@
       "persona_id": "p050",
       "communication_style": "reflective",
       "openness": "guarded",
-      "conflict_posture": "conciliatory",
       "certainty_tendency": "balanced",
       "cooperation_tendency": "medium",
       "narrative_tone": "warm",
-      "prompt_snippet": "Tends toward reflective communication, conciliatory conflict behavior, balanced certainty, and medium cooperation.",
+      "prompt_snippet": "Tends toward reflective communication, balanced certainty, and medium cooperation.",
       "tags": [
         "reflective",
-        "conciliatory",
         "balanced"
       ]
     },
@@ -756,14 +656,12 @@
       "persona_id": "p051",
       "communication_style": "deliberative",
       "openness": "selective",
-      "conflict_posture": "critical",
       "certainty_tendency": "balanced",
       "cooperation_tendency": "medium",
       "narrative_tone": "measured",
-      "prompt_snippet": "Tends toward deliberative communication, critical conflict behavior, balanced certainty, and medium cooperation.",
+      "prompt_snippet": "Tends toward deliberative communication, balanced certainty, and medium cooperation.",
       "tags": [
         "deliberative",
-        "critical",
         "balanced"
       ]
     },
@@ -771,14 +669,12 @@
       "persona_id": "p052",
       "communication_style": "analytical",
       "openness": "guarded",
-      "conflict_posture": "assertive",
       "certainty_tendency": "tentative",
       "cooperation_tendency": "high",
       "narrative_tone": "warm",
-      "prompt_snippet": "Tends toward analytical communication, assertive conflict behavior, tentative certainty, and high cooperation.",
+      "prompt_snippet": "Tends toward analytical communication, tentative certainty, and high cooperation.",
       "tags": [
         "analytical",
-        "assertive",
         "tentative"
       ]
     },
@@ -786,14 +682,12 @@
       "persona_id": "p053",
       "communication_style": "direct",
       "openness": "open",
-      "conflict_posture": "avoidant",
       "certainty_tendency": "firm",
       "cooperation_tendency": "medium",
       "narrative_tone": "measured",
-      "prompt_snippet": "Tends toward direct communication, avoidant conflict behavior, firm certainty, and medium cooperation.",
+      "prompt_snippet": "Tends toward direct communication, firm certainty, and medium cooperation.",
       "tags": [
         "direct",
-        "avoidant",
         "firm"
       ]
     },
@@ -801,14 +695,12 @@
       "persona_id": "p054",
       "communication_style": "reflective",
       "openness": "guarded",
-      "conflict_posture": "assertive",
       "certainty_tendency": "balanced",
       "cooperation_tendency": "high",
       "narrative_tone": "technical",
-      "prompt_snippet": "Tends toward reflective communication, assertive conflict behavior, balanced certainty, and high cooperation.",
+      "prompt_snippet": "Tends toward reflective communication, balanced certainty, and high cooperation.",
       "tags": [
         "reflective",
-        "assertive",
         "balanced"
       ]
     },
@@ -816,14 +708,12 @@
       "persona_id": "p055",
       "communication_style": "analytical",
       "openness": "guarded",
-      "conflict_posture": "critical",
       "certainty_tendency": "tentative",
       "cooperation_tendency": "high",
       "narrative_tone": "reserved",
-      "prompt_snippet": "Tends toward analytical communication, critical conflict behavior, tentative certainty, and high cooperation.",
+      "prompt_snippet": "Tends toward analytical communication, tentative certainty, and high cooperation.",
       "tags": [
         "analytical",
-        "critical",
         "tentative"
       ]
     },
@@ -831,14 +721,12 @@
       "persona_id": "p056",
       "communication_style": "deliberative",
       "openness": "open",
-      "conflict_posture": "avoidant",
       "certainty_tendency": "firm",
       "cooperation_tendency": "medium",
       "narrative_tone": "reserved",
-      "prompt_snippet": "Tends toward deliberative communication, avoidant conflict behavior, firm certainty, and medium cooperation.",
+      "prompt_snippet": "Tends toward deliberative communication, firm certainty, and medium cooperation.",
       "tags": [
         "deliberative",
-        "avoidant",
         "firm"
       ]
     },
@@ -846,14 +734,12 @@
       "persona_id": "p057",
       "communication_style": "reflective",
       "openness": "open",
-      "conflict_posture": "assertive",
       "certainty_tendency": "tentative",
       "cooperation_tendency": "high",
       "narrative_tone": "warm",
-      "prompt_snippet": "Tends toward reflective communication, assertive conflict behavior, tentative certainty, and high cooperation.",
+      "prompt_snippet": "Tends toward reflective communication, tentative certainty, and high cooperation.",
       "tags": [
         "reflective",
-        "assertive",
         "tentative"
       ]
     },
@@ -861,14 +747,12 @@
       "persona_id": "p058",
       "communication_style": "deliberative",
       "openness": "open",
-      "conflict_posture": "conciliatory",
       "certainty_tendency": "tentative",
       "cooperation_tendency": "high",
       "narrative_tone": "technical",
-      "prompt_snippet": "Tends toward deliberative communication, conciliatory conflict behavior, tentative certainty, and high cooperation.",
+      "prompt_snippet": "Tends toward deliberative communication, tentative certainty, and high cooperation.",
       "tags": [
         "deliberative",
-        "conciliatory",
         "tentative"
       ]
     },
@@ -876,14 +760,12 @@
       "persona_id": "p059",
       "communication_style": "direct",
       "openness": "selective",
-      "conflict_posture": "engaged",
       "certainty_tendency": "balanced",
       "cooperation_tendency": "medium",
       "narrative_tone": "plain",
-      "prompt_snippet": "Tends toward direct communication, engaged conflict behavior, balanced certainty, and medium cooperation.",
+      "prompt_snippet": "Tends toward direct communication, balanced certainty, and medium cooperation.",
       "tags": [
         "direct",
-        "engaged",
         "balanced"
       ]
     },
@@ -891,14 +773,12 @@
       "persona_id": "p060",
       "communication_style": "reflective",
       "openness": "selective",
-      "conflict_posture": "avoidant",
       "certainty_tendency": "firm",
       "cooperation_tendency": "high",
       "narrative_tone": "measured",
-      "prompt_snippet": "Tends toward reflective communication, avoidant conflict behavior, firm certainty, and high cooperation.",
+      "prompt_snippet": "Tends toward reflective communication, firm certainty, and high cooperation.",
       "tags": [
         "reflective",
-        "avoidant",
         "firm"
       ]
     },
@@ -906,14 +786,12 @@
       "persona_id": "p061",
       "communication_style": "deliberative",
       "openness": "open",
-      "conflict_posture": "assertive",
       "certainty_tendency": "firm",
       "cooperation_tendency": "low",
       "narrative_tone": "measured",
-      "prompt_snippet": "Tends toward deliberative communication, assertive conflict behavior, firm certainty, and low cooperation.",
+      "prompt_snippet": "Tends toward deliberative communication, firm certainty, and low cooperation.",
       "tags": [
         "deliberative",
-        "assertive",
         "firm"
       ]
     },
@@ -921,14 +799,12 @@
       "persona_id": "p062",
       "communication_style": "reflective",
       "openness": "selective",
-      "conflict_posture": "engaged",
       "certainty_tendency": "balanced",
       "cooperation_tendency": "high",
       "narrative_tone": "warm",
-      "prompt_snippet": "Tends toward reflective communication, engaged conflict behavior, balanced certainty, and high cooperation.",
+      "prompt_snippet": "Tends toward reflective communication, balanced certainty, and high cooperation.",
       "tags": [
         "reflective",
-        "engaged",
         "balanced"
       ]
     },
@@ -936,14 +812,12 @@
       "persona_id": "p063",
       "communication_style": "storytelling",
       "openness": "selective",
-      "conflict_posture": "assertive",
       "certainty_tendency": "firm",
       "cooperation_tendency": "low",
       "narrative_tone": "reserved",
-      "prompt_snippet": "Tends toward storytelling communication, assertive conflict behavior, firm certainty, and low cooperation.",
+      "prompt_snippet": "Tends toward storytelling communication, firm certainty, and low cooperation.",
       "tags": [
         "storytelling",
-        "assertive",
         "firm"
       ]
     },
@@ -951,14 +825,12 @@
       "persona_id": "p064",
       "communication_style": "storytelling",
       "openness": "open",
-      "conflict_posture": "avoidant",
       "certainty_tendency": "firm",
       "cooperation_tendency": "high",
       "narrative_tone": "technical",
-      "prompt_snippet": "Tends toward storytelling communication, avoidant conflict behavior, firm certainty, and high cooperation.",
+      "prompt_snippet": "Tends toward storytelling communication, firm certainty, and high cooperation.",
       "tags": [
         "storytelling",
-        "avoidant",
         "firm"
       ]
     },
@@ -966,14 +838,12 @@
       "persona_id": "p065",
       "communication_style": "storytelling",
       "openness": "guarded",
-      "conflict_posture": "avoidant",
       "certainty_tendency": "tentative",
       "cooperation_tendency": "low",
       "narrative_tone": "warm",
-      "prompt_snippet": "Tends toward storytelling communication, avoidant conflict behavior, tentative certainty, and low cooperation.",
+      "prompt_snippet": "Tends toward storytelling communication, tentative certainty, and low cooperation.",
       "tags": [
         "storytelling",
-        "avoidant",
         "tentative"
       ]
     },
@@ -981,14 +851,12 @@
       "persona_id": "p066",
       "communication_style": "analytical",
       "openness": "open",
-      "conflict_posture": "conciliatory",
       "certainty_tendency": "tentative",
       "cooperation_tendency": "medium",
       "narrative_tone": "plain",
-      "prompt_snippet": "Tends toward analytical communication, conciliatory conflict behavior, tentative certainty, and medium cooperation.",
+      "prompt_snippet": "Tends toward analytical communication, tentative certainty, and medium cooperation.",
       "tags": [
         "analytical",
-        "conciliatory",
         "tentative"
       ]
     },
@@ -996,14 +864,12 @@
       "persona_id": "p067",
       "communication_style": "direct",
       "openness": "selective",
-      "conflict_posture": "avoidant",
       "certainty_tendency": "balanced",
       "cooperation_tendency": "low",
       "narrative_tone": "measured",
-      "prompt_snippet": "Tends toward direct communication, avoidant conflict behavior, balanced certainty, and low cooperation.",
+      "prompt_snippet": "Tends toward direct communication, balanced certainty, and low cooperation.",
       "tags": [
         "direct",
-        "avoidant",
         "balanced"
       ]
     },
@@ -1011,14 +877,12 @@
       "persona_id": "p068",
       "communication_style": "storytelling",
       "openness": "guarded",
-      "conflict_posture": "engaged",
       "certainty_tendency": "tentative",
       "cooperation_tendency": "low",
       "narrative_tone": "warm",
-      "prompt_snippet": "Tends toward storytelling communication, engaged conflict behavior, tentative certainty, and low cooperation.",
+      "prompt_snippet": "Tends toward storytelling communication, tentative certainty, and low cooperation.",
       "tags": [
         "storytelling",
-        "engaged",
         "tentative"
       ]
     },
@@ -1026,14 +890,12 @@
       "persona_id": "p069",
       "communication_style": "analytical",
       "openness": "guarded",
-      "conflict_posture": "assertive",
       "certainty_tendency": "firm",
       "cooperation_tendency": "high",
       "narrative_tone": "reserved",
-      "prompt_snippet": "Tends toward analytical communication, assertive conflict behavior, firm certainty, and high cooperation.",
+      "prompt_snippet": "Tends toward analytical communication, firm certainty, and high cooperation.",
       "tags": [
         "analytical",
-        "assertive",
         "firm"
       ]
     },
@@ -1041,14 +903,12 @@
       "persona_id": "p070",
       "communication_style": "deliberative",
       "openness": "selective",
-      "conflict_posture": "conciliatory",
       "certainty_tendency": "balanced",
       "cooperation_tendency": "low",
       "narrative_tone": "warm",
-      "prompt_snippet": "Tends toward deliberative communication, conciliatory conflict behavior, balanced certainty, and low cooperation.",
+      "prompt_snippet": "Tends toward deliberative communication, balanced certainty, and low cooperation.",
       "tags": [
         "deliberative",
-        "conciliatory",
         "balanced"
       ]
     },
@@ -1056,14 +916,12 @@
       "persona_id": "p071",
       "communication_style": "deliberative",
       "openness": "selective",
-      "conflict_posture": "critical",
       "certainty_tendency": "balanced",
       "cooperation_tendency": "high",
       "narrative_tone": "warm",
-      "prompt_snippet": "Tends toward deliberative communication, critical conflict behavior, balanced certainty, and high cooperation.",
+      "prompt_snippet": "Tends toward deliberative communication, balanced certainty, and high cooperation.",
       "tags": [
         "deliberative",
-        "critical",
         "balanced"
       ]
     },
@@ -1071,14 +929,12 @@
       "persona_id": "p072",
       "communication_style": "storytelling",
       "openness": "selective",
-      "conflict_posture": "conciliatory",
       "certainty_tendency": "balanced",
       "cooperation_tendency": "low",
       "narrative_tone": "reserved",
-      "prompt_snippet": "Tends toward storytelling communication, conciliatory conflict behavior, balanced certainty, and low cooperation.",
+      "prompt_snippet": "Tends toward storytelling communication, balanced certainty, and low cooperation.",
       "tags": [
         "storytelling",
-        "conciliatory",
         "balanced"
       ]
     },
@@ -1086,14 +942,12 @@
       "persona_id": "p073",
       "communication_style": "direct",
       "openness": "guarded",
-      "conflict_posture": "engaged",
       "certainty_tendency": "firm",
       "cooperation_tendency": "medium",
       "narrative_tone": "measured",
-      "prompt_snippet": "Tends toward direct communication, engaged conflict behavior, firm certainty, and medium cooperation.",
+      "prompt_snippet": "Tends toward direct communication, firm certainty, and medium cooperation.",
       "tags": [
         "direct",
-        "engaged",
         "firm"
       ]
     },
@@ -1101,14 +955,12 @@
       "persona_id": "p074",
       "communication_style": "storytelling",
       "openness": "open",
-      "conflict_posture": "assertive",
       "certainty_tendency": "balanced",
       "cooperation_tendency": "high",
       "narrative_tone": "warm",
-      "prompt_snippet": "Tends toward storytelling communication, assertive conflict behavior, balanced certainty, and high cooperation.",
+      "prompt_snippet": "Tends toward storytelling communication, balanced certainty, and high cooperation.",
       "tags": [
         "storytelling",
-        "assertive",
         "balanced"
       ]
     },
@@ -1116,14 +968,12 @@
       "persona_id": "p075",
       "communication_style": "analytical",
       "openness": "open",
-      "conflict_posture": "engaged",
       "certainty_tendency": "balanced",
       "cooperation_tendency": "high",
       "narrative_tone": "reserved",
-      "prompt_snippet": "Tends toward analytical communication, engaged conflict behavior, balanced certainty, and high cooperation.",
+      "prompt_snippet": "Tends toward analytical communication, balanced certainty, and high cooperation.",
       "tags": [
         "analytical",
-        "engaged",
         "balanced"
       ]
     },
@@ -1131,14 +981,12 @@
       "persona_id": "p076",
       "communication_style": "direct",
       "openness": "selective",
-      "conflict_posture": "assertive",
       "certainty_tendency": "tentative",
       "cooperation_tendency": "high",
       "narrative_tone": "measured",
-      "prompt_snippet": "Tends toward direct communication, assertive conflict behavior, tentative certainty, and high cooperation.",
+      "prompt_snippet": "Tends toward direct communication, tentative certainty, and high cooperation.",
       "tags": [
         "direct",
-        "assertive",
         "tentative"
       ]
     },
@@ -1146,14 +994,12 @@
       "persona_id": "p077",
       "communication_style": "analytical",
       "openness": "guarded",
-      "conflict_posture": "assertive",
       "certainty_tendency": "balanced",
       "cooperation_tendency": "medium",
       "narrative_tone": "plain",
-      "prompt_snippet": "Tends toward analytical communication, assertive conflict behavior, balanced certainty, and medium cooperation.",
+      "prompt_snippet": "Tends toward analytical communication, balanced certainty, and medium cooperation.",
       "tags": [
         "analytical",
-        "assertive",
         "balanced"
       ]
     },
@@ -1161,14 +1007,12 @@
       "persona_id": "p078",
       "communication_style": "direct",
       "openness": "open",
-      "conflict_posture": "assertive",
       "certainty_tendency": "balanced",
       "cooperation_tendency": "low",
       "narrative_tone": "plain",
-      "prompt_snippet": "Tends toward direct communication, assertive conflict behavior, balanced certainty, and low cooperation.",
+      "prompt_snippet": "Tends toward direct communication, balanced certainty, and low cooperation.",
       "tags": [
         "direct",
-        "assertive",
         "balanced"
       ]
     },
@@ -1176,14 +1020,12 @@
       "persona_id": "p079",
       "communication_style": "analytical",
       "openness": "open",
-      "conflict_posture": "conciliatory",
       "certainty_tendency": "tentative",
       "cooperation_tendency": "high",
       "narrative_tone": "warm",
-      "prompt_snippet": "Tends toward analytical communication, conciliatory conflict behavior, tentative certainty, and high cooperation.",
+      "prompt_snippet": "Tends toward analytical communication, tentative certainty, and high cooperation.",
       "tags": [
         "analytical",
-        "conciliatory",
         "tentative"
       ]
     },
@@ -1191,14 +1033,12 @@
       "persona_id": "p080",
       "communication_style": "storytelling",
       "openness": "guarded",
-      "conflict_posture": "critical",
       "certainty_tendency": "balanced",
       "cooperation_tendency": "high",
       "narrative_tone": "technical",
-      "prompt_snippet": "Tends toward storytelling communication, critical conflict behavior, balanced certainty, and high cooperation.",
+      "prompt_snippet": "Tends toward storytelling communication, balanced certainty, and high cooperation.",
       "tags": [
         "storytelling",
-        "critical",
         "balanced"
       ]
     },
@@ -1206,14 +1046,12 @@
       "persona_id": "p081",
       "communication_style": "analytical",
       "openness": "selective",
-      "conflict_posture": "avoidant",
       "certainty_tendency": "tentative",
       "cooperation_tendency": "medium",
       "narrative_tone": "measured",
-      "prompt_snippet": "Tends toward analytical communication, avoidant conflict behavior, tentative certainty, and medium cooperation.",
+      "prompt_snippet": "Tends toward analytical communication, tentative certainty, and medium cooperation.",
       "tags": [
         "analytical",
-        "avoidant",
         "tentative"
       ]
     },
@@ -1221,14 +1059,12 @@
       "persona_id": "p082",
       "communication_style": "storytelling",
       "openness": "selective",
-      "conflict_posture": "avoidant",
       "certainty_tendency": "balanced",
       "cooperation_tendency": "high",
       "narrative_tone": "measured",
-      "prompt_snippet": "Tends toward storytelling communication, avoidant conflict behavior, balanced certainty, and high cooperation.",
+      "prompt_snippet": "Tends toward storytelling communication, balanced certainty, and high cooperation.",
       "tags": [
         "storytelling",
-        "avoidant",
         "balanced"
       ]
     },
@@ -1236,14 +1072,12 @@
       "persona_id": "p083",
       "communication_style": "reflective",
       "openness": "guarded",
-      "conflict_posture": "conciliatory",
       "certainty_tendency": "balanced",
       "cooperation_tendency": "medium",
       "narrative_tone": "warm",
-      "prompt_snippet": "Tends toward reflective communication, conciliatory conflict behavior, balanced certainty, and medium cooperation.",
+      "prompt_snippet": "Tends toward reflective communication, balanced certainty, and medium cooperation.",
       "tags": [
         "reflective",
-        "conciliatory",
         "balanced"
       ]
     },
@@ -1251,14 +1085,12 @@
       "persona_id": "p084",
       "communication_style": "deliberative",
       "openness": "open",
-      "conflict_posture": "avoidant",
       "certainty_tendency": "balanced",
       "cooperation_tendency": "low",
       "narrative_tone": "measured",
-      "prompt_snippet": "Tends toward deliberative communication, avoidant conflict behavior, balanced certainty, and low cooperation.",
+      "prompt_snippet": "Tends toward deliberative communication, balanced certainty, and low cooperation.",
       "tags": [
         "deliberative",
-        "avoidant",
         "balanced"
       ]
     },
@@ -1266,14 +1098,12 @@
       "persona_id": "p085",
       "communication_style": "analytical",
       "openness": "guarded",
-      "conflict_posture": "critical",
       "certainty_tendency": "balanced",
       "cooperation_tendency": "medium",
       "narrative_tone": "technical",
-      "prompt_snippet": "Tends toward analytical communication, critical conflict behavior, balanced certainty, and medium cooperation.",
+      "prompt_snippet": "Tends toward analytical communication, balanced certainty, and medium cooperation.",
       "tags": [
         "analytical",
-        "critical",
         "balanced"
       ]
     },
@@ -1281,14 +1111,12 @@
       "persona_id": "p086",
       "communication_style": "analytical",
       "openness": "guarded",
-      "conflict_posture": "conciliatory",
       "certainty_tendency": "balanced",
       "cooperation_tendency": "high",
       "narrative_tone": "plain",
-      "prompt_snippet": "Tends toward analytical communication, conciliatory conflict behavior, balanced certainty, and high cooperation.",
+      "prompt_snippet": "Tends toward analytical communication, balanced certainty, and high cooperation.",
       "tags": [
         "analytical",
-        "conciliatory",
         "balanced"
       ]
     },
@@ -1296,14 +1124,12 @@
       "persona_id": "p087",
       "communication_style": "reflective",
       "openness": "guarded",
-      "conflict_posture": "engaged",
       "certainty_tendency": "firm",
       "cooperation_tendency": "low",
       "narrative_tone": "measured",
-      "prompt_snippet": "Tends toward reflective communication, engaged conflict behavior, firm certainty, and low cooperation.",
+      "prompt_snippet": "Tends toward reflective communication, firm certainty, and low cooperation.",
       "tags": [
         "reflective",
-        "engaged",
         "firm"
       ]
     },
@@ -1311,14 +1137,12 @@
       "persona_id": "p088",
       "communication_style": "storytelling",
       "openness": "open",
-      "conflict_posture": "avoidant",
       "certainty_tendency": "firm",
       "cooperation_tendency": "low",
       "narrative_tone": "technical",
-      "prompt_snippet": "Tends toward storytelling communication, avoidant conflict behavior, firm certainty, and low cooperation.",
+      "prompt_snippet": "Tends toward storytelling communication, firm certainty, and low cooperation.",
       "tags": [
         "storytelling",
-        "avoidant",
         "firm"
       ]
     },
@@ -1326,14 +1150,12 @@
       "persona_id": "p089",
       "communication_style": "direct",
       "openness": "open",
-      "conflict_posture": "assertive",
       "certainty_tendency": "firm",
       "cooperation_tendency": "medium",
       "narrative_tone": "warm",
-      "prompt_snippet": "Tends toward direct communication, assertive conflict behavior, firm certainty, and medium cooperation.",
+      "prompt_snippet": "Tends toward direct communication, firm certainty, and medium cooperation.",
       "tags": [
         "direct",
-        "assertive",
         "firm"
       ]
     },
@@ -1341,14 +1163,12 @@
       "persona_id": "p090",
       "communication_style": "analytical",
       "openness": "guarded",
-      "conflict_posture": "critical",
       "certainty_tendency": "tentative",
       "cooperation_tendency": "medium",
       "narrative_tone": "reserved",
-      "prompt_snippet": "Tends toward analytical communication, critical conflict behavior, tentative certainty, and medium cooperation.",
+      "prompt_snippet": "Tends toward analytical communication, tentative certainty, and medium cooperation.",
       "tags": [
         "analytical",
-        "critical",
         "tentative"
       ]
     },
@@ -1356,14 +1176,12 @@
       "persona_id": "p091",
       "communication_style": "reflective",
       "openness": "selective",
-      "conflict_posture": "engaged",
       "certainty_tendency": "balanced",
       "cooperation_tendency": "high",
       "narrative_tone": "technical",
-      "prompt_snippet": "Tends toward reflective communication, engaged conflict behavior, balanced certainty, and high cooperation.",
+      "prompt_snippet": "Tends toward reflective communication, balanced certainty, and high cooperation.",
       "tags": [
         "reflective",
-        "engaged",
         "balanced"
       ]
     },
@@ -1371,14 +1189,12 @@
       "persona_id": "p092",
       "communication_style": "deliberative",
       "openness": "guarded",
-      "conflict_posture": "avoidant",
       "certainty_tendency": "tentative",
       "cooperation_tendency": "medium",
       "narrative_tone": "measured",
-      "prompt_snippet": "Tends toward deliberative communication, avoidant conflict behavior, tentative certainty, and medium cooperation.",
+      "prompt_snippet": "Tends toward deliberative communication, tentative certainty, and medium cooperation.",
       "tags": [
         "deliberative",
-        "avoidant",
         "tentative"
       ]
     },
@@ -1386,14 +1202,12 @@
       "persona_id": "p093",
       "communication_style": "analytical",
       "openness": "guarded",
-      "conflict_posture": "engaged",
       "certainty_tendency": "balanced",
       "cooperation_tendency": "medium",
       "narrative_tone": "technical",
-      "prompt_snippet": "Tends toward analytical communication, engaged conflict behavior, balanced certainty, and medium cooperation.",
+      "prompt_snippet": "Tends toward analytical communication, balanced certainty, and medium cooperation.",
       "tags": [
         "analytical",
-        "engaged",
         "balanced"
       ]
     },
@@ -1401,14 +1215,12 @@
       "persona_id": "p094",
       "communication_style": "direct",
       "openness": "selective",
-      "conflict_posture": "conciliatory",
       "certainty_tendency": "firm",
       "cooperation_tendency": "high",
       "narrative_tone": "plain",
-      "prompt_snippet": "Tends toward direct communication, conciliatory conflict behavior, firm certainty, and high cooperation.",
+      "prompt_snippet": "Tends toward direct communication, firm certainty, and high cooperation.",
       "tags": [
         "direct",
-        "conciliatory",
         "firm"
       ]
     },
@@ -1416,14 +1228,12 @@
       "persona_id": "p095",
       "communication_style": "reflective",
       "openness": "selective",
-      "conflict_posture": "engaged",
       "certainty_tendency": "tentative",
       "cooperation_tendency": "high",
       "narrative_tone": "measured",
-      "prompt_snippet": "Tends toward reflective communication, engaged conflict behavior, tentative certainty, and high cooperation.",
+      "prompt_snippet": "Tends toward reflective communication, tentative certainty, and high cooperation.",
       "tags": [
         "reflective",
-        "engaged",
         "tentative"
       ]
     },
@@ -1431,14 +1241,12 @@
       "persona_id": "p096",
       "communication_style": "reflective",
       "openness": "guarded",
-      "conflict_posture": "engaged",
       "certainty_tendency": "firm",
       "cooperation_tendency": "medium",
       "narrative_tone": "plain",
-      "prompt_snippet": "Tends toward reflective communication, engaged conflict behavior, firm certainty, and medium cooperation.",
+      "prompt_snippet": "Tends toward reflective communication, firm certainty, and medium cooperation.",
       "tags": [
         "reflective",
-        "engaged",
         "firm"
       ]
     },
@@ -1446,14 +1254,12 @@
       "persona_id": "p097",
       "communication_style": "analytical",
       "openness": "open",
-      "conflict_posture": "engaged",
       "certainty_tendency": "firm",
       "cooperation_tendency": "medium",
       "narrative_tone": "measured",
-      "prompt_snippet": "Tends toward analytical communication, engaged conflict behavior, firm certainty, and medium cooperation.",
+      "prompt_snippet": "Tends toward analytical communication, firm certainty, and medium cooperation.",
       "tags": [
         "analytical",
-        "engaged",
         "firm"
       ]
     },
@@ -1461,14 +1267,12 @@
       "persona_id": "p098",
       "communication_style": "reflective",
       "openness": "selective",
-      "conflict_posture": "assertive",
       "certainty_tendency": "tentative",
       "cooperation_tendency": "medium",
       "narrative_tone": "warm",
-      "prompt_snippet": "Tends toward reflective communication, assertive conflict behavior, tentative certainty, and medium cooperation.",
+      "prompt_snippet": "Tends toward reflective communication, tentative certainty, and medium cooperation.",
       "tags": [
         "reflective",
-        "assertive",
         "tentative"
       ]
     },
@@ -1476,14 +1280,12 @@
       "persona_id": "p099",
       "communication_style": "direct",
       "openness": "open",
-      "conflict_posture": "assertive",
       "certainty_tendency": "tentative",
       "cooperation_tendency": "low",
       "narrative_tone": "reserved",
-      "prompt_snippet": "Tends toward direct communication, assertive conflict behavior, tentative certainty, and low cooperation.",
+      "prompt_snippet": "Tends toward direct communication, tentative certainty, and low cooperation.",
       "tags": [
         "direct",
-        "assertive",
         "tentative"
       ]
     },
@@ -1491,14 +1293,12 @@
       "persona_id": "p100",
       "communication_style": "deliberative",
       "openness": "guarded",
-      "conflict_posture": "critical",
       "certainty_tendency": "firm",
       "cooperation_tendency": "high",
       "narrative_tone": "measured",
-      "prompt_snippet": "Tends toward deliberative communication, critical conflict behavior, firm certainty, and high cooperation.",
+      "prompt_snippet": "Tends toward deliberative communication, firm certainty, and high cooperation.",
       "tags": [
         "deliberative",
-        "critical",
         "firm"
       ]
     },
@@ -1506,14 +1306,12 @@
       "persona_id": "p101",
       "communication_style": "reflective",
       "openness": "guarded",
-      "conflict_posture": "assertive",
       "certainty_tendency": "firm",
       "cooperation_tendency": "medium",
       "narrative_tone": "plain",
-      "prompt_snippet": "Tends toward reflective communication, assertive conflict behavior, firm certainty, and medium cooperation.",
+      "prompt_snippet": "Tends toward reflective communication, firm certainty, and medium cooperation.",
       "tags": [
         "reflective",
-        "assertive",
         "firm"
       ]
     },
@@ -1521,14 +1319,12 @@
       "persona_id": "p102",
       "communication_style": "direct",
       "openness": "open",
-      "conflict_posture": "critical",
       "certainty_tendency": "tentative",
       "cooperation_tendency": "high",
       "narrative_tone": "warm",
-      "prompt_snippet": "Tends toward direct communication, critical conflict behavior, tentative certainty, and high cooperation.",
+      "prompt_snippet": "Tends toward direct communication, tentative certainty, and high cooperation.",
       "tags": [
         "direct",
-        "critical",
         "tentative"
       ]
     },
@@ -1536,14 +1332,12 @@
       "persona_id": "p103",
       "communication_style": "deliberative",
       "openness": "selective",
-      "conflict_posture": "avoidant",
       "certainty_tendency": "firm",
       "cooperation_tendency": "high",
       "narrative_tone": "plain",
-      "prompt_snippet": "Tends toward deliberative communication, avoidant conflict behavior, firm certainty, and high cooperation.",
+      "prompt_snippet": "Tends toward deliberative communication, firm certainty, and high cooperation.",
       "tags": [
         "deliberative",
-        "avoidant",
         "firm"
       ]
     },
@@ -1551,14 +1345,12 @@
       "persona_id": "p104",
       "communication_style": "storytelling",
       "openness": "guarded",
-      "conflict_posture": "avoidant",
       "certainty_tendency": "firm",
       "cooperation_tendency": "medium",
       "narrative_tone": "plain",
-      "prompt_snippet": "Tends toward storytelling communication, avoidant conflict behavior, firm certainty, and medium cooperation.",
+      "prompt_snippet": "Tends toward storytelling communication, firm certainty, and medium cooperation.",
       "tags": [
         "storytelling",
-        "avoidant",
         "firm"
       ]
     },
@@ -1566,14 +1358,12 @@
       "persona_id": "p105",
       "communication_style": "analytical",
       "openness": "open",
-      "conflict_posture": "avoidant",
       "certainty_tendency": "balanced",
       "cooperation_tendency": "low",
       "narrative_tone": "reserved",
-      "prompt_snippet": "Tends toward analytical communication, avoidant conflict behavior, balanced certainty, and low cooperation.",
+      "prompt_snippet": "Tends toward analytical communication, balanced certainty, and low cooperation.",
       "tags": [
         "analytical",
-        "avoidant",
         "balanced"
       ]
     },
@@ -1581,14 +1371,12 @@
       "persona_id": "p106",
       "communication_style": "analytical",
       "openness": "selective",
-      "conflict_posture": "engaged",
       "certainty_tendency": "balanced",
       "cooperation_tendency": "medium",
       "narrative_tone": "technical",
-      "prompt_snippet": "Tends toward analytical communication, engaged conflict behavior, balanced certainty, and medium cooperation.",
+      "prompt_snippet": "Tends toward analytical communication, balanced certainty, and medium cooperation.",
       "tags": [
         "analytical",
-        "engaged",
         "balanced"
       ]
     },
@@ -1596,14 +1384,12 @@
       "persona_id": "p107",
       "communication_style": "analytical",
       "openness": "selective",
-      "conflict_posture": "assertive",
       "certainty_tendency": "tentative",
       "cooperation_tendency": "high",
       "narrative_tone": "plain",
-      "prompt_snippet": "Tends toward analytical communication, assertive conflict behavior, tentative certainty, and high cooperation.",
+      "prompt_snippet": "Tends toward analytical communication, tentative certainty, and high cooperation.",
       "tags": [
         "analytical",
-        "assertive",
         "tentative"
       ]
     },
@@ -1611,14 +1397,12 @@
       "persona_id": "p108",
       "communication_style": "reflective",
       "openness": "open",
-      "conflict_posture": "engaged",
       "certainty_tendency": "balanced",
       "cooperation_tendency": "high",
       "narrative_tone": "measured",
-      "prompt_snippet": "Tends toward reflective communication, engaged conflict behavior, balanced certainty, and high cooperation.",
+      "prompt_snippet": "Tends toward reflective communication, balanced certainty, and high cooperation.",
       "tags": [
         "reflective",
-        "engaged",
         "balanced"
       ]
     },
@@ -1626,14 +1410,12 @@
       "persona_id": "p109",
       "communication_style": "analytical",
       "openness": "open",
-      "conflict_posture": "avoidant",
       "certainty_tendency": "tentative",
       "cooperation_tendency": "low",
       "narrative_tone": "reserved",
-      "prompt_snippet": "Tends toward analytical communication, avoidant conflict behavior, tentative certainty, and low cooperation.",
+      "prompt_snippet": "Tends toward analytical communication, tentative certainty, and low cooperation.",
       "tags": [
         "analytical",
-        "avoidant",
         "tentative"
       ]
     },
@@ -1641,14 +1423,12 @@
       "persona_id": "p110",
       "communication_style": "storytelling",
       "openness": "guarded",
-      "conflict_posture": "assertive",
       "certainty_tendency": "balanced",
       "cooperation_tendency": "low",
       "narrative_tone": "plain",
-      "prompt_snippet": "Tends toward storytelling communication, assertive conflict behavior, balanced certainty, and low cooperation.",
+      "prompt_snippet": "Tends toward storytelling communication, balanced certainty, and low cooperation.",
       "tags": [
         "storytelling",
-        "assertive",
         "balanced"
       ]
     },
@@ -1656,14 +1436,12 @@
       "persona_id": "p111",
       "communication_style": "storytelling",
       "openness": "selective",
-      "conflict_posture": "conciliatory",
       "certainty_tendency": "balanced",
       "cooperation_tendency": "low",
       "narrative_tone": "warm",
-      "prompt_snippet": "Tends toward storytelling communication, conciliatory conflict behavior, balanced certainty, and low cooperation.",
+      "prompt_snippet": "Tends toward storytelling communication, balanced certainty, and low cooperation.",
       "tags": [
         "storytelling",
-        "conciliatory",
         "balanced"
       ]
     },
@@ -1671,14 +1449,12 @@
       "persona_id": "p112",
       "communication_style": "analytical",
       "openness": "selective",
-      "conflict_posture": "assertive",
       "certainty_tendency": "balanced",
       "cooperation_tendency": "low",
       "narrative_tone": "reserved",
-      "prompt_snippet": "Tends toward analytical communication, assertive conflict behavior, balanced certainty, and low cooperation.",
+      "prompt_snippet": "Tends toward analytical communication, balanced certainty, and low cooperation.",
       "tags": [
         "analytical",
-        "assertive",
         "balanced"
       ]
     },
@@ -1686,14 +1462,12 @@
       "persona_id": "p113",
       "communication_style": "direct",
       "openness": "open",
-      "conflict_posture": "avoidant",
       "certainty_tendency": "tentative",
       "cooperation_tendency": "high",
       "narrative_tone": "reserved",
-      "prompt_snippet": "Tends toward direct communication, avoidant conflict behavior, tentative certainty, and high cooperation.",
+      "prompt_snippet": "Tends toward direct communication, tentative certainty, and high cooperation.",
       "tags": [
         "direct",
-        "avoidant",
         "tentative"
       ]
     },
@@ -1701,14 +1475,12 @@
       "persona_id": "p114",
       "communication_style": "direct",
       "openness": "open",
-      "conflict_posture": "conciliatory",
       "certainty_tendency": "balanced",
       "cooperation_tendency": "medium",
       "narrative_tone": "plain",
-      "prompt_snippet": "Tends toward direct communication, conciliatory conflict behavior, balanced certainty, and medium cooperation.",
+      "prompt_snippet": "Tends toward direct communication, balanced certainty, and medium cooperation.",
       "tags": [
         "direct",
-        "conciliatory",
         "balanced"
       ]
     },
@@ -1716,14 +1488,12 @@
       "persona_id": "p115",
       "communication_style": "storytelling",
       "openness": "selective",
-      "conflict_posture": "critical",
       "certainty_tendency": "tentative",
       "cooperation_tendency": "low",
       "narrative_tone": "measured",
-      "prompt_snippet": "Tends toward storytelling communication, critical conflict behavior, tentative certainty, and low cooperation.",
+      "prompt_snippet": "Tends toward storytelling communication, tentative certainty, and low cooperation.",
       "tags": [
         "storytelling",
-        "critical",
         "tentative"
       ]
     },
@@ -1731,14 +1501,12 @@
       "persona_id": "p116",
       "communication_style": "reflective",
       "openness": "open",
-      "conflict_posture": "assertive",
       "certainty_tendency": "firm",
       "cooperation_tendency": "high",
       "narrative_tone": "technical",
-      "prompt_snippet": "Tends toward reflective communication, assertive conflict behavior, firm certainty, and high cooperation.",
+      "prompt_snippet": "Tends toward reflective communication, firm certainty, and high cooperation.",
       "tags": [
         "reflective",
-        "assertive",
         "firm"
       ]
     },
@@ -1746,14 +1514,12 @@
       "persona_id": "p117",
       "communication_style": "analytical",
       "openness": "selective",
-      "conflict_posture": "conciliatory",
       "certainty_tendency": "balanced",
       "cooperation_tendency": "low",
       "narrative_tone": "reserved",
-      "prompt_snippet": "Tends toward analytical communication, conciliatory conflict behavior, balanced certainty, and low cooperation.",
+      "prompt_snippet": "Tends toward analytical communication, balanced certainty, and low cooperation.",
       "tags": [
         "analytical",
-        "conciliatory",
         "balanced"
       ]
     },
@@ -1761,14 +1527,12 @@
       "persona_id": "p118",
       "communication_style": "deliberative",
       "openness": "open",
-      "conflict_posture": "assertive",
       "certainty_tendency": "balanced",
       "cooperation_tendency": "high",
       "narrative_tone": "technical",
-      "prompt_snippet": "Tends toward deliberative communication, assertive conflict behavior, balanced certainty, and high cooperation.",
+      "prompt_snippet": "Tends toward deliberative communication, balanced certainty, and high cooperation.",
       "tags": [
         "deliberative",
-        "assertive",
         "balanced"
       ]
     },
@@ -1776,14 +1540,12 @@
       "persona_id": "p119",
       "communication_style": "storytelling",
       "openness": "open",
-      "conflict_posture": "conciliatory",
       "certainty_tendency": "balanced",
       "cooperation_tendency": "high",
       "narrative_tone": "technical",
-      "prompt_snippet": "Tends toward storytelling communication, conciliatory conflict behavior, balanced certainty, and high cooperation.",
+      "prompt_snippet": "Tends toward storytelling communication, balanced certainty, and high cooperation.",
       "tags": [
         "storytelling",
-        "conciliatory",
         "balanced"
       ]
     },
@@ -1791,14 +1553,12 @@
       "persona_id": "p120",
       "communication_style": "deliberative",
       "openness": "guarded",
-      "conflict_posture": "critical",
       "certainty_tendency": "firm",
       "cooperation_tendency": "low",
       "narrative_tone": "plain",
-      "prompt_snippet": "Tends toward deliberative communication, critical conflict behavior, firm certainty, and low cooperation.",
+      "prompt_snippet": "Tends toward deliberative communication, firm certainty, and low cooperation.",
       "tags": [
         "deliberative",
-        "critical",
         "firm"
       ]
     },
@@ -1806,14 +1566,12 @@
       "persona_id": "p121",
       "communication_style": "reflective",
       "openness": "selective",
-      "conflict_posture": "conciliatory",
       "certainty_tendency": "firm",
       "cooperation_tendency": "medium",
       "narrative_tone": "plain",
-      "prompt_snippet": "Tends toward reflective communication, conciliatory conflict behavior, firm certainty, and medium cooperation.",
+      "prompt_snippet": "Tends toward reflective communication, firm certainty, and medium cooperation.",
       "tags": [
         "reflective",
-        "conciliatory",
         "firm"
       ]
     },
@@ -1821,14 +1579,12 @@
       "persona_id": "p122",
       "communication_style": "analytical",
       "openness": "selective",
-      "conflict_posture": "assertive",
       "certainty_tendency": "firm",
       "cooperation_tendency": "high",
       "narrative_tone": "measured",
-      "prompt_snippet": "Tends toward analytical communication, assertive conflict behavior, firm certainty, and high cooperation.",
+      "prompt_snippet": "Tends toward analytical communication, firm certainty, and high cooperation.",
       "tags": [
         "analytical",
-        "assertive",
         "firm"
       ]
     },
@@ -1836,14 +1592,12 @@
       "persona_id": "p123",
       "communication_style": "analytical",
       "openness": "selective",
-      "conflict_posture": "conciliatory",
       "certainty_tendency": "firm",
       "cooperation_tendency": "high",
       "narrative_tone": "technical",
-      "prompt_snippet": "Tends toward analytical communication, conciliatory conflict behavior, firm certainty, and high cooperation.",
+      "prompt_snippet": "Tends toward analytical communication, firm certainty, and high cooperation.",
       "tags": [
         "analytical",
-        "conciliatory",
         "firm"
       ]
     },
@@ -1851,14 +1605,12 @@
       "persona_id": "p124",
       "communication_style": "analytical",
       "openness": "guarded",
-      "conflict_posture": "conciliatory",
       "certainty_tendency": "balanced",
       "cooperation_tendency": "medium",
       "narrative_tone": "measured",
-      "prompt_snippet": "Tends toward analytical communication, conciliatory conflict behavior, balanced certainty, and medium cooperation.",
+      "prompt_snippet": "Tends toward analytical communication, balanced certainty, and medium cooperation.",
       "tags": [
         "analytical",
-        "conciliatory",
         "balanced"
       ]
     },
@@ -1866,14 +1618,12 @@
       "persona_id": "p125",
       "communication_style": "storytelling",
       "openness": "selective",
-      "conflict_posture": "avoidant",
       "certainty_tendency": "firm",
       "cooperation_tendency": "low",
       "narrative_tone": "reserved",
-      "prompt_snippet": "Tends toward storytelling communication, avoidant conflict behavior, firm certainty, and low cooperation.",
+      "prompt_snippet": "Tends toward storytelling communication, firm certainty, and low cooperation.",
       "tags": [
         "storytelling",
-        "avoidant",
         "firm"
       ]
     },
@@ -1881,14 +1631,12 @@
       "persona_id": "p126",
       "communication_style": "deliberative",
       "openness": "selective",
-      "conflict_posture": "assertive",
       "certainty_tendency": "firm",
       "cooperation_tendency": "high",
       "narrative_tone": "measured",
-      "prompt_snippet": "Tends toward deliberative communication, assertive conflict behavior, firm certainty, and high cooperation.",
+      "prompt_snippet": "Tends toward deliberative communication, firm certainty, and high cooperation.",
       "tags": [
         "deliberative",
-        "assertive",
         "firm"
       ]
     },
@@ -1896,14 +1644,12 @@
       "persona_id": "p127",
       "communication_style": "analytical",
       "openness": "guarded",
-      "conflict_posture": "avoidant",
       "certainty_tendency": "tentative",
       "cooperation_tendency": "low",
       "narrative_tone": "reserved",
-      "prompt_snippet": "Tends toward analytical communication, avoidant conflict behavior, tentative certainty, and low cooperation.",
+      "prompt_snippet": "Tends toward analytical communication, tentative certainty, and low cooperation.",
       "tags": [
         "analytical",
-        "avoidant",
         "tentative"
       ]
     },
@@ -1911,14 +1657,12 @@
       "persona_id": "p128",
       "communication_style": "analytical",
       "openness": "selective",
-      "conflict_posture": "assertive",
       "certainty_tendency": "firm",
       "cooperation_tendency": "medium",
       "narrative_tone": "warm",
-      "prompt_snippet": "Tends toward analytical communication, assertive conflict behavior, firm certainty, and medium cooperation.",
+      "prompt_snippet": "Tends toward analytical communication, firm certainty, and medium cooperation.",
       "tags": [
         "analytical",
-        "assertive",
         "firm"
       ]
     },
@@ -1926,14 +1670,12 @@
       "persona_id": "p129",
       "communication_style": "direct",
       "openness": "open",
-      "conflict_posture": "conciliatory",
       "certainty_tendency": "firm",
       "cooperation_tendency": "medium",
       "narrative_tone": "measured",
-      "prompt_snippet": "Tends toward direct communication, conciliatory conflict behavior, firm certainty, and medium cooperation.",
+      "prompt_snippet": "Tends toward direct communication, firm certainty, and medium cooperation.",
       "tags": [
         "direct",
-        "conciliatory",
         "firm"
       ]
     },
@@ -1941,14 +1683,12 @@
       "persona_id": "p130",
       "communication_style": "reflective",
       "openness": "open",
-      "conflict_posture": "conciliatory",
       "certainty_tendency": "tentative",
       "cooperation_tendency": "low",
       "narrative_tone": "reserved",
-      "prompt_snippet": "Tends toward reflective communication, conciliatory conflict behavior, tentative certainty, and low cooperation.",
+      "prompt_snippet": "Tends toward reflective communication, tentative certainty, and low cooperation.",
       "tags": [
         "reflective",
-        "conciliatory",
         "tentative"
       ]
     },
@@ -1956,14 +1696,12 @@
       "persona_id": "p131",
       "communication_style": "reflective",
       "openness": "guarded",
-      "conflict_posture": "engaged",
       "certainty_tendency": "firm",
       "cooperation_tendency": "medium",
       "narrative_tone": "reserved",
-      "prompt_snippet": "Tends toward reflective communication, engaged conflict behavior, firm certainty, and medium cooperation.",
+      "prompt_snippet": "Tends toward reflective communication, firm certainty, and medium cooperation.",
       "tags": [
         "reflective",
-        "engaged",
         "firm"
       ]
     },
@@ -1971,14 +1709,12 @@
       "persona_id": "p132",
       "communication_style": "deliberative",
       "openness": "guarded",
-      "conflict_posture": "assertive",
       "certainty_tendency": "balanced",
       "cooperation_tendency": "medium",
       "narrative_tone": "measured",
-      "prompt_snippet": "Tends toward deliberative communication, assertive conflict behavior, balanced certainty, and medium cooperation.",
+      "prompt_snippet": "Tends toward deliberative communication, balanced certainty, and medium cooperation.",
       "tags": [
         "deliberative",
-        "assertive",
         "balanced"
       ]
     },
@@ -1986,14 +1722,12 @@
       "persona_id": "p133",
       "communication_style": "reflective",
       "openness": "selective",
-      "conflict_posture": "conciliatory",
       "certainty_tendency": "balanced",
       "cooperation_tendency": "medium",
       "narrative_tone": "warm",
-      "prompt_snippet": "Tends toward reflective communication, conciliatory conflict behavior, balanced certainty, and medium cooperation.",
+      "prompt_snippet": "Tends toward reflective communication, balanced certainty, and medium cooperation.",
       "tags": [
         "reflective",
-        "conciliatory",
         "balanced"
       ]
     },
@@ -2001,14 +1735,12 @@
       "persona_id": "p134",
       "communication_style": "storytelling",
       "openness": "selective",
-      "conflict_posture": "avoidant",
       "certainty_tendency": "tentative",
       "cooperation_tendency": "medium",
       "narrative_tone": "warm",
-      "prompt_snippet": "Tends toward storytelling communication, avoidant conflict behavior, tentative certainty, and medium cooperation.",
+      "prompt_snippet": "Tends toward storytelling communication, tentative certainty, and medium cooperation.",
       "tags": [
         "storytelling",
-        "avoidant",
         "tentative"
       ]
     },
@@ -2016,14 +1748,12 @@
       "persona_id": "p135",
       "communication_style": "reflective",
       "openness": "guarded",
-      "conflict_posture": "avoidant",
       "certainty_tendency": "tentative",
       "cooperation_tendency": "high",
       "narrative_tone": "warm",
-      "prompt_snippet": "Tends toward reflective communication, avoidant conflict behavior, tentative certainty, and high cooperation.",
+      "prompt_snippet": "Tends toward reflective communication, tentative certainty, and high cooperation.",
       "tags": [
         "reflective",
-        "avoidant",
         "tentative"
       ]
     },
@@ -2031,14 +1761,12 @@
       "persona_id": "p136",
       "communication_style": "deliberative",
       "openness": "selective",
-      "conflict_posture": "critical",
       "certainty_tendency": "tentative",
       "cooperation_tendency": "high",
       "narrative_tone": "reserved",
-      "prompt_snippet": "Tends toward deliberative communication, critical conflict behavior, tentative certainty, and high cooperation.",
+      "prompt_snippet": "Tends toward deliberative communication, tentative certainty, and high cooperation.",
       "tags": [
         "deliberative",
-        "critical",
         "tentative"
       ]
     },
@@ -2046,14 +1774,12 @@
       "persona_id": "p137",
       "communication_style": "reflective",
       "openness": "open",
-      "conflict_posture": "conciliatory",
       "certainty_tendency": "balanced",
       "cooperation_tendency": "high",
       "narrative_tone": "reserved",
-      "prompt_snippet": "Tends toward reflective communication, conciliatory conflict behavior, balanced certainty, and high cooperation.",
+      "prompt_snippet": "Tends toward reflective communication, balanced certainty, and high cooperation.",
       "tags": [
         "reflective",
-        "conciliatory",
         "balanced"
       ]
     },
@@ -2061,14 +1787,12 @@
       "persona_id": "p138",
       "communication_style": "reflective",
       "openness": "selective",
-      "conflict_posture": "critical",
       "certainty_tendency": "firm",
       "cooperation_tendency": "medium",
       "narrative_tone": "plain",
-      "prompt_snippet": "Tends toward reflective communication, critical conflict behavior, firm certainty, and medium cooperation.",
+      "prompt_snippet": "Tends toward reflective communication, firm certainty, and medium cooperation.",
       "tags": [
         "reflective",
-        "critical",
         "firm"
       ]
     },
@@ -2076,14 +1800,12 @@
       "persona_id": "p139",
       "communication_style": "storytelling",
       "openness": "selective",
-      "conflict_posture": "engaged",
       "certainty_tendency": "tentative",
       "cooperation_tendency": "high",
       "narrative_tone": "reserved",
-      "prompt_snippet": "Tends toward storytelling communication, engaged conflict behavior, tentative certainty, and high cooperation.",
+      "prompt_snippet": "Tends toward storytelling communication, tentative certainty, and high cooperation.",
       "tags": [
         "storytelling",
-        "engaged",
         "tentative"
       ]
     },
@@ -2091,14 +1813,12 @@
       "persona_id": "p140",
       "communication_style": "analytical",
       "openness": "selective",
-      "conflict_posture": "avoidant",
       "certainty_tendency": "firm",
       "cooperation_tendency": "low",
       "narrative_tone": "measured",
-      "prompt_snippet": "Tends toward analytical communication, avoidant conflict behavior, firm certainty, and low cooperation.",
+      "prompt_snippet": "Tends toward analytical communication, firm certainty, and low cooperation.",
       "tags": [
         "analytical",
-        "avoidant",
         "firm"
       ]
     },
@@ -2106,14 +1826,12 @@
       "persona_id": "p141",
       "communication_style": "storytelling",
       "openness": "selective",
-      "conflict_posture": "critical",
       "certainty_tendency": "firm",
       "cooperation_tendency": "high",
       "narrative_tone": "plain",
-      "prompt_snippet": "Tends toward storytelling communication, critical conflict behavior, firm certainty, and high cooperation.",
+      "prompt_snippet": "Tends toward storytelling communication, firm certainty, and high cooperation.",
       "tags": [
         "storytelling",
-        "critical",
         "firm"
       ]
     },
@@ -2121,14 +1839,12 @@
       "persona_id": "p142",
       "communication_style": "deliberative",
       "openness": "open",
-      "conflict_posture": "critical",
       "certainty_tendency": "firm",
       "cooperation_tendency": "medium",
       "narrative_tone": "measured",
-      "prompt_snippet": "Tends toward deliberative communication, critical conflict behavior, firm certainty, and medium cooperation.",
+      "prompt_snippet": "Tends toward deliberative communication, firm certainty, and medium cooperation.",
       "tags": [
         "deliberative",
-        "critical",
         "firm"
       ]
     },
@@ -2136,14 +1852,12 @@
       "persona_id": "p143",
       "communication_style": "direct",
       "openness": "open",
-      "conflict_posture": "assertive",
       "certainty_tendency": "firm",
       "cooperation_tendency": "medium",
       "narrative_tone": "reserved",
-      "prompt_snippet": "Tends toward direct communication, assertive conflict behavior, firm certainty, and medium cooperation.",
+      "prompt_snippet": "Tends toward direct communication, firm certainty, and medium cooperation.",
       "tags": [
         "direct",
-        "assertive",
         "firm"
       ]
     },
@@ -2151,14 +1865,12 @@
       "persona_id": "p144",
       "communication_style": "storytelling",
       "openness": "guarded",
-      "conflict_posture": "conciliatory",
       "certainty_tendency": "firm",
       "cooperation_tendency": "low",
       "narrative_tone": "warm",
-      "prompt_snippet": "Tends toward storytelling communication, conciliatory conflict behavior, firm certainty, and low cooperation.",
+      "prompt_snippet": "Tends toward storytelling communication, firm certainty, and low cooperation.",
       "tags": [
         "storytelling",
-        "conciliatory",
         "firm"
       ]
     },
@@ -2166,14 +1878,12 @@
       "persona_id": "p145",
       "communication_style": "reflective",
       "openness": "selective",
-      "conflict_posture": "engaged",
       "certainty_tendency": "tentative",
       "cooperation_tendency": "high",
       "narrative_tone": "plain",
-      "prompt_snippet": "Tends toward reflective communication, engaged conflict behavior, tentative certainty, and high cooperation.",
+      "prompt_snippet": "Tends toward reflective communication, tentative certainty, and high cooperation.",
       "tags": [
         "reflective",
-        "engaged",
         "tentative"
       ]
     },
@@ -2181,14 +1891,12 @@
       "persona_id": "p146",
       "communication_style": "analytical",
       "openness": "selective",
-      "conflict_posture": "engaged",
       "certainty_tendency": "balanced",
       "cooperation_tendency": "high",
       "narrative_tone": "reserved",
-      "prompt_snippet": "Tends toward analytical communication, engaged conflict behavior, balanced certainty, and high cooperation.",
+      "prompt_snippet": "Tends toward analytical communication, balanced certainty, and high cooperation.",
       "tags": [
         "analytical",
-        "engaged",
         "balanced"
       ]
     },
@@ -2196,14 +1904,12 @@
       "persona_id": "p147",
       "communication_style": "direct",
       "openness": "open",
-      "conflict_posture": "conciliatory",
       "certainty_tendency": "firm",
       "cooperation_tendency": "low",
       "narrative_tone": "warm",
-      "prompt_snippet": "Tends toward direct communication, conciliatory conflict behavior, firm certainty, and low cooperation.",
+      "prompt_snippet": "Tends toward direct communication, firm certainty, and low cooperation.",
       "tags": [
         "direct",
-        "conciliatory",
         "firm"
       ]
     },
@@ -2211,14 +1917,12 @@
       "persona_id": "p148",
       "communication_style": "analytical",
       "openness": "selective",
-      "conflict_posture": "critical",
       "certainty_tendency": "tentative",
       "cooperation_tendency": "medium",
       "narrative_tone": "reserved",
-      "prompt_snippet": "Tends toward analytical communication, critical conflict behavior, tentative certainty, and medium cooperation.",
+      "prompt_snippet": "Tends toward analytical communication, tentative certainty, and medium cooperation.",
       "tags": [
         "analytical",
-        "critical",
         "tentative"
       ]
     },
@@ -2226,14 +1930,12 @@
       "persona_id": "p149",
       "communication_style": "storytelling",
       "openness": "open",
-      "conflict_posture": "critical",
       "certainty_tendency": "balanced",
       "cooperation_tendency": "high",
       "narrative_tone": "warm",
-      "prompt_snippet": "Tends toward storytelling communication, critical conflict behavior, balanced certainty, and high cooperation.",
+      "prompt_snippet": "Tends toward storytelling communication, balanced certainty, and high cooperation.",
       "tags": [
         "storytelling",
-        "critical",
         "balanced"
       ]
     },
@@ -2241,14 +1943,12 @@
       "persona_id": "p150",
       "communication_style": "direct",
       "openness": "open",
-      "conflict_posture": "assertive",
       "certainty_tendency": "tentative",
       "cooperation_tendency": "medium",
       "narrative_tone": "plain",
-      "prompt_snippet": "Tends toward direct communication, assertive conflict behavior, tentative certainty, and medium cooperation.",
+      "prompt_snippet": "Tends toward direct communication, tentative certainty, and medium cooperation.",
       "tags": [
         "direct",
-        "assertive",
         "tentative"
       ]
     },
@@ -2256,14 +1956,12 @@
       "persona_id": "p151",
       "communication_style": "storytelling",
       "openness": "open",
-      "conflict_posture": "avoidant",
       "certainty_tendency": "firm",
       "cooperation_tendency": "medium",
       "narrative_tone": "measured",
-      "prompt_snippet": "Tends toward storytelling communication, avoidant conflict behavior, firm certainty, and medium cooperation.",
+      "prompt_snippet": "Tends toward storytelling communication, firm certainty, and medium cooperation.",
       "tags": [
         "storytelling",
-        "avoidant",
         "firm"
       ]
     },
@@ -2271,14 +1969,12 @@
       "persona_id": "p152",
       "communication_style": "analytical",
       "openness": "guarded",
-      "conflict_posture": "avoidant",
       "certainty_tendency": "balanced",
       "cooperation_tendency": "low",
       "narrative_tone": "plain",
-      "prompt_snippet": "Tends toward analytical communication, avoidant conflict behavior, balanced certainty, and low cooperation.",
+      "prompt_snippet": "Tends toward analytical communication, balanced certainty, and low cooperation.",
       "tags": [
         "analytical",
-        "avoidant",
         "balanced"
       ]
     },
@@ -2286,14 +1982,12 @@
       "persona_id": "p153",
       "communication_style": "reflective",
       "openness": "guarded",
-      "conflict_posture": "assertive",
       "certainty_tendency": "tentative",
       "cooperation_tendency": "low",
       "narrative_tone": "plain",
-      "prompt_snippet": "Tends toward reflective communication, assertive conflict behavior, tentative certainty, and low cooperation.",
+      "prompt_snippet": "Tends toward reflective communication, tentative certainty, and low cooperation.",
       "tags": [
         "reflective",
-        "assertive",
         "tentative"
       ]
     },
@@ -2301,14 +1995,12 @@
       "persona_id": "p154",
       "communication_style": "direct",
       "openness": "selective",
-      "conflict_posture": "conciliatory",
       "certainty_tendency": "balanced",
       "cooperation_tendency": "high",
       "narrative_tone": "technical",
-      "prompt_snippet": "Tends toward direct communication, conciliatory conflict behavior, balanced certainty, and high cooperation.",
+      "prompt_snippet": "Tends toward direct communication, balanced certainty, and high cooperation.",
       "tags": [
         "direct",
-        "conciliatory",
         "balanced"
       ]
     },
@@ -2316,14 +2008,12 @@
       "persona_id": "p155",
       "communication_style": "reflective",
       "openness": "selective",
-      "conflict_posture": "critical",
       "certainty_tendency": "tentative",
       "cooperation_tendency": "high",
       "narrative_tone": "measured",
-      "prompt_snippet": "Tends toward reflective communication, critical conflict behavior, tentative certainty, and high cooperation.",
+      "prompt_snippet": "Tends toward reflective communication, tentative certainty, and high cooperation.",
       "tags": [
         "reflective",
-        "critical",
         "tentative"
       ]
     },
@@ -2331,14 +2021,12 @@
       "persona_id": "p156",
       "communication_style": "deliberative",
       "openness": "selective",
-      "conflict_posture": "engaged",
       "certainty_tendency": "firm",
       "cooperation_tendency": "high",
       "narrative_tone": "warm",
-      "prompt_snippet": "Tends toward deliberative communication, engaged conflict behavior, firm certainty, and high cooperation.",
+      "prompt_snippet": "Tends toward deliberative communication, firm certainty, and high cooperation.",
       "tags": [
         "deliberative",
-        "engaged",
         "firm"
       ]
     },
@@ -2346,14 +2034,12 @@
       "persona_id": "p157",
       "communication_style": "analytical",
       "openness": "selective",
-      "conflict_posture": "engaged",
       "certainty_tendency": "firm",
       "cooperation_tendency": "low",
       "narrative_tone": "plain",
-      "prompt_snippet": "Tends toward analytical communication, engaged conflict behavior, firm certainty, and low cooperation.",
+      "prompt_snippet": "Tends toward analytical communication, firm certainty, and low cooperation.",
       "tags": [
         "analytical",
-        "engaged",
         "firm"
       ]
     },
@@ -2361,14 +2047,12 @@
       "persona_id": "p158",
       "communication_style": "reflective",
       "openness": "guarded",
-      "conflict_posture": "conciliatory",
       "certainty_tendency": "balanced",
       "cooperation_tendency": "medium",
       "narrative_tone": "technical",
-      "prompt_snippet": "Tends toward reflective communication, conciliatory conflict behavior, balanced certainty, and medium cooperation.",
+      "prompt_snippet": "Tends toward reflective communication, balanced certainty, and medium cooperation.",
       "tags": [
         "reflective",
-        "conciliatory",
         "balanced"
       ]
     },
@@ -2376,14 +2060,12 @@
       "persona_id": "p159",
       "communication_style": "reflective",
       "openness": "open",
-      "conflict_posture": "critical",
       "certainty_tendency": "firm",
       "cooperation_tendency": "high",
       "narrative_tone": "plain",
-      "prompt_snippet": "Tends toward reflective communication, critical conflict behavior, firm certainty, and high cooperation.",
+      "prompt_snippet": "Tends toward reflective communication, firm certainty, and high cooperation.",
       "tags": [
         "reflective",
-        "critical",
         "firm"
       ]
     },
@@ -2391,14 +2073,12 @@
       "persona_id": "p160",
       "communication_style": "direct",
       "openness": "selective",
-      "conflict_posture": "critical",
       "certainty_tendency": "tentative",
       "cooperation_tendency": "low",
       "narrative_tone": "technical",
-      "prompt_snippet": "Tends toward direct communication, critical conflict behavior, tentative certainty, and low cooperation.",
+      "prompt_snippet": "Tends toward direct communication, tentative certainty, and low cooperation.",
       "tags": [
         "direct",
-        "critical",
         "tentative"
       ]
     },
@@ -2406,14 +2086,12 @@
       "persona_id": "p161",
       "communication_style": "direct",
       "openness": "selective",
-      "conflict_posture": "assertive",
       "certainty_tendency": "tentative",
       "cooperation_tendency": "medium",
       "narrative_tone": "plain",
-      "prompt_snippet": "Tends toward direct communication, assertive conflict behavior, tentative certainty, and medium cooperation.",
+      "prompt_snippet": "Tends toward direct communication, tentative certainty, and medium cooperation.",
       "tags": [
         "direct",
-        "assertive",
         "tentative"
       ]
     },
@@ -2421,14 +2099,12 @@
       "persona_id": "p162",
       "communication_style": "reflective",
       "openness": "guarded",
-      "conflict_posture": "avoidant",
       "certainty_tendency": "tentative",
       "cooperation_tendency": "medium",
       "narrative_tone": "plain",
-      "prompt_snippet": "Tends toward reflective communication, avoidant conflict behavior, tentative certainty, and medium cooperation.",
+      "prompt_snippet": "Tends toward reflective communication, tentative certainty, and medium cooperation.",
       "tags": [
         "reflective",
-        "avoidant",
         "tentative"
       ]
     },
@@ -2436,14 +2112,12 @@
       "persona_id": "p163",
       "communication_style": "analytical",
       "openness": "selective",
-      "conflict_posture": "assertive",
       "certainty_tendency": "firm",
       "cooperation_tendency": "medium",
       "narrative_tone": "technical",
-      "prompt_snippet": "Tends toward analytical communication, assertive conflict behavior, firm certainty, and medium cooperation.",
+      "prompt_snippet": "Tends toward analytical communication, firm certainty, and medium cooperation.",
       "tags": [
         "analytical",
-        "assertive",
         "firm"
       ]
     },
@@ -2451,14 +2125,12 @@
       "persona_id": "p164",
       "communication_style": "analytical",
       "openness": "open",
-      "conflict_posture": "critical",
       "certainty_tendency": "firm",
       "cooperation_tendency": "low",
       "narrative_tone": "technical",
-      "prompt_snippet": "Tends toward analytical communication, critical conflict behavior, firm certainty, and low cooperation.",
+      "prompt_snippet": "Tends toward analytical communication, firm certainty, and low cooperation.",
       "tags": [
         "analytical",
-        "critical",
         "firm"
       ]
     },
@@ -2466,14 +2138,12 @@
       "persona_id": "p165",
       "communication_style": "analytical",
       "openness": "open",
-      "conflict_posture": "assertive",
       "certainty_tendency": "firm",
       "cooperation_tendency": "high",
       "narrative_tone": "technical",
-      "prompt_snippet": "Tends toward analytical communication, assertive conflict behavior, firm certainty, and high cooperation.",
+      "prompt_snippet": "Tends toward analytical communication, firm certainty, and high cooperation.",
       "tags": [
         "analytical",
-        "assertive",
         "firm"
       ]
     },
@@ -2481,14 +2151,12 @@
       "persona_id": "p166",
       "communication_style": "reflective",
       "openness": "guarded",
-      "conflict_posture": "conciliatory",
       "certainty_tendency": "tentative",
       "cooperation_tendency": "low",
       "narrative_tone": "measured",
-      "prompt_snippet": "Tends toward reflective communication, conciliatory conflict behavior, tentative certainty, and low cooperation.",
+      "prompt_snippet": "Tends toward reflective communication, tentative certainty, and low cooperation.",
       "tags": [
         "reflective",
-        "conciliatory",
         "tentative"
       ]
     },
@@ -2496,14 +2164,12 @@
       "persona_id": "p167",
       "communication_style": "analytical",
       "openness": "selective",
-      "conflict_posture": "assertive",
       "certainty_tendency": "firm",
       "cooperation_tendency": "medium",
       "narrative_tone": "technical",
-      "prompt_snippet": "Tends toward analytical communication, assertive conflict behavior, firm certainty, and medium cooperation.",
+      "prompt_snippet": "Tends toward analytical communication, firm certainty, and medium cooperation.",
       "tags": [
         "analytical",
-        "assertive",
         "firm"
       ]
     },
@@ -2511,14 +2177,12 @@
       "persona_id": "p168",
       "communication_style": "deliberative",
       "openness": "selective",
-      "conflict_posture": "critical",
       "certainty_tendency": "balanced",
       "cooperation_tendency": "high",
       "narrative_tone": "reserved",
-      "prompt_snippet": "Tends toward deliberative communication, critical conflict behavior, balanced certainty, and high cooperation.",
+      "prompt_snippet": "Tends toward deliberative communication, balanced certainty, and high cooperation.",
       "tags": [
         "deliberative",
-        "critical",
         "balanced"
       ]
     },
@@ -2526,14 +2190,12 @@
       "persona_id": "p169",
       "communication_style": "storytelling",
       "openness": "open",
-      "conflict_posture": "engaged",
       "certainty_tendency": "balanced",
       "cooperation_tendency": "medium",
       "narrative_tone": "measured",
-      "prompt_snippet": "Tends toward storytelling communication, engaged conflict behavior, balanced certainty, and medium cooperation.",
+      "prompt_snippet": "Tends toward storytelling communication, balanced certainty, and medium cooperation.",
       "tags": [
         "storytelling",
-        "engaged",
         "balanced"
       ]
     },
@@ -2541,14 +2203,12 @@
       "persona_id": "p170",
       "communication_style": "deliberative",
       "openness": "open",
-      "conflict_posture": "engaged",
       "certainty_tendency": "balanced",
       "cooperation_tendency": "medium",
       "narrative_tone": "warm",
-      "prompt_snippet": "Tends toward deliberative communication, engaged conflict behavior, balanced certainty, and medium cooperation.",
+      "prompt_snippet": "Tends toward deliberative communication, balanced certainty, and medium cooperation.",
       "tags": [
         "deliberative",
-        "engaged",
         "balanced"
       ]
     },
@@ -2556,14 +2216,12 @@
       "persona_id": "p171",
       "communication_style": "direct",
       "openness": "selective",
-      "conflict_posture": "critical",
       "certainty_tendency": "tentative",
       "cooperation_tendency": "medium",
       "narrative_tone": "reserved",
-      "prompt_snippet": "Tends toward direct communication, critical conflict behavior, tentative certainty, and medium cooperation.",
+      "prompt_snippet": "Tends toward direct communication, tentative certainty, and medium cooperation.",
       "tags": [
         "direct",
-        "critical",
         "tentative"
       ]
     },
@@ -2571,14 +2229,12 @@
       "persona_id": "p172",
       "communication_style": "reflective",
       "openness": "selective",
-      "conflict_posture": "assertive",
       "certainty_tendency": "balanced",
       "cooperation_tendency": "high",
       "narrative_tone": "technical",
-      "prompt_snippet": "Tends toward reflective communication, assertive conflict behavior, balanced certainty, and high cooperation.",
+      "prompt_snippet": "Tends toward reflective communication, balanced certainty, and high cooperation.",
       "tags": [
         "reflective",
-        "assertive",
         "balanced"
       ]
     },
@@ -2586,14 +2242,12 @@
       "persona_id": "p173",
       "communication_style": "deliberative",
       "openness": "selective",
-      "conflict_posture": "assertive",
       "certainty_tendency": "balanced",
       "cooperation_tendency": "low",
       "narrative_tone": "reserved",
-      "prompt_snippet": "Tends toward deliberative communication, assertive conflict behavior, balanced certainty, and low cooperation.",
+      "prompt_snippet": "Tends toward deliberative communication, balanced certainty, and low cooperation.",
       "tags": [
         "deliberative",
-        "assertive",
         "balanced"
       ]
     },
@@ -2601,14 +2255,12 @@
       "persona_id": "p174",
       "communication_style": "storytelling",
       "openness": "open",
-      "conflict_posture": "assertive",
       "certainty_tendency": "tentative",
       "cooperation_tendency": "low",
       "narrative_tone": "reserved",
-      "prompt_snippet": "Tends toward storytelling communication, assertive conflict behavior, tentative certainty, and low cooperation.",
+      "prompt_snippet": "Tends toward storytelling communication, tentative certainty, and low cooperation.",
       "tags": [
         "storytelling",
-        "assertive",
         "tentative"
       ]
     },
@@ -2616,14 +2268,12 @@
       "persona_id": "p175",
       "communication_style": "storytelling",
       "openness": "guarded",
-      "conflict_posture": "engaged",
       "certainty_tendency": "tentative",
       "cooperation_tendency": "low",
       "narrative_tone": "reserved",
-      "prompt_snippet": "Tends toward storytelling communication, engaged conflict behavior, tentative certainty, and low cooperation.",
+      "prompt_snippet": "Tends toward storytelling communication, tentative certainty, and low cooperation.",
       "tags": [
         "storytelling",
-        "engaged",
         "tentative"
       ]
     },
@@ -2631,14 +2281,12 @@
       "persona_id": "p176",
       "communication_style": "analytical",
       "openness": "guarded",
-      "conflict_posture": "avoidant",
       "certainty_tendency": "tentative",
       "cooperation_tendency": "low",
       "narrative_tone": "warm",
-      "prompt_snippet": "Tends toward analytical communication, avoidant conflict behavior, tentative certainty, and low cooperation.",
+      "prompt_snippet": "Tends toward analytical communication, tentative certainty, and low cooperation.",
       "tags": [
         "analytical",
-        "avoidant",
         "tentative"
       ]
     },
@@ -2646,14 +2294,12 @@
       "persona_id": "p177",
       "communication_style": "analytical",
       "openness": "selective",
-      "conflict_posture": "engaged",
       "certainty_tendency": "balanced",
       "cooperation_tendency": "medium",
       "narrative_tone": "measured",
-      "prompt_snippet": "Tends toward analytical communication, engaged conflict behavior, balanced certainty, and medium cooperation.",
+      "prompt_snippet": "Tends toward analytical communication, balanced certainty, and medium cooperation.",
       "tags": [
         "analytical",
-        "engaged",
         "balanced"
       ]
     },
@@ -2661,14 +2307,12 @@
       "persona_id": "p178",
       "communication_style": "deliberative",
       "openness": "selective",
-      "conflict_posture": "critical",
       "certainty_tendency": "balanced",
       "cooperation_tendency": "low",
       "narrative_tone": "plain",
-      "prompt_snippet": "Tends toward deliberative communication, critical conflict behavior, balanced certainty, and low cooperation.",
+      "prompt_snippet": "Tends toward deliberative communication, balanced certainty, and low cooperation.",
       "tags": [
         "deliberative",
-        "critical",
         "balanced"
       ]
     },
@@ -2676,14 +2320,12 @@
       "persona_id": "p179",
       "communication_style": "analytical",
       "openness": "selective",
-      "conflict_posture": "conciliatory",
       "certainty_tendency": "tentative",
       "cooperation_tendency": "medium",
       "narrative_tone": "warm",
-      "prompt_snippet": "Tends toward analytical communication, conciliatory conflict behavior, tentative certainty, and medium cooperation.",
+      "prompt_snippet": "Tends toward analytical communication, tentative certainty, and medium cooperation.",
       "tags": [
         "analytical",
-        "conciliatory",
         "tentative"
       ]
     },
@@ -2691,14 +2333,12 @@
       "persona_id": "p180",
       "communication_style": "analytical",
       "openness": "guarded",
-      "conflict_posture": "engaged",
       "certainty_tendency": "balanced",
       "cooperation_tendency": "high",
       "narrative_tone": "measured",
-      "prompt_snippet": "Tends toward analytical communication, engaged conflict behavior, balanced certainty, and high cooperation.",
+      "prompt_snippet": "Tends toward analytical communication, balanced certainty, and high cooperation.",
       "tags": [
         "analytical",
-        "engaged",
         "balanced"
       ]
     },
@@ -2706,14 +2346,12 @@
       "persona_id": "p181",
       "communication_style": "deliberative",
       "openness": "selective",
-      "conflict_posture": "assertive",
       "certainty_tendency": "balanced",
       "cooperation_tendency": "high",
       "narrative_tone": "reserved",
-      "prompt_snippet": "Tends toward deliberative communication, assertive conflict behavior, balanced certainty, and high cooperation.",
+      "prompt_snippet": "Tends toward deliberative communication, balanced certainty, and high cooperation.",
       "tags": [
         "deliberative",
-        "assertive",
         "balanced"
       ]
     },
@@ -2721,14 +2359,12 @@
       "persona_id": "p182",
       "communication_style": "storytelling",
       "openness": "selective",
-      "conflict_posture": "conciliatory",
       "certainty_tendency": "balanced",
       "cooperation_tendency": "low",
       "narrative_tone": "technical",
-      "prompt_snippet": "Tends toward storytelling communication, conciliatory conflict behavior, balanced certainty, and low cooperation.",
+      "prompt_snippet": "Tends toward storytelling communication, balanced certainty, and low cooperation.",
       "tags": [
         "storytelling",
-        "conciliatory",
         "balanced"
       ]
     },
@@ -2736,14 +2372,12 @@
       "persona_id": "p183",
       "communication_style": "analytical",
       "openness": "open",
-      "conflict_posture": "avoidant",
       "certainty_tendency": "firm",
       "cooperation_tendency": "medium",
       "narrative_tone": "measured",
-      "prompt_snippet": "Tends toward analytical communication, avoidant conflict behavior, firm certainty, and medium cooperation.",
+      "prompt_snippet": "Tends toward analytical communication, firm certainty, and medium cooperation.",
       "tags": [
         "analytical",
-        "avoidant",
         "firm"
       ]
     },
@@ -2751,14 +2385,12 @@
       "persona_id": "p184",
       "communication_style": "storytelling",
       "openness": "guarded",
-      "conflict_posture": "engaged",
       "certainty_tendency": "firm",
       "cooperation_tendency": "medium",
       "narrative_tone": "technical",
-      "prompt_snippet": "Tends toward storytelling communication, engaged conflict behavior, firm certainty, and medium cooperation.",
+      "prompt_snippet": "Tends toward storytelling communication, firm certainty, and medium cooperation.",
       "tags": [
         "storytelling",
-        "engaged",
         "firm"
       ]
     },
@@ -2766,14 +2398,12 @@
       "persona_id": "p185",
       "communication_style": "analytical",
       "openness": "open",
-      "conflict_posture": "assertive",
       "certainty_tendency": "tentative",
       "cooperation_tendency": "medium",
       "narrative_tone": "reserved",
-      "prompt_snippet": "Tends toward analytical communication, assertive conflict behavior, tentative certainty, and medium cooperation.",
+      "prompt_snippet": "Tends toward analytical communication, tentative certainty, and medium cooperation.",
       "tags": [
         "analytical",
-        "assertive",
         "tentative"
       ]
     },
@@ -2781,14 +2411,12 @@
       "persona_id": "p186",
       "communication_style": "reflective",
       "openness": "guarded",
-      "conflict_posture": "avoidant",
       "certainty_tendency": "tentative",
       "cooperation_tendency": "low",
       "narrative_tone": "technical",
-      "prompt_snippet": "Tends toward reflective communication, avoidant conflict behavior, tentative certainty, and low cooperation.",
+      "prompt_snippet": "Tends toward reflective communication, tentative certainty, and low cooperation.",
       "tags": [
         "reflective",
-        "avoidant",
         "tentative"
       ]
     },
@@ -2796,14 +2424,12 @@
       "persona_id": "p187",
       "communication_style": "analytical",
       "openness": "selective",
-      "conflict_posture": "critical",
       "certainty_tendency": "tentative",
       "cooperation_tendency": "low",
       "narrative_tone": "measured",
-      "prompt_snippet": "Tends toward analytical communication, critical conflict behavior, tentative certainty, and low cooperation.",
+      "prompt_snippet": "Tends toward analytical communication, tentative certainty, and low cooperation.",
       "tags": [
         "analytical",
-        "critical",
         "tentative"
       ]
     },
@@ -2811,14 +2437,12 @@
       "persona_id": "p188",
       "communication_style": "direct",
       "openness": "guarded",
-      "conflict_posture": "avoidant",
       "certainty_tendency": "balanced",
       "cooperation_tendency": "high",
       "narrative_tone": "warm",
-      "prompt_snippet": "Tends toward direct communication, avoidant conflict behavior, balanced certainty, and high cooperation.",
+      "prompt_snippet": "Tends toward direct communication, balanced certainty, and high cooperation.",
       "tags": [
         "direct",
-        "avoidant",
         "balanced"
       ]
     },
@@ -2826,14 +2450,12 @@
       "persona_id": "p189",
       "communication_style": "direct",
       "openness": "guarded",
-      "conflict_posture": "critical",
       "certainty_tendency": "tentative",
       "cooperation_tendency": "medium",
       "narrative_tone": "technical",
-      "prompt_snippet": "Tends toward direct communication, critical conflict behavior, tentative certainty, and medium cooperation.",
+      "prompt_snippet": "Tends toward direct communication, tentative certainty, and medium cooperation.",
       "tags": [
         "direct",
-        "critical",
         "tentative"
       ]
     },
@@ -2841,14 +2463,12 @@
       "persona_id": "p190",
       "communication_style": "reflective",
       "openness": "open",
-      "conflict_posture": "engaged",
       "certainty_tendency": "firm",
       "cooperation_tendency": "high",
       "narrative_tone": "reserved",
-      "prompt_snippet": "Tends toward reflective communication, engaged conflict behavior, firm certainty, and high cooperation.",
+      "prompt_snippet": "Tends toward reflective communication, firm certainty, and high cooperation.",
       "tags": [
         "reflective",
-        "engaged",
         "firm"
       ]
     },
@@ -2856,14 +2476,12 @@
       "persona_id": "p191",
       "communication_style": "analytical",
       "openness": "selective",
-      "conflict_posture": "critical",
       "certainty_tendency": "firm",
       "cooperation_tendency": "high",
       "narrative_tone": "warm",
-      "prompt_snippet": "Tends toward analytical communication, critical conflict behavior, firm certainty, and high cooperation.",
+      "prompt_snippet": "Tends toward analytical communication, firm certainty, and high cooperation.",
       "tags": [
         "analytical",
-        "critical",
         "firm"
       ]
     },
@@ -2871,14 +2489,12 @@
       "persona_id": "p192",
       "communication_style": "analytical",
       "openness": "selective",
-      "conflict_posture": "engaged",
       "certainty_tendency": "tentative",
       "cooperation_tendency": "medium",
       "narrative_tone": "reserved",
-      "prompt_snippet": "Tends toward analytical communication, engaged conflict behavior, tentative certainty, and medium cooperation.",
+      "prompt_snippet": "Tends toward analytical communication, tentative certainty, and medium cooperation.",
       "tags": [
         "analytical",
-        "engaged",
         "tentative"
       ]
     },
@@ -2886,14 +2502,12 @@
       "persona_id": "p193",
       "communication_style": "deliberative",
       "openness": "selective",
-      "conflict_posture": "critical",
       "certainty_tendency": "balanced",
       "cooperation_tendency": "high",
       "narrative_tone": "measured",
-      "prompt_snippet": "Tends toward deliberative communication, critical conflict behavior, balanced certainty, and high cooperation.",
+      "prompt_snippet": "Tends toward deliberative communication, balanced certainty, and high cooperation.",
       "tags": [
         "deliberative",
-        "critical",
         "balanced"
       ]
     },
@@ -2901,14 +2515,12 @@
       "persona_id": "p194",
       "communication_style": "analytical",
       "openness": "selective",
-      "conflict_posture": "avoidant",
       "certainty_tendency": "firm",
       "cooperation_tendency": "high",
       "narrative_tone": "technical",
-      "prompt_snippet": "Tends toward analytical communication, avoidant conflict behavior, firm certainty, and high cooperation.",
+      "prompt_snippet": "Tends toward analytical communication, firm certainty, and high cooperation.",
       "tags": [
         "analytical",
-        "avoidant",
         "firm"
       ]
     },
@@ -2916,14 +2528,12 @@
       "persona_id": "p195",
       "communication_style": "direct",
       "openness": "guarded",
-      "conflict_posture": "conciliatory",
       "certainty_tendency": "firm",
       "cooperation_tendency": "medium",
       "narrative_tone": "plain",
-      "prompt_snippet": "Tends toward direct communication, conciliatory conflict behavior, firm certainty, and medium cooperation.",
+      "prompt_snippet": "Tends toward direct communication, firm certainty, and medium cooperation.",
       "tags": [
         "direct",
-        "conciliatory",
         "firm"
       ]
     },
@@ -2931,14 +2541,12 @@
       "persona_id": "p196",
       "communication_style": "analytical",
       "openness": "guarded",
-      "conflict_posture": "critical",
       "certainty_tendency": "balanced",
       "cooperation_tendency": "low",
       "narrative_tone": "plain",
-      "prompt_snippet": "Tends toward analytical communication, critical conflict behavior, balanced certainty, and low cooperation.",
+      "prompt_snippet": "Tends toward analytical communication, balanced certainty, and low cooperation.",
       "tags": [
         "analytical",
-        "critical",
         "balanced"
       ]
     },
@@ -2946,14 +2554,12 @@
       "persona_id": "p197",
       "communication_style": "deliberative",
       "openness": "guarded",
-      "conflict_posture": "conciliatory",
       "certainty_tendency": "tentative",
       "cooperation_tendency": "low",
       "narrative_tone": "warm",
-      "prompt_snippet": "Tends toward deliberative communication, conciliatory conflict behavior, tentative certainty, and low cooperation.",
+      "prompt_snippet": "Tends toward deliberative communication, tentative certainty, and low cooperation.",
       "tags": [
         "deliberative",
-        "conciliatory",
         "tentative"
       ]
     },
@@ -2961,14 +2567,12 @@
       "persona_id": "p198",
       "communication_style": "reflective",
       "openness": "selective",
-      "conflict_posture": "assertive",
       "certainty_tendency": "balanced",
       "cooperation_tendency": "high",
       "narrative_tone": "plain",
-      "prompt_snippet": "Tends toward reflective communication, assertive conflict behavior, balanced certainty, and high cooperation.",
+      "prompt_snippet": "Tends toward reflective communication, balanced certainty, and high cooperation.",
       "tags": [
         "reflective",
-        "assertive",
         "balanced"
       ]
     },
@@ -2976,14 +2580,12 @@
       "persona_id": "p199",
       "communication_style": "storytelling",
       "openness": "guarded",
-      "conflict_posture": "critical",
       "certainty_tendency": "balanced",
       "cooperation_tendency": "high",
       "narrative_tone": "measured",
-      "prompt_snippet": "Tends toward storytelling communication, critical conflict behavior, balanced certainty, and high cooperation.",
+      "prompt_snippet": "Tends toward storytelling communication, balanced certainty, and high cooperation.",
       "tags": [
         "storytelling",
-        "critical",
         "balanced"
       ]
     },
@@ -2991,14 +2593,12 @@
       "persona_id": "p200",
       "communication_style": "direct",
       "openness": "guarded",
-      "conflict_posture": "assertive",
       "certainty_tendency": "firm",
       "cooperation_tendency": "medium",
       "narrative_tone": "warm",
-      "prompt_snippet": "Tends toward direct communication, assertive conflict behavior, firm certainty, and medium cooperation.",
+      "prompt_snippet": "Tends toward direct communication, firm certainty, and medium cooperation.",
       "tags": [
         "direct",
-        "assertive",
         "firm"
       ]
     }

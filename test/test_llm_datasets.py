@@ -15,7 +15,7 @@ class DatasetShapeTests(unittest.TestCase):
     def test_persona_dataset_shape(self) -> None:
         path = Path(__file__).resolve().parents[1] / "data" / "llm_persona_cards_v1.json"
         payload = json.loads(path.read_text())
-        self.assertEqual(payload["version"], "persona-cards-v1")
+        self.assertEqual(payload["version"], "persona-cards-v2")
         self.assertGreaterEqual(len(payload["entries"]), 200)
 
 

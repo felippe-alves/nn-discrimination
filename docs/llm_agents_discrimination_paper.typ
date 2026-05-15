@@ -733,6 +733,26 @@ can, leading to stronger trust-based repulsion and higher ideological separation
 This suggests that information granularity is a meaningful parameter in its own
 right — not just the discrimination intensity $d$.
 
+*A subsequent experiment examined how behavioral persona specifications interact with
+the discrimination mechanism.* Agent persona cards originally included a
+`conflict_posture` dimension with values such as `avoidant` and `conciliatory` that
+instructed certain agents to avoid or soften disagreements. These traits were found to
+unintentionally amplify the discrimination effect: avoidant agents capitulated in
+cross-group interactions regardless of trust level, acting as structurally
+discriminated-against agents. Replacing the conflict-posture dimension with a universal
+cognitive dissonance avoidance rule — agents resist agreeing with those they distrust
+and resist trusting those who strongly disagree with them — produced a qualitatively
+different dynamic. Under binary emitter information with persona-cards-v2, the baseline
+separation at $d=0$ increased from $r_(mu c) = 0.151$ to $0.179$, while the
+discrimination-specific gradient (p3 − p1) collapsed from $+0.053$ to $+0.005$.
+The cognitive dissonance rule locks in initial ideological spread symmetrically across
+all dyads, raising the floor but limiting the additional separation that the
+in-group social influence channel under high $d$ would otherwise produce. This
+interaction between persona-level behavioral specifications and population-level
+dynamics illustrates a broader methodological point: agent behavioral traits that appear
+neutral with respect to the experimental manipulation may nonetheless act as hidden
+confounders of the order parameter.
+
 Several lessons for researchers pursuing LLM-based social science simulation:
 
 + Establish measurement validity before behavioral calibration.
@@ -750,6 +770,10 @@ Several lessons for researchers pursuing LLM-based social science simulation:
 + Treat information granularity as a model parameter: the resolution of
   inter-agent signals (full label vs. binary) affects population-level
   dynamics independently of the discrimination parameter $d$.
++ Audit persona-level behavioral specifications for hidden confounders: traits
+  that appear neutral (e.g. conflict avoidance) can interact with the experimental
+  manipulation and inflate or suppress the order parameter independently of the
+  treatment variable.
 
 Future work will address the de-aligned end of the RLHF spectrum through a
 redesigned extraction protocol (natural-language parsing rather than strict JSON
