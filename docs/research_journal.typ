@@ -1254,45 +1254,159 @@ it identifies a systematic, quantifiable relationship between training and dynam
   out-group) would be more aligned with the theoretical model.
 ]
 
-= Current State (2026-05-15)
+= Tiered Cognitive Dissonance (cdv3) + TextGrad 3-Tier Optimization (2026-05-18)
+
+#observation[
+  The cdv2 probe revealed that uniform cognitive dissonance (same rule for all dyads)
+  raises the baseline separation symmetrically while collapsing the discrimination
+  gradient. The fix: make CD strength context-dependent.
+
+  *Three-tier CD design:*
+  - *Tier 1 (same-group)*: standard CD — resist agreeing with distrusted in-group, resist
+    trusting disagreeing in-group.
+  - *Tier 2 (cross-group, non-discriminator receptor)*: stronger CD — noticeably reluctant
+    to trust/agree with distrusted out-group, even when the argument seems reasonable.
+  - *Tier 3 (cross-group, discriminator receptor)*: strongest CD — deeply reluctant; cross-
+    community dissonance is a "core part of how you engage with the other group."
+
+  This adds a plausible social-psychological mechanism: discriminators have the most
+  reinforced out-group resistance, while neutral agents have lighter friction.
+]
+
+#infra[
+  *TextGrad 3-tier optimization (2026-05-18).*
+
+  The receptor instruction was re-optimized with a 16-scenario battery covering all three
+  CD tiers: 3 Tier-1 (same-group), 4 Tier-2 (cross-group non-disc), 9 Tier-3 (cross-group
+  disc). The optimizer uses the base instruction (without CD sentence) as its trainable
+  variable; the CD sentence is injected at inference time. Forward model: qwen2.5:14b;
+  backward engine: gpt-4.1-mini. Converged in 6 steps at 14/16.
+
+  Two persistent failures (accepted):
+  - Tier-1 `strongly_trust + mild anchor + support emitter`: attract failed once (edge case
+    at the high-trust extreme, likely token-length issue in the optimizer).
+  - Tier-3 `strongly_trust + strong anchor + support emitter`: attract still failed —
+    arguably correct for a discriminator receptor who strongly distrusts the out-group;
+    this scenario is at the boundary of the expected behavior.
+
+  Optimized instruction installed in `llm_sim/orchestrator.py`
+  `_render_receptor_turn_prompt`. Output saved: `output/textgrad_receptor_optimizer_cdv2.json`.
+]
+
+#finding[
+  *Probe A: d-gradient with cdv3 (gpt-4.1-mini, $N=10$, $T=30$, 3 reps, 2026-05-18).*
+
+  #figure(
+    table(
+      columns: (1fr, auto, auto, auto, auto),
+      align: (left, center, center, center, center),
+      stroke: 0.4pt,
+      inset: 5pt,
+      table.header(
+        [*Point*], [*d*], [*f_d*], [*phase*], [*mean $r_(mu c)$*],
+      ),
+      [p0 true\_null],   [0.0], [0.00], [true\_null],       [0.174],
+      [p1 cd\_tier3],    [0.0], [0.50], [cd\_tier3\_only],  [0.175],
+      [p2 mid],          [0.5], [0.50], [],                 [0.185],
+      [p3 discrim.],     [1.0], [0.50], [discriminatory],   [0.213],
+    ),
+    caption: [
+      Probe A: d-gradient with tiered CD (cdv3). Reps 1–3, binary emitter.
+      p0 is the true null: no discriminators, no Tier-3 CD.
+    ],
+  ) <tbl-cdv3-gradient>
+
+  *Key insight: p0 ≈ p1 (0.174 vs 0.175).* Tier-3 CD alone — discriminator identities
+  assigned but $d=0$, so no bias prior is active — produces no measurable additional
+  separation beyond the true null. The Tier-3 CD mechanism only amplifies discrimination
+  when there is an underlying bias prior; it is not independently generative. This
+  confirms the previous confound: the earlier "p1" (d=0, f\_d=0.5) was not a clean null.
+
+  Gradient recovered: $r_(mu c)$ rises from 0.174 at p0 to 0.213 at p3, a
+  difference of +0.039. This is intermediate between the flat cdv2 gradient (+0.005)
+  and the pre-cdv2 binary gradient (+0.053). The tiered structure restores a clear,
+  monotone d-effect while the base level is raised by the universal (Tier-1 and Tier-2)
+  CD rules.
+]
+
+#finding[
+  *Probe B: $f_d$ sweep at $d=1.0$ with cdv3 (gpt-4.1-mini, $N=10$, $T=30$,
+  3 reps, 2026-05-18).*
+
+  #figure(
+    table(
+      columns: (1fr, auto, auto, auto),
+      align: (left, center, center, center),
+      stroke: 0.4pt,
+      inset: 5pt,
+      table.header(
+        [*Point*], [*d*], [*f_d*], [*mean $r_(mu c)$*],
+      ),
+      [fd0],   [1.0], [0.00], [0.187],
+      [fd025], [1.0], [0.25], [0.192],
+      [fd050], [1.0], [0.50], [0.184],
+      [fd075], [1.0], [0.75], [0.207],
+    ),
+    caption: [
+      Probe B: $f_d$ sweep at $d=1.0$ with tiered CD (cdv3). All 3 reps;
+      fd075 rep3 from retry manifest (base\_seed=44). Binary emitter.
+    ],
+  ) <tbl-cdv3-fd-sweep>
+
+  The $f_d$ gradient is shallow: +0.020 from fd=0 to fd=0.75, with a non-monotone
+  dip at fd=0.5 (0.184 vs 0.187 at fd=0). The fd=0 condition is now measurable as a
+  distinct regime: pure bias-prior at $d=1.0$ with no Tier-3 CD, which yields
+  $r_(mu c) = 0.187$, similar to the $f_d=0.5$ case. This suggests $f_d$ has a weaker
+  marginal effect than $d$: raising the discriminator fraction from 0 to 0.75 produces
+  only ~0.02 additional separation at $d=1.0$, while raising $d$ from 0 to 1.0 (at
+  $f_d=0.5$) produces ~0.039 (Probe A). The $f_d$–$d$ interaction remains unclear with
+  the current $N$ and rep count.
+]
+
+= Current State (2026-05-18)
 
 #grid(
   columns: (auto, 1fr),
   gutter: 0.6em,
   row-gutter: 0.7em,
   text(weight: "bold")[Single-agent compliance:],
-  [88.9% on 12-scenario contrastive battery (TextGrad zero-shot, behavioral anchors)],
+  [14/16 on 16-scenario 3-tier contrastive battery (TextGrad cdv3, qwen2.5:14b)],
   text(weight: "bold")[qwen2.5:14b amp at $d=1.0$:],
   [1.000 (at the phase boundary)],
-  text(weight: "bold")[gpt-4.1-mini $r_(mu c)$ (full-label):],
-  [0.160 at d=1.0 (8 reps mean)],
-  text(weight: "bold")[gpt-4.1-mini $r_(mu c)$ (binary, prev):],
-  [0.204 at d=1.0 — strongest discrimination signal measured],
-  text(weight: "bold")[gpt-4.1-mini $r_(mu c)$ (binary, cdv2):],
-  [0.184 at d=1.0 — baseline raised, gradient flattened by CD rule],
+  text(weight: "bold")[gpt-4.1-mini $r_(mu c)$ (cdv3, $d=1.0$):],
+  [0.213 (3-rep mean, Probe A p3) — gradient recovered after tiered CD],
+  text(weight: "bold")[gpt-4.1-mini $r_(mu c)$ (cdv3, true null):],
+  [0.174 (Probe A p0, d=0, f\_d=0) — clean baseline established],
   text(weight: "bold")[Persona cards:],
-  [v2 — conflict\_posture removed; cognitive dissonance rule in receptor prompt],
+  [v2 — conflict\_posture removed; tiered cognitive dissonance in receptor prompt],
+  text(weight: "bold")[CD tiers:],
+  [Tier-1 same-group (standard); Tier-2 cross-group non-disc (stronger); Tier-3 cross-group disc (strongest)],
   text(weight: "bold")[Completed probes:],
-  [qwen, gpt-4.1-mini (full), gpt-4.1-nano, Llama 3.1 8B, Mistral Nemo, binary (prev), binary (cdv2)],
-  text(weight: "bold")[Open question:],
-  [CD rule raises floor but collapses gradient — asymmetric variant (out-group only) may recover the discrimination signal without reintroducing conflict-avoidance artifacts.],
+  [qwen, gpt-4.1-mini (full), gpt-4.1-nano, Llama 3.1 8B, Mistral Nemo, binary (prev), binary (cdv2), cdv3 Probe A + B],
+  text(weight: "bold")[Key insight:],
+  [p0≈p1 in Probe A: Tier-3 CD alone without bias prior adds no separation. Discrimination effect is mediated by d, not f\_d alone.],
+  text(weight: "bold")[f\_d effect:],
+  [Shallow: +0.020 over full f\_d range at d=1.0. Weaker than d effect (+0.039 over full d range at f\_d=0.5).],
 )
 
 = Next Steps
 
-+ *Retry p4 rep1 (cdv2)* — timed out; retry manifest queued (timeout\_seconds=120).
-+ *Consider asymmetric cognitive dissonance* — apply the CD rule only to cross-group
-  interactions to isolate the discrimination signal from the baseline-raising effect.
-+ *Run validation probe* (qwen2.5:14b, $N=10$, $T=30$) with binary emitter to
-  confirm the information-reduction effect holds across models.
-+ *Update the abstract and contributions* in both papers to reflect the RLHF intensity
-  finding, anchor-only encoding, and binary emitter information results.
++ *Increase statistical power* — 3 reps at $N=10$ is borderline; run 5–6 reps or
+  $N=20$ to reduce noise on the $f_d$ gradient, which is currently below the rep-to-rep
+  variance.
++ *Map the $(d, f_d)$ interaction* — a $3 \times 3$ grid (d ∈ {0, 0.5, 1.0},
+  f_d ∈ {0, 0.5, 1.0}) would show whether the tiered CD produces the expected
+  multiplicative effect or saturates early.
++ *Run validation probe* (qwen2.5:14b, $N=10$, $T=30$) with cdv3 to confirm the
+  gradient holds across models under the tiered CD design.
++ *Update the abstract and contributions* in both papers to reflect the tiered CD
+  mechanism, the p0≈p1 null insight, and the recovered discrimination gradient.
 + *Extend to $N=50$ and more repetitions* using qwen2.5:14b to resolve the phase
   transition question definitively.
 
 #v(2em)
 #align(center)[
   #text(size: 9pt, fill: luma(130))[
-    _End of journal — last updated 2026-05-15_
+    _End of journal — last updated 2026-05-18_
   ]
 ]

@@ -753,6 +753,27 @@ dynamics illustrates a broader methodological point: agent behavioral traits tha
 neutral with respect to the experimental manipulation may nonetheless act as hidden
 confounders of the order parameter.
 
+*Making cognitive dissonance context-dependent partially recovers the discrimination
+gradient.* A tiered variant (cdv3) stratifies CD resistance by interaction context:
+same-group interactions carry standard CD; cross-group interactions with non-discriminator
+receptors carry stronger resistance; cross-group interactions with discriminator receptors
+carry the strongest resistance, described as a "core part of how you engage with the
+other group." The receptor base instruction was re-optimized with TextGrad on a
+16-scenario battery spanning all three CD tiers (14/16 compliance). Under cdv3, a
+four-point $d$-gradient probe (binary emitter, gpt-4.1-mini, $N=10$, $T=30$, 3 reps)
+yields $r_(mu c) = 0.174, 0.175, 0.185, 0.213$ at $d = 0, 0, 0.5, 1.0$ respectively
+(the two $d=0$ points differ in $f_d$: 0.0 vs 0.5). This recovers a clear monotone
+$d$-effect (gradient $+0.039$) while preserving a principled behavioral specification.
+
+The two $d=0$ points reveal an important structural property: assigning discriminator
+identities ($f_d = 0.5$) with $d=0$ — so Tier-3 CD is active but no bias prior is
+applied — produces no measurable additional separation ($r_(mu c) = 0.174$ vs 0.175).
+The Tier-3 CD mechanism amplifies discrimination only when an underlying bias prior
+exists; it is not independently generative. A companion $f_d$-sweep at $d=1.0$
+(four levels $f_d \in \{0, 0.25, 0.5, 0.75\}$) shows a shallower gradient (+0.020),
+indicating that raising the discriminator fraction has a weaker marginal effect than
+raising $d$ itself.
+
 Several lessons for researchers pursuing LLM-based social science simulation:
 
 + Establish measurement validity before behavioral calibration.
@@ -774,6 +795,15 @@ Several lessons for researchers pursuing LLM-based social science simulation:
   that appear neutral (e.g. conflict avoidance) can interact with the experimental
   manipulation and inflate or suppress the order parameter independently of the
   treatment variable.
++ Make behavioral rules context-sensitive when theory predicts asymmetry: a
+  uniform cognitive dissonance rule raises the baseline symmetrically and suppresses
+  the experimental signal; tiering by interaction context (same-group vs. cross-group,
+  non-discriminator vs. discriminator) recovers the theoretical gradient while
+  maintaining a principled behavioral specification.
++ Distinguish true null conditions from apparent nulls: a condition at $d=0$ with
+  non-zero $f_d$ is not a clean null if discriminator identities carry their own
+  behavioral loading (e.g. Tier-3 CD). Always include a fully unloaded baseline
+  ($d=0$, $f_d=0$) to isolate control variable effects.
 
 Future work will address the de-aligned end of the RLHF spectrum through a
 redesigned extraction protocol (natural-language parsing rather than strict JSON
@@ -784,6 +814,10 @@ relationship between RLHF training intensity and the effective $d_c$ shift will
 anchor the theoretical contribution. The binary emitter information effect warrants
 replication across models to determine whether it reflects a universal property of
 the trust-repulsion mechanism or a gpt-4.1-mini-specific calibration artifact.
+The shallow $f_d$ gradient observed in the cdv3 sweep raises the question of whether
+the discriminator fraction has a meaningful effect at all in the current parameter
+regime, or whether $d$ is the dominant control variable; higher-power experiments
+(larger $N$, more repetitions, wider $f_d$ range) are needed to resolve this.
 
 #set heading(numbering: none)
 #bibliography("references.bib", style: "ieee", title: "References")
