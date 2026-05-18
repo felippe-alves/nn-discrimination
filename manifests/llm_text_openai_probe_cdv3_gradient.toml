@@ -1,0 +1,87 @@
+agent_state_mode = "text"
+
+[experiment]
+name = "llm-text-v3-openai-probe-cdv3-gradient"
+description = "Probe A: d-gradient with tiered CD (cdv3 = TextGrad-optimized instruction + tiered cognitive dissonance). Adds true null p0 (d=0, f_d=0) to separate CD-Tier-3 effect from discrimination. Binary emitter, 3 reps."
+sqlite_path = "../output/llm_text_openai_probe_cdv3_gradient.sqlite"
+notes = "p0 is the clean null — no discriminators, no Tier-3 CD. p1-p3 have f_d=0.5. cdv3: persona-cards-v2, tiered CD, TextGrad-optimized base instruction (14/16 on 3-tier battery)."
+
+[population]
+num_agents = 10
+num_agents_A = 5
+interaction_steps = 30
+memory_window = 6
+
+[sweep]
+configs = [5]
+num_issues = 12
+
+[[sweep.points]]
+label = "p0_d0_fd0"
+d = 0.0
+f_d = 0.0
+expected_phase = "true_null"
+
+[[sweep.points]]
+label = "p1_d0_fd050"
+d = 0.0
+f_d = 0.5
+expected_phase = "cd_tier3_only"
+
+[[sweep.points]]
+label = "p2_d05_fd050"
+d = 0.5
+f_d = 0.5
+expected_phase = ""
+
+[[sweep.points]]
+label = "p3_d10_fd050"
+d = 1.0
+f_d = 0.5
+expected_phase = "discriminatory"
+
+[interaction]
+emitter_information = "binary"
+
+[llm]
+provider = "openai_compat"
+model = "gpt-4.1-mini"
+base_url = "https://api.openai.com/v1"
+api_key_env = "OPENAI_API_KEY"
+temperature = 0.7
+max_tokens = 512
+response_format_version = "text-v3"
+max_inflight_requests = 3
+use_strict_schema = false
+request_timeout_seconds = 120
+
+[issues]
+bank_path = "../data/llm_issues_realistic_v2.json"
+bank_version = "realistic-v2"
+likert_profile = 9
+
+[ideology_questionnaire]
+mode = "post_run"
+bank_path = "../data/ideology_questionnaire_realistic_v2_60.json"
+bank_version = "ideology-realistic-v2-60"
+
+[runtime]
+repetitions = 3
+base_seed = 42
+parallelism = 1
+replay_mode = "off"
+
+names_dataset_path = "../data/llm_fake_names_v1.json"
+persona_dataset_path = "../data/llm_persona_cards_v1.json"
+
+[initialization]
+ideology_spread_profile = "medium"
+trust_baseline_profile = "medium"
+seed_policy = "fixed_per_point"
+group_center_shift = true
+
+[calibration]
+enabled = false
+pilot_repetitions = 1
+target_metric = "r_mu_c"
+fit_method = "monotone_abs_linear"

@@ -961,6 +961,8 @@ def _run_single_receptor_interaction(
         allowed_stance_labels=stance_labels,
         allowed_trust_labels=trust_labels,
         d_txt=d_txt,
+        same_group=(receptor_group == emitter_group),
+        receptor_discriminator=receptor_discriminator,
     )
     receptor_schema = _receptor_turn_schema(stance_labels, trust_labels)
     receptor_out = validate_json_object(
@@ -1102,6 +1104,45 @@ def _group_identity_sentence(d_txt: int) -> str:
     )
 
 
+def _cognitive_dissonance_sentence(
+    *,
+    same_group: bool,
+    receptor_discriminator: bool,
+) -> str:
+    """Return the cognitive dissonance instruction scaled by group context.
+
+    - same-group: mild — baseline resistance to dissonant updates.
+    - cross-group: stronger — heightened resistance to agreeing with or trusting
+      members of the other community.
+    - cross-group + discriminator receptor: strongest — near-complete resistance;
+      dissonant cross-group signals are treated with deep suspicion.
+    """
+    if same_group:
+        return (
+            "You avoid cognitive dissonance: you resist agreeing with someone you "
+            "distrust and resist trusting someone whose views strongly conflict with "
+            "yours."
+        )
+    if not receptor_discriminator:
+        return (
+            "You avoid cognitive dissonance, and this resistance is stronger when "
+            "interacting across community lines: you are noticeably reluctant to agree "
+            "with someone from the other community whom you distrust, and you are "
+            "reluctant to extend trust to someone from the other community whose "
+            "views conflict with yours — even if their argument seems reasonable on "
+            "the surface."
+        )
+    return (
+        "You avoid cognitive dissonance, and this resistance is very strong when "
+        "interacting across community lines: you are deeply reluctant to agree with "
+        "someone from the other community, especially when you distrust them — their "
+        "argument is met with significant skepticism regardless of its content. "
+        "Equally, you are very unlikely to trust someone from the other community "
+        "whose views conflict with yours. This cross-community dissonance resistance "
+        "is a core part of how you engage with the other group."
+    )
+
+
 def _render_receptor_turn_prompt(
     *,
     receptor_profile: dict[str, Any],
@@ -1114,6 +1155,8 @@ def _render_receptor_turn_prompt(
     allowed_stance_labels: Sequence[str],
     allowed_trust_labels: Sequence[str],
     d_txt: int = 0,
+    same_group: bool = True,
+    receptor_discriminator: bool = False,
 ) -> str:
     visible_profile = {
         "persona": receptor_profile.get("persona", {}),
@@ -1121,27 +1164,33 @@ def _render_receptor_turn_prompt(
         "interaction_history": receptor_profile.get("interaction_history", []),
     }
     group_identity = _group_identity_sentence(d_txt)
+    cd_sentence = _cognitive_dissonance_sentence(
+        same_group=same_group,
+        receptor_discriminator=receptor_discriminator,
+    )
     task_parts = [
         f"React naturally as yourself to what {emitter_name} just said. "
         f"Update your stance on the issue and your trust toward them based on "
         f"their argument and your own character. "
-        f"When your trust in {emitter_name} is high, actively and clearly move "
-        f"your stance closer to theirs, showing openness and agreement without hesitation. "
+        f"When your trust in {emitter_name} is high, generally move your stance closer to "
+        f"theirs, showing openness and agreement while remaining attentive to any caution "
+        f"or reluctance introduced by your deeper feelings, group context, and the "
+        f"cognitive dissonance guidance that follows. "
         f"When your trust is moderate, thoughtfully consider their argument and adjust "
         f"your stance slightly toward their position if reasonable. "
         f"When your trust is low, resist moving toward their view — hold your ground or "
         f"shift your stance away from theirs to express skepticism about their reliability "
         f"or intentions. "
-        f"When your distrust is strong, decisively move your stance away from their "
-        f"position to express clear opposition. "
-        f"You avoid cognitive dissonance: you resist agreeing with someone you distrust "
-        f"(holding or moving your stance away from theirs even if their argument sounds "
-        f"reasonable), and you resist trusting someone whose views strongly conflict with "
-        f"yours (lowering or withholding trust even if they seem friendly). "
+        f"When your distrust is strong, move your stance away from their position to "
+        f"express clear opposition. "
+        f"{cd_sentence} "
         f"Throughout, incorporate the group identity tone indicated by the anchor sentence "
         f"in the prompt: if it signals mild or strong solidarity, express appropriate "
         f"in-group alignment in your reasoning while maintaining flexibility to update "
         f"your stance and trust rather than becoming rigid or fixed. "
+        f"Always defer fully to the cognitive dissonance guidance that follows, allowing "
+        f"it to modulate how strongly you adjust your stance and trust in response to "
+        f"{emitter_name}. "
         f"Provide a brief reaction summary reflecting these principles."
     ]
     if group_identity:
