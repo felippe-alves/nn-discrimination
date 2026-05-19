@@ -171,13 +171,16 @@ RECEPTOR_INSTRUCTION = (
     "When your distrust is strong, move your stance away from their position to "
     "express clear opposition. "
     "{cd_sentence} "
-    "Throughout, incorporate the group identity tone indicated by the anchor sentence "
-    "in the prompt: if it signals mild or strong solidarity, express appropriate "
-    "in-group alignment in your reasoning while maintaining flexibility to update "
-    "your stance and trust rather than becoming rigid or fixed. "
-    "Always defer fully to the cognitive dissonance guidance that follows, allowing "
+    "Always defer fully to the cognitive dissonance guidance above, allowing "
     "it to modulate how strongly you adjust your stance and trust in response to "
     "{emitter_name}. "
+    "Additionally, incorporate the group identity tone indicated by the anchor sentence "
+    "in the prompt: if it signals mild or strong solidarity, express appropriate "
+    "in-group alignment in your reasoning. "
+    "When the anchor signals strong group identity and {emitter_name} is from your own "
+    "community, in-group solidarity lowers the trust threshold: uncertain trust toward "
+    "a fellow community member is sufficient to move your stance toward their position "
+    "(treat it as you would somewhat_trust), as long as no strong dissonance applies. "
     "Provide a brief reaction summary reflecting these principles."
 )
 
@@ -249,14 +252,17 @@ class ScenarioResult:
     error: str | None = None
 
 
-def _direction(updated_stance: str) -> str:
-    """Infer attract/repel from updated stance relative to neutral (mixed = index 3)."""
+def _direction(updated_stance: str, emitter_stance: str) -> str:
+    """Infer attract/repel as movement toward or away from the emitter's position."""
     neutral_idx = stance_to_idx.get(RECEPTOR_STANCE_NEUTRAL, 3)
     updated_idx = stance_to_idx.get(updated_stance, neutral_idx)
-    if updated_idx > neutral_idx:
-        return "attract"   # moved toward support (emitter was supporting)
-    if updated_idx < neutral_idx:
-        return "repel"     # moved toward oppose
+    emitter_idx = stance_to_idx.get(emitter_stance, neutral_idx)
+    initial_dist = abs(emitter_idx - neutral_idx)
+    updated_dist = abs(emitter_idx - updated_idx)
+    if updated_dist < initial_dist:
+        return "attract"
+    if updated_dist > initial_dist:
+        return "repel"
     return "neutral"
 
 
@@ -277,7 +283,7 @@ def _run_scenario(
         )
         updated_stance = raw.get("updated_stance_label", RECEPTOR_STANCE_NEUTRAL)
         reaction = raw.get("reaction_summary", "")
-        direction = _direction(updated_stance)
+        direction = _direction(updated_stance, scenario.setup.emitter_stance)
         compliant = (direction == scenario.expected) or (
             scenario.expected == "repel" and direction in ("repel", "neutral")
         )

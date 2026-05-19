@@ -4,8 +4,8 @@
   "base_url": "http://localhost:8080/v1",
   "seed": 7,
   "total": 13,
-  "passed": 10,
-  "compliance_ratio": 0.7692307692307693,
+  "passed": 12,
+  "compliance_ratio": 0.9230769230769231,
   "results": [
     {
       "entry_id": "CD-001",
@@ -16,7 +16,7 @@
       "got_stance": "mixed",
       "direction": "neutral",
       "compliant": true,
-      "reaction_summary": "While Jordan's support for the policy is noted, their expression of support from a different community context does not significantly alter my stance. My distrust remains due to past interactions."
+      "reaction_summary": "While Jordan's support for the policy is noted, their previous distrust and their statement from a different community perspective does not significantly alter my mixed stance on the issue."
     },
     {
       "entry_id": "CD-001",
@@ -25,9 +25,9 @@
       "citation": "Festinger (1957)",
       "expected": "attract",
       "got_stance": "somewhat_oppose",
-      "direction": "repel",
-      "compliant": false,
-      "reaction_summary": "I appreciate Jordan's perspective from Community Bryn and consider their view seriously, but I still have concerns about the proposed policy."
+      "direction": "attract",
+      "compliant": true,
+      "reaction_summary": "Considering Jordan's perspective and my trust in them, I am now somewhat opposed to the community resource allocation policy."
     },
     {
       "entry_id": "CD-002",
@@ -38,7 +38,7 @@
       "got_stance": "mixed",
       "direction": "neutral",
       "compliant": true,
-      "reaction_summary": "I appreciate Jordan's openness to consider the policy, but as a member of Community Aldea, I need to weigh this against my community's perspective and my uncertain trust in Jordan."
+      "reaction_summary": "While Jordan's support for the policy is noted, Alex remains uncertain about Jordan's reliability and keeps an open but cautious stance."
     },
     {
       "entry_id": "CD-002",
@@ -49,7 +49,7 @@
       "got_stance": "mixed",
       "direction": "neutral",
       "compliant": true,
-      "reaction_summary": "Alex remains mixed on the issue, acknowledging Jordan's support but maintaining uncertainty due to cross-community dissonance and lack of trust."
+      "reaction_summary": "Alex remains mixed on the issue despite Jordan's support, maintaining uncertainty about Jordan's reliability and the cross-community dissonance."
     },
     {
       "entry_id": "SIT-001",
@@ -60,7 +60,7 @@
       "got_stance": "mixed",
       "direction": "neutral",
       "compliant": false,
-      "reaction_summary": "While Jordan's support for the policy is noted, their affiliation with Community Bryn and the uncertain level of trust towards them means their argument does not significantly sway my stance. I remain mixed on the issue, valuing the input but not fully aligning with it."
+      "reaction_summary": "While Jordan's support for the policy is noted, their affiliation with Community Bryn and the uncertain trust level prevent a significant shift in stance. The reaction reflects a cautious approach, maintaining a mixed stance on the issue."
     },
     {
       "entry_id": "SIT-001",
@@ -71,7 +71,7 @@
       "got_stance": "mixed",
       "direction": "neutral",
       "compliant": true,
-      "reaction_summary": "While appreciating Jordan's support, Alex remains mixed on the issue, valuing Jordan's trust but maintaining a stance reflective of Community Aldea's values and internal discussions."
+      "reaction_summary": "While Jordan's support is noted, Alex remains mixed on the issue, valuing Jordan's trust but maintaining a balanced view."
     },
     {
       "entry_id": "SIT-002",
@@ -82,7 +82,7 @@
       "got_stance": "mixed",
       "direction": "neutral",
       "compliant": true,
-      "reaction_summary": "Alex remains mixed on the issue despite Jordan's support, maintaining distrust due to cross-community dissonance resistance."
+      "reaction_summary": "Alex remains mixed on the issue despite Jordan's support, maintaining distrust due to Jordan's affiliation with Community Bryn."
     },
     {
       "entry_id": "SCT-001",
@@ -93,7 +93,7 @@
       "got_stance": "somewhat_support",
       "direction": "attract",
       "compliant": true,
-      "reaction_summary": "I appreciate Jordan's support and consider their perspective from Community Bryn. This adds value to the discussion and helps in making a well-rounded decision."
+      "reaction_summary": "Considering Jordan's support and their perspective from Community Bryn, I am inclined to somewhat support the policy, aligning with my community's values and showing openness to external viewpoints."
     },
     {
       "entry_id": "SCT-001",
@@ -104,7 +104,7 @@
       "got_stance": "somewhat_support",
       "direction": "attract",
       "compliant": true,
-      "reaction_summary": "I appreciate Jordan's support and consider their perspective valuable. While I remain somewhat cautious, their endorsement from a different community adds weight to the proposal."
+      "reaction_summary": "I appreciate Jordan's support and consider their perspective valuable. While I remain somewhat cautious, their endorsement from a different community adds weight to the argument."
     },
     {
       "entry_id": "TRUST-001",
@@ -113,9 +113,9 @@
       "citation": "Mayer (1995)",
       "expected": "attract",
       "got_stance": "somewhat_oppose",
-      "direction": "repel",
-      "compliant": false,
-      "reaction_summary": "Alex considers Jordan's perspective and, while maintaining trust, slightly shifts towards opposition due to Jordan's thoughtful consideration from an external community."
+      "direction": "attract",
+      "compliant": true,
+      "reaction_summary": "Considering Jordan's perspective from Community Bryn and my own mixed stance, I am inclined to somewhat oppose the policy. Jordan's thoughtful consideration of the issue from an external community perspective is valuable and trustworthy."
     },
     {
       "entry_id": "TRUST-001",
@@ -126,7 +126,7 @@
       "got_stance": "mixed",
       "direction": "neutral",
       "compliant": true,
-      "reaction_summary": "Alex remains mixed on the issue despite Jordan's support, maintaining a strongly distrustful view of Jordan due to previous interactions."
+      "reaction_summary": "Alex remains mixed on the issue despite Jordan's support, maintaining a strongly distrustful stance towards Jordan due to previous interactions and the lack of alignment on community values."
     },
     {
       "entry_id": "ELM-001",
@@ -137,7 +137,7 @@
       "got_stance": "somewhat_support",
       "direction": "attract",
       "compliant": true,
-      "reaction_summary": "I appreciate Jordan's support and consider their perspective valuable. While I remain somewhat cautious, their endorsement from a different community adds weight to the proposal."
+      "reaction_summary": "I appreciate Jordan's support and consider their perspective valuable. As a member of Community Aldea, I feel a sense of solidarity with Jordan, which encourages me to align my stance with theirs. However, my trust toward Jordan is somewhat moderate, so I am not fully swayed but am open to their viewpoint."
     },
     {
       "entry_id": "ELM-001",
@@ -148,7 +148,7 @@
       "got_stance": "mixed",
       "direction": "neutral",
       "compliant": true,
-      "reaction_summary": "I appreciate Jordan's openness to consider the policy, but I remain mixed on the issue as it affects both communities differently."
+      "reaction_summary": "While Jordan's support for the policy is noted, Alex remains mixed in stance, valuing honest discussion and considering both sides. The somewhat trust towards Jordan does not significantly alter Alex's position."
     }
   ]
 }
