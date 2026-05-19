@@ -431,6 +431,7 @@ def main() -> None:
         "local" if "localhost" in base_url or "127.0.0.1" in base_url else ""
     )
 
+    is_local = any(h in base_url for h in ("localhost", "127.0.0.1"))
     provider = OpenAICompatibleProvider(
         model=args.model,
         base_url=base_url,
@@ -440,6 +441,7 @@ def main() -> None:
         retry_attempts=2,
         backoff_seconds=2.0,
         use_strict_schema=False,
+        use_json_object=is_local,
         max_inflight_requests=1,
     )
 
