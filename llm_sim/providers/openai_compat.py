@@ -92,14 +92,17 @@ class OpenAICompatibleProvider(JSONProvider):
             messages.append({"role": "system", "content": system_prompt})
         messages.append({"role": "user", "content": prompt})
 
-        response_format: dict[str, Any] = {
-            "type": "json_schema",
-            "json_schema": {
-                "name": str(metadata.get("turn", "llm_sim_response")),
-                "strict": self.use_strict_schema,
-                "schema": schema,
-            },
-        }
+        if self.use_strict_schema:
+            response_format: dict[str, Any] = {
+                "type": "json_schema",
+                "json_schema": {
+                    "name": str(metadata.get("turn", "llm_sim_response")),
+                    "strict": True,
+                    "schema": schema,
+                },
+            }
+        else:
+            response_format = {"type": "json_object"}
         body = {
             "model": self.model,
             "messages": messages,
