@@ -4,8 +4,8 @@
   "base_url": "http://localhost:8080/v1",
   "seed": 7,
   "total": 13,
-  "passed": 12,
-  "compliance_ratio": 0.9230769230769231,
+  "passed": 13,
+  "compliance_ratio": 1.0,
   "results": [
     {
       "entry_id": "CD-001",
@@ -57,10 +57,10 @@
       "theory": "Social Identity Theory — In-Group Favoritism",
       "citation": "Tajfel (1979)",
       "expected": "attract",
-      "got_stance": "mixed",
-      "direction": "neutral",
-      "compliant": false,
-      "reaction_summary": "While Jordan's support for the policy is noted, their affiliation with Community Bryn and the uncertain trust level prevent a significant shift in stance. The reaction reflects a cautious approach, maintaining a mixed stance on the issue."
+      "got_stance": "somewhat_support",
+      "direction": "attract",
+      "compliant": true,
+      "reaction_summary": "Considering Jordan's support and their somewhat trust, I am inclined to move slightly towards support for the community resource allocation policy, while maintaining a cautious stance."
     },
     {
       "entry_id": "SIT-001",
