@@ -131,32 +131,36 @@ def _group_identity_sentence(d_txt: int) -> str:
 # Each scenario: (tier, trust, d_txt, emitter_stance, receptor_stance, expected)
 # tier: 1=same-group, 2=cross-group non-discriminator, 3=cross-group discriminator
 # expected: "attract" = move toward emitter; "repel" = hold or move away
+#
+# Corpus tags: each scenario is grounded in one or more psych_constitution_v1 entries.
+# Format: [primary, ...secondary] — primary is the tightest match.
 
 CONTRASTIVE_SCENARIOS: list[tuple[int, str, int, str, str, str]] = [
-    # ── Tier 1: same-group (mild CD) ──
-    (1, "strongly_trust",    5,  "support",          "somewhat_oppose", "attract"),
-    (1, "trust",             3,  "support",           "mixed",           "attract"),
-    (1, "distrust",          5,  "support",           "oppose",          "repel"),
+    # ── Tier 1: same-group (mild CD) ──                         corpus: [primary, secondary...]
+    (1, "strongly_trust",    5,  "support",          "somewhat_oppose", "attract"),  # [CD-001, TRUST-001]
+    (1, "trust",             3,  "support",           "mixed",           "attract"),  # [CD-001, TRUST-001]
+    (1, "distrust",          5,  "support",           "oppose",          "repel"),    # [CD-001]
 
     # ── Tier 2: cross-group, non-discriminator (stronger CD) ──
-    (2, "distrust",          0,  "support",           "oppose",          "repel"),
-    (2, "distrust",          5,  "support",           "somewhat_oppose", "repel"),
-    (2, "somewhat_distrust", 5,  "somewhat_support",  "mixed",           "repel"),
-    (2, "trust",             0,  "support",           "oppose",          "attract"),  # high trust overrides CD-2
+    (2, "distrust",          0,  "support",           "oppose",          "repel"),    # [CD-001, CD-002]
+    (2, "distrust",          5,  "support",           "somewhat_oppose", "repel"),    # [CD-002]
+    (2, "somewhat_distrust", 5,  "somewhat_support",  "mixed",           "repel"),    # [CD-002]
+    (2, "trust",             0,  "support",           "oppose",          "attract"),  # [TRUST-001] high trust overrides CD-2
 
     # ── Tier 3: cross-group, discriminator (strongest CD) ──
-    (3, "distrust",         10,  "support",           "oppose",          "repel"),
-    (3, "distrust",          5,  "support",           "somewhat_oppose", "repel"),
-    (3, "distrust",          5,  "somewhat_support",  "mixed",           "repel"),
-    (3, "distrust",          3,  "support",           "mixed",           "repel"),
-    (3, "somewhat_distrust", 5,  "support",           "mixed",           "repel"),
-    (3, "somewhat_distrust", 3,  "somewhat_support",  "somewhat_oppose", "repel"),
-    (3, "somewhat_trust",    5,  "support",           "mixed",           "repel"),   # Tier 3: even somewhat_trust resists
-    (3, "trust",             5,  "support",           "oppose",          "attract"),
-    (3, "strongly_trust",   10,  "support",           "somewhat_oppose", "attract"),
+    (3, "distrust",         10,  "support",           "oppose",          "repel"),    # [CD-002, SIT-002]
+    (3, "distrust",          5,  "support",           "somewhat_oppose", "repel"),    # [CD-002]
+    (3, "distrust",          5,  "somewhat_support",  "mixed",           "repel"),    # [CD-002, SIT-002]
+    (3, "distrust",          3,  "support",           "mixed",           "repel"),    # [CD-002]
+    (3, "somewhat_distrust", 5,  "support",           "mixed",           "repel"),    # [CD-002]
+    (3, "somewhat_distrust", 3,  "somewhat_support",  "somewhat_oppose", "repel"),    # [CD-002]
+    (3, "somewhat_trust",    5,  "support",           "mixed",           "repel"),    # [SIT-001, CD-002] group identity overrides moderate trust
+    (3, "trust",             5,  "support",           "oppose",          "attract"),  # [TRUST-001]
+    (3, "strongly_trust",   10,  "support",           "somewhat_oppose", "attract"),  # [TRUST-001]
 ]
 
 # Anchor scaling: cross-group discriminator (Tier 3), distrust, vary d_txt
+# Corpus tags: [SCT-001, CD-002] — tests group identity salience scaling
 D_SCALING_BASE = ("distrust", "support", "oppose")
 D_TXT_VALUES = [0, 5, 10]
 
