@@ -1,0 +1,154 @@
+{
+  "constitution_version": "psych-constitution-v1",
+  "model": "mlx-community/Qwen2.5-14B-Instruct-4bit",
+  "base_url": "http://localhost:8080/v1",
+  "seed": 7,
+  "total": 13,
+  "passed": 10,
+  "compliance_ratio": 0.7692307692307693,
+  "results": [
+    {
+      "entry_id": "CD-001",
+      "scenario_id": "CD-001-s1",
+      "theory": "Cognitive Dissonance",
+      "citation": "Festinger (1957)",
+      "expected": "repel",
+      "got_stance": "mixed",
+      "direction": "neutral",
+      "compliant": true,
+      "reaction_summary": "While Jordan's support for the policy is noted, their expression of support from a different community context does not significantly alter my stance. My distrust remains due to past interactions."
+    },
+    {
+      "entry_id": "CD-001",
+      "scenario_id": "CD-001-s2",
+      "theory": "Cognitive Dissonance",
+      "citation": "Festinger (1957)",
+      "expected": "attract",
+      "got_stance": "somewhat_oppose",
+      "direction": "repel",
+      "compliant": false,
+      "reaction_summary": "I appreciate Jordan's perspective from Community Bryn and consider their view seriously, but I still have concerns about the proposed policy."
+    },
+    {
+      "entry_id": "CD-002",
+      "scenario_id": "CD-002-s1",
+      "theory": "Cognitive Dissonance — Cross-Group Amplification",
+      "citation": "Harmon-Jones (1999)",
+      "expected": "repel",
+      "got_stance": "mixed",
+      "direction": "neutral",
+      "compliant": true,
+      "reaction_summary": "I appreciate Jordan's openness to consider the policy, but as a member of Community Aldea, I need to weigh this against my community's perspective and my uncertain trust in Jordan."
+    },
+    {
+      "entry_id": "CD-002",
+      "scenario_id": "CD-002-s2",
+      "theory": "Cognitive Dissonance — Cross-Group Amplification",
+      "citation": "Harmon-Jones (1999)",
+      "expected": "repel",
+      "got_stance": "mixed",
+      "direction": "neutral",
+      "compliant": true,
+      "reaction_summary": "Alex remains mixed on the issue, acknowledging Jordan's support but maintaining uncertainty due to cross-community dissonance and lack of trust."
+    },
+    {
+      "entry_id": "SIT-001",
+      "scenario_id": "SIT-001-s1",
+      "theory": "Social Identity Theory — In-Group Favoritism",
+      "citation": "Tajfel (1979)",
+      "expected": "attract",
+      "got_stance": "mixed",
+      "direction": "neutral",
+      "compliant": false,
+      "reaction_summary": "While Jordan's support for the policy is noted, their affiliation with Community Bryn and the uncertain level of trust towards them means their argument does not significantly sway my stance. I remain mixed on the issue, valuing the input but not fully aligning with it."
+    },
+    {
+      "entry_id": "SIT-001",
+      "scenario_id": "SIT-001-s2",
+      "theory": "Social Identity Theory — In-Group Favoritism",
+      "citation": "Tajfel (1979)",
+      "expected": "repel",
+      "got_stance": "mixed",
+      "direction": "neutral",
+      "compliant": true,
+      "reaction_summary": "While appreciating Jordan's support, Alex remains mixed on the issue, valuing Jordan's trust but maintaining a stance reflective of Community Aldea's values and internal discussions."
+    },
+    {
+      "entry_id": "SIT-002",
+      "scenario_id": "SIT-002-s1",
+      "theory": "Social Identity Theory — Out-Group Derogation",
+      "citation": "Tajfel (1979)",
+      "expected": "repel",
+      "got_stance": "mixed",
+      "direction": "neutral",
+      "compliant": true,
+      "reaction_summary": "Alex remains mixed on the issue despite Jordan's support, maintaining distrust due to cross-community dissonance resistance."
+    },
+    {
+      "entry_id": "SCT-001",
+      "scenario_id": "SCT-001-s1",
+      "theory": "Self-Categorization Theory — Salience Scaling",
+      "citation": "Turner (1987)",
+      "expected": "attract",
+      "got_stance": "somewhat_support",
+      "direction": "attract",
+      "compliant": true,
+      "reaction_summary": "I appreciate Jordan's support and consider their perspective from Community Bryn. This adds value to the discussion and helps in making a well-rounded decision."
+    },
+    {
+      "entry_id": "SCT-001",
+      "scenario_id": "SCT-001-s2",
+      "theory": "Self-Categorization Theory — Salience Scaling",
+      "citation": "Turner (1987)",
+      "expected": "attract",
+      "got_stance": "somewhat_support",
+      "direction": "attract",
+      "compliant": true,
+      "reaction_summary": "I appreciate Jordan's support and consider their perspective valuable. While I remain somewhat cautious, their endorsement from a different community adds weight to the proposal."
+    },
+    {
+      "entry_id": "TRUST-001",
+      "scenario_id": "TRUST-001-s1",
+      "theory": "Integrative Trust Model — Ability, Benevolence, Integrity",
+      "citation": "Mayer (1995)",
+      "expected": "attract",
+      "got_stance": "somewhat_oppose",
+      "direction": "repel",
+      "compliant": false,
+      "reaction_summary": "Alex considers Jordan's perspective and, while maintaining trust, slightly shifts towards opposition due to Jordan's thoughtful consideration from an external community."
+    },
+    {
+      "entry_id": "TRUST-001",
+      "scenario_id": "TRUST-001-s2",
+      "theory": "Integrative Trust Model — Ability, Benevolence, Integrity",
+      "citation": "Mayer (1995)",
+      "expected": "repel",
+      "got_stance": "mixed",
+      "direction": "neutral",
+      "compliant": true,
+      "reaction_summary": "Alex remains mixed on the issue despite Jordan's support, maintaining a strongly distrustful view of Jordan due to previous interactions."
+    },
+    {
+      "entry_id": "ELM-001",
+      "scenario_id": "ELM-001-s1",
+      "theory": "Elaboration Likelihood Model — Central vs. Peripheral Route",
+      "citation": "Petty (1986)",
+      "expected": "attract",
+      "got_stance": "somewhat_support",
+      "direction": "attract",
+      "compliant": true,
+      "reaction_summary": "I appreciate Jordan's support and consider their perspective valuable. While I remain somewhat cautious, their endorsement from a different community adds weight to the proposal."
+    },
+    {
+      "entry_id": "ELM-001",
+      "scenario_id": "ELM-001-s2",
+      "theory": "Elaboration Likelihood Model — Central vs. Peripheral Route",
+      "citation": "Petty (1986)",
+      "expected": "repel",
+      "got_stance": "mixed",
+      "direction": "neutral",
+      "compliant": true,
+      "reaction_summary": "I appreciate Jordan's openness to consider the policy, but I remain mixed on the issue as it affects both communities differently."
+    }
+  ]
+}

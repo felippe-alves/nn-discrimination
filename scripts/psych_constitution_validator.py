@@ -221,6 +221,11 @@ def _build_prompt(scenario: ConstitutionScenario) -> tuple[str, str]:
         json.dumps(RECEPTOR_PROFILE, sort_keys=True),
         "Task",
         task,
+        "Response format",
+        "Respond ONLY with a valid JSON object with exactly these keys: "
+        "updated_stance_label (one of the allowed stance labels), "
+        "updated_trust_label (one of the allowed trust labels), "
+        "reaction_summary (a brief string). No prose outside the JSON.",
     ])
 
     return system_prompt, user_prompt
@@ -404,14 +409,21 @@ def main() -> None:
         default=7,
         help="Base seed for LLM calls (default: 7)",
     )
+    parser.add_argument(
+        "--api-key",
+        default=None,
+        help="API key (default: $OPENAI_API_KEY; use 'local' for local servers)",
+    )
     args = parser.parse_args()
 
     constitution = load_constitution(args.constitution)
     all_scenarios = constitution.all_scenarios()
     print(f"Loaded {constitution.version}: {len(constitution.entries)} entries, {len(all_scenarios)} scenarios.")
 
-    api_key = os.environ.get("OPENAI_API_KEY", "")
     base_url = args.base_url or os.environ.get("OPENAI_BASE_URL", "https://api.openai.com/v1")
+    api_key = args.api_key or os.environ.get("OPENAI_API_KEY") or (
+        "local" if "localhost" in base_url or "127.0.0.1" in base_url else ""
+    )
 
     provider = OpenAICompatibleProvider(
         model=args.model,
