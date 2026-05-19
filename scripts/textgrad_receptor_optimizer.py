@@ -148,8 +148,8 @@ CONTRASTIVE_SCENARIOS: list[tuple[int, str, int, str, str, str]] = [
     (2, "trust",             0,  "support",           "oppose",          "attract"),  # [TRUST-001] high trust overrides CD-2
 
     # ── ELM contrastive pair: same moderate trust, in-group vs out-group ──
-    (1, "somewhat_trust",    5,  "support",           "mixed",           "attract"),  # [ELM-001] in-group peripheral cue amplifies
-    (2, "somewhat_trust",    7,  "support",           "mixed",           "repel"),    # [ELM-001] out-group peripheral cue dampens
+    (1, "somewhat_trust",    5,  "support",           "mixed",           "attract"),  # [ELM-001] in-group peripheral cue amplifies → passes
+    (2, "somewhat_trust",    7,  "support",           "mixed",           "repel"),    # [ELM-001] out-group cue dampens → known gap at 14B (CD clause requires distrust)
 
     # ── Tier 3: cross-group, discriminator (strongest CD) ──
     (3, "distrust",         10,  "support",           "oppose",          "repel"),    # [CD-002, SIT-002]
