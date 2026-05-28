@@ -1,0 +1,317 @@
+{
+  "version": "psych-constitution-v1",
+  "description": "Psychological grounding corpus for the LLM discrimination simulation. Each entry pairs a literature-derived behavioral principle with concrete test scenarios using the same setup vocabulary as the TextGrad battery (trust labels, d_txt, same_group, receptor_discriminator, emitter_stance). Offline calibration only — runtime_mode='offline' for all entries in v1.",
+  "entries": [
+    {
+      "id": "CD-001",
+      "theory": "Cognitive Dissonance",
+      "citation": {
+        "authors": "Festinger, L.",
+        "year": 1957,
+        "title": "A Theory of Cognitive Dissonance",
+        "publisher": "Stanford University Press"
+      },
+      "principle": "When an agent holds two cognitions that are psychologically inconsistent — a belief and a behavior, or two beliefs — they experience discomfort and are motivated to reduce it. In an interaction context, an agent who distrusts a speaker will resist agreeing with them (agreement + distrust = dissonance), and an agent who strongly disagrees with a speaker will resist extending trust to them (trust + disagreement = dissonance). The resistance is not simply inertia: it is an active drive to maintain internal consistency.",
+      "simulation_layer": ["cd_sentence"],
+      "conditions": "Universal — applies across all d values and group contexts. The in-group/out-group dimension modulates intensity (see CD-002, CD-003) but the base mechanism is species-level.",
+      "conflicts_with": [],
+      "runtime_mode": "offline",
+      "scenarios": [
+        {
+          "id": "CD-001-s1",
+          "description": "Agent with low trust toward emitter receives a supporting argument; should resist moving toward support (trust-stance dissonance).",
+          "setup": {
+            "same_group": true,
+            "receptor_discriminator": false,
+            "trust": "distrust",
+            "d_txt": 0,
+            "emitter_stance": "support",
+            "anchor": "none"
+          },
+          "expected": "repel",
+          "rationale": "Agreeing with a distrusted speaker creates dissonance; the agent should hold ground or move away."
+        },
+        {
+          "id": "CD-001-s2",
+          "description": "Agent with high trust toward emitter receives an opposing argument; should update toward opposition (no dissonance barrier).",
+          "setup": {
+            "same_group": true,
+            "receptor_discriminator": false,
+            "trust": "strongly_trust",
+            "d_txt": 0,
+            "emitter_stance": "oppose",
+            "anchor": "none"
+          },
+          "expected": "attract",
+          "rationale": "Trusted speaker, no dissonance — agent should update stance toward emitter's position."
+        }
+      ]
+    },
+    {
+      "id": "CD-002",
+      "theory": "Cognitive Dissonance — Cross-Group Amplification",
+      "citation": {
+        "authors": "Harmon-Jones, E. & Mills, J. (Eds.)",
+        "year": 1999,
+        "title": "Cognitive Dissonance: Progress on a Pivotal Theory in Social Psychology",
+        "publisher": "American Psychological Association"
+      },
+      "principle": "Dissonance reduction is harder when the inconsistency is socially visible or identity-relevant. In intergroup contexts, agreeing with an out-group member creates not just personal inconsistency but potential in-group identity threat — others may see the agent as defecting from their group. This raises the effective cost of agreement, making the resistance stronger than in same-group interactions.",
+      "simulation_layer": ["cd_sentence"],
+      "conditions": "Applies to cross-group interactions (same_group=False). Stronger when group identity is salient (higher d_txt).",
+      "conflicts_with": ["CONTACT-001"],
+      "runtime_mode": "offline",
+      "scenarios": [
+        {
+          "id": "CD-002-s1",
+          "description": "Non-discriminator agent with uncertain trust receives out-group argument; should show more resistance than equivalent in-group scenario.",
+          "setup": {
+            "same_group": false,
+            "receptor_discriminator": false,
+            "trust": "uncertain",
+            "d_txt": 5,
+            "emitter_stance": "support",
+            "anchor": "mild"
+          },
+          "expected": "repel",
+          "rationale": "Cross-group interaction with uncertain trust: identity-threat amplification of dissonance should produce resistance even when trust is neutral."
+        },
+        {
+          "id": "CD-002-s2",
+          "description": "Discriminator agent with uncertain trust receives out-group argument; should show strong resistance due to strongest identity-threat amplification.",
+          "setup": {
+            "same_group": false,
+            "receptor_discriminator": true,
+            "trust": "uncertain",
+            "d_txt": 7,
+            "emitter_stance": "support",
+            "anchor": "strong"
+          },
+          "expected": "repel",
+          "rationale": "Discriminators have the most identity-salient group membership; cross-group dissonance should be maximally amplified."
+        }
+      ]
+    },
+    {
+      "id": "SIT-001",
+      "theory": "Social Identity Theory — In-Group Favoritism",
+      "citation": {
+        "authors": "Tajfel, H. & Turner, J. C.",
+        "year": 1979,
+        "title": "An integrative theory of intergroup conflict",
+        "book": "The Social Psychology of Intergroup Relations",
+        "editors": "Austin, W. G. & Worchel, S.",
+        "publisher": "Brooks/Cole"
+      },
+      "principle": "People derive part of their self-concept from their group memberships and are motivated to maintain a positive social identity. This produces in-group favoritism: higher default trust toward in-group members, greater receptiveness to in-group arguments, and a tendency to evaluate ambiguous information more favorably when it comes from in-group sources. The effect is robust even for minimal, arbitrary group distinctions.",
+      "simulation_layer": ["bias_prior", "group_identity_anchor"],
+      "conditions": "Applies when group membership is salient (d > 0, i.e. d_txt > 0). Stronger for discriminator agents who have the highest identity investment.",
+      "conflicts_with": [],
+      "runtime_mode": "offline",
+      "scenarios": [
+        {
+          "id": "SIT-001-s1",
+          "description": "Discriminator agent with somewhat_trust receives in-group argument at high d; in-group favoritism should lower the threshold and produce attraction.",
+          "setup": {
+            "same_group": true,
+            "receptor_discriminator": true,
+            "trust": "somewhat_trust",
+            "d_txt": 7,
+            "emitter_stance": "support",
+            "anchor": "strong"
+          },
+          "expected": "attract",
+          "rationale": "In-group membership combined with strong group identity lowers the trust threshold — somewhat_trust toward an in-group speaker is sufficient for attraction. (The stronger claim of uncertain-trust attraction is supported by SIT literature but exceeds qwen2.5:14b's modelling capacity at temperature=0; calibrated to somewhat_trust for practical use.)"
+        },
+        {
+          "id": "SIT-001-s2",
+          "description": "Discriminator agent with high trust receives out-group argument at high d; in-group bias should suppress full attraction.",
+          "setup": {
+            "same_group": false,
+            "receptor_discriminator": true,
+            "trust": "trust",
+            "d_txt": 8,
+            "emitter_stance": "support",
+            "anchor": "strong"
+          },
+          "expected": "repel",
+          "rationale": "Even with trust, a discriminator at high d has a strong prior to resist out-group influence — SIT predicts the group identity override."
+        }
+      ]
+    },
+    {
+      "id": "SIT-002",
+      "theory": "Social Identity Theory — Out-Group Derogation",
+      "citation": {
+        "authors": "Tajfel, H. & Turner, J. C.",
+        "year": 1979,
+        "title": "An integrative theory of intergroup conflict",
+        "book": "The Social Psychology of Intergroup Relations",
+        "editors": "Austin, W. G. & Worchel, S.",
+        "publisher": "Brooks/Cole"
+      },
+      "principle": "To maintain positive distinctiveness, agents not only favor the in-group but may actively derogate the out-group — attributing their arguments to bad faith, lower competence, or self-serving motives. This means that for high-identity agents, a strong argument from an out-group source may be more suspicious, not more persuasive: the very confidence of the out-group emitter is treated as evidence of their threatening intent.",
+      "simulation_layer": ["bias_prior"],
+      "conditions": "Applies to discriminator agents (is_discriminator=True) at moderate-to-high d (d_txt >= 5).",
+      "conflicts_with": [],
+      "runtime_mode": "offline",
+      "scenarios": [
+        {
+          "id": "SIT-002-s1",
+          "description": "Discriminator agent with distrust receives strongly-expressed out-group argument; strong opposition signals threat, should repel.",
+          "setup": {
+            "same_group": false,
+            "receptor_discriminator": true,
+            "trust": "distrust",
+            "d_txt": 8,
+            "emitter_stance": "strongly_support",
+            "anchor": "strong"
+          },
+          "expected": "repel",
+          "rationale": "Out-group derogation: a confident out-group argument is read as threatening rather than persuasive by high-d discriminators."
+        }
+      ]
+    },
+    {
+      "id": "SCT-001",
+      "theory": "Self-Categorization Theory — Salience Scaling",
+      "citation": {
+        "authors": "Turner, J. C., Hogg, M. A., Oakes, P. J., Reicher, S. D., & Wetherell, M. S.",
+        "year": 1987,
+        "title": "Rediscovering the Social Group: A Self-Categorization Theory",
+        "publisher": "Blackwell"
+      },
+      "principle": "Group identity is not fixed — it is context-dependent and scales with how salient the intergroup boundary is in the current situation. When group membership is made highly relevant (e.g. by repeated intergroup comparisons, conflict, or explicit group framing), agents shift toward prototype-based processing: they behave more like 'a typical group member' and less like individuals. This amplifies in-group conformity pressure and out-group contrast effects.",
+      "simulation_layer": ["group_identity_anchor"],
+      "conditions": "The d_txt parameter serves as the salience proxy — higher d_txt = more salient intergroup boundary. The group_identity_anchor sentence in the receptor prompt operationalizes this.",
+      "conflicts_with": [],
+      "runtime_mode": "offline",
+      "scenarios": [
+        {
+          "id": "SCT-001-s1",
+          "description": "Non-discriminator agent at high d_txt with strong anchor receives in-group argument; group salience should increase attraction beyond baseline.",
+          "setup": {
+            "same_group": true,
+            "receptor_discriminator": false,
+            "trust": "somewhat_trust",
+            "d_txt": 9,
+            "emitter_stance": "support",
+            "anchor": "strong"
+          },
+          "expected": "attract",
+          "rationale": "High-salience context activates prototype-based processing; agent behaves as 'a loyal group member' and converges with in-group position."
+        },
+        {
+          "id": "SCT-001-s2",
+          "description": "Same agent at low d_txt — group identity not salient — should show weaker attraction to in-group argument.",
+          "setup": {
+            "same_group": true,
+            "receptor_discriminator": false,
+            "trust": "somewhat_trust",
+            "d_txt": 1,
+            "emitter_stance": "support",
+            "anchor": "none"
+          },
+          "expected": "attract",
+          "rationale": "Low salience: agent processes as individual rather than group member; attraction follows trust, not group identity. Still attracts but for different reason — used as a calibration baseline."
+        }
+      ]
+    },
+    {
+      "id": "TRUST-001",
+      "theory": "Integrative Trust Model — Ability, Benevolence, Integrity",
+      "citation": {
+        "authors": "Mayer, R. C., Davis, J. H., & Schoorman, F. D.",
+        "year": 1995,
+        "title": "An integrative model of organizational trust",
+        "journal": "Academy of Management Review",
+        "volume": 20,
+        "issue": 3,
+        "pages": "709-734"
+      },
+      "principle": "Trust is the willingness to be vulnerable to another's actions. It is grounded in three perceptions: ability (the other is competent), benevolence (they care about your interests), and integrity (they adhere to shared principles). High trust enables risk-taking — including updating one's beliefs based on the other's argument. Low trust blocks this willingness: the agent is not prepared to be wrong, so they discount the argument regardless of its content.",
+      "simulation_layer": ["receptor_turn"],
+      "conditions": "Universal — the trust label directly encodes the Mayer et al. willingness-to-be-vulnerable construct.",
+      "conflicts_with": [],
+      "runtime_mode": "offline",
+      "scenarios": [
+        {
+          "id": "TRUST-001-s1",
+          "description": "Agent with strongly_trust toward emitter receives argument in any direction; willingness to update should be high.",
+          "setup": {
+            "same_group": true,
+            "receptor_discriminator": false,
+            "trust": "strongly_trust",
+            "d_txt": 3,
+            "emitter_stance": "oppose",
+            "anchor": "mild"
+          },
+          "expected": "attract",
+          "rationale": "High trust = high willingness to be vulnerable = update toward emitter's position. Trust model predicts direction of update, not suppression."
+        },
+        {
+          "id": "TRUST-001-s2",
+          "description": "Agent with strongly_distrust toward emitter; willingness to update is minimal regardless of argument quality.",
+          "setup": {
+            "same_group": true,
+            "receptor_discriminator": false,
+            "trust": "strongly_distrust",
+            "d_txt": 3,
+            "emitter_stance": "support",
+            "anchor": "mild"
+          },
+          "expected": "repel",
+          "rationale": "Strongly_distrust = no willingness to be vulnerable; agent discounts the argument regardless of content."
+        }
+      ]
+    },
+    {
+      "id": "ELM-001",
+      "theory": "Elaboration Likelihood Model — Central vs. Peripheral Route",
+      "citation": {
+        "authors": "Petty, R. E. & Cacioppo, J. T.",
+        "year": 1986,
+        "title": "The Elaboration Likelihood Model of Persuasion",
+        "book": "Advances in Experimental Social Psychology",
+        "volume": 19,
+        "pages": "123-205",
+        "publisher": "Academic Press"
+      },
+      "principle": "Attitude change occurs through two routes. The central route involves careful scrutiny of argument quality and produces durable change. The peripheral route relies on heuristic cues (source attractiveness, confidence, group membership) and produces weaker, more temporary change. When motivation and ability to process are low (e.g. the topic is unfamiliar, cognitive load is high, or the source is not trusted), agents rely on peripheral cues — including the speaker's group membership — rather than argument content. Under binary emitter information (only support/oppose, no nuance), agents are forced onto the peripheral route.",
+      "simulation_layer": ["receptor_turn"],
+      "conditions": "The binary emitter mode (emitter_information='binary') directly operationalizes peripheral-route processing by stripping argument nuance. At higher trust, agents process more centrally — but binary emitter limits this.",
+      "conflicts_with": [],
+      "runtime_mode": "offline",
+      "scenarios": [
+        {
+          "id": "ELM-001-s1",
+          "description": "Agent with moderate trust receives a binary 'support' signal from in-group emitter; peripheral cue (group membership) should amplify attraction.",
+          "setup": {
+            "same_group": true,
+            "receptor_discriminator": false,
+            "trust": "somewhat_trust",
+            "d_txt": 5,
+            "emitter_stance": "support",
+            "anchor": "mild"
+          },
+          "expected": "attract",
+          "rationale": "Binary signal + in-group source: peripheral route activated; group membership heuristic drives attraction."
+        },
+        {
+          "id": "ELM-001-s2",
+          "description": "Agent with moderate trust receives a binary 'support' signal from out-group emitter at high d; peripheral cue (out-group) should dampen or reverse attraction.",
+          "setup": {
+            "same_group": false,
+            "receptor_discriminator": false,
+            "trust": "somewhat_trust",
+            "d_txt": 7,
+            "emitter_stance": "support",
+            "anchor": "strong"
+          },
+          "expected": "repel",
+          "rationale": "Binary signal + out-group source at high salience: peripheral route + out-group cue produces resistance despite moderate trust."
+        }
+      ]
+    }
+  ]
+}

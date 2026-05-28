@@ -1,0 +1,607 @@
+{
+  "version": "ideology-realistic-v2-60",
+  "description": "Fixed 60-item high-level ideological questionnaire derived from llm_issues_realistic_v2 concepts.",
+  "question_count": 60,
+  "questions": [
+    {
+      "question_id": "iq_001",
+      "question_text": "Public institutions should prioritize transparent explanations over fast but opaque decisions.",
+      "concept_cluster": "governance_transparency",
+      "source_issue_ids": [
+        "issue_2",
+        "issue_21",
+        "issue_56"
+      ]
+    },
+    {
+      "question_id": "iq_002",
+      "question_text": "Major public programs should publish standardized performance metrics that residents can compare across regions.",
+      "concept_cluster": "governance_transparency",
+      "source_issue_ids": [
+        "issue_11",
+        "issue_36",
+        "issue_145"
+      ]
+    },
+    {
+      "question_id": "iq_003",
+      "question_text": "Independent audits should be required before renewing large public-sector technology and procurement contracts.",
+      "concept_cluster": "governance_transparency",
+      "source_issue_ids": [
+        "issue_38",
+        "issue_61",
+        "issue_170"
+      ]
+    },
+    {
+      "question_id": "iq_004",
+      "question_text": "Government agencies should disclose algorithmic decision rules whenever benefits, eligibility, or enforcement are affected.",
+      "concept_cluster": "governance_transparency",
+      "source_issue_ids": [
+        "issue_54",
+        "issue_94",
+        "issue_187"
+      ]
+    },
+    {
+      "question_id": "iq_005",
+      "question_text": "Public officials should face stricter conflict-of-interest disclosure and recertification requirements.",
+      "concept_cluster": "governance_transparency",
+      "source_issue_ids": [
+        "issue_57",
+        "issue_128",
+        "issue_146"
+      ]
+    },
+    {
+      "question_id": "iq_006",
+      "question_text": "Election-related policy should emphasize verifiable transparency mechanisms rather than trust-by-assertion.",
+      "concept_cluster": "governance_transparency",
+      "source_issue_ids": [
+        "issue_7",
+        "issue_51",
+        "issue_181"
+      ]
+    },
+    {
+      "question_id": "iq_007",
+      "question_text": "Administrative appeals should be preserved even when they slow implementation timelines.",
+      "concept_cluster": "governance_transparency",
+      "source_issue_ids": [
+        "issue_20",
+        "issue_87",
+        "issue_192"
+      ]
+    },
+    {
+      "question_id": "iq_008",
+      "question_text": "High-impact regulatory decisions should include public, machine-readable justification records.",
+      "concept_cluster": "governance_transparency",
+      "source_issue_ids": [
+        "issue_22",
+        "issue_52",
+        "issue_178"
+      ]
+    },
+    {
+      "question_id": "iq_009",
+      "question_text": "Policy legitimacy depends on visible feedback loops showing how public input changed final decisions.",
+      "concept_cluster": "governance_transparency",
+      "source_issue_ids": [
+        "issue_30",
+        "issue_58",
+        "issue_198"
+      ]
+    },
+    {
+      "question_id": "iq_010",
+      "question_text": "Oversight institutions should be empowered to investigate misconduct with meaningful access to evidence.",
+      "concept_cluster": "governance_transparency",
+      "source_issue_ids": [
+        "issue_32",
+        "issue_130",
+        "issue_199"
+      ]
+    },
+    {
+      "question_id": "iq_011",
+      "question_text": "When trade-offs are unavoidable, policy should prioritize reducing persistent structural inequities.",
+      "concept_cluster": "equity_inclusion",
+      "source_issue_ids": [
+        "issue_6",
+        "issue_65",
+        "issue_143"
+      ]
+    },
+    {
+      "question_id": "iq_012",
+      "question_text": "Public services should be designed to reduce access gaps across language, disability, and income barriers.",
+      "concept_cluster": "equity_inclusion",
+      "source_issue_ids": [
+        "issue_59",
+        "issue_89",
+        "issue_186"
+      ]
+    },
+    {
+      "question_id": "iq_013",
+      "question_text": "Targeted support should focus first on communities facing historically cumulative disadvantage.",
+      "concept_cluster": "equity_inclusion",
+      "source_issue_ids": [
+        "issue_91",
+        "issue_99",
+        "issue_159"
+      ]
+    },
+    {
+      "question_id": "iq_014",
+      "question_text": "Educational systems should actively correct opportunity disparities rather than rely on neutral formal rules alone.",
+      "concept_cluster": "equity_inclusion",
+      "source_issue_ids": [
+        "issue_12",
+        "issue_23",
+        "issue_162"
+      ]
+    },
+    {
+      "question_id": "iq_015",
+      "question_text": "Labor and wage policy should prioritize protection of workers with weaker bargaining power.",
+      "concept_cluster": "equity_inclusion",
+      "source_issue_ids": [
+        "issue_73",
+        "issue_78",
+        "issue_164"
+      ]
+    },
+    {
+      "question_id": "iq_016",
+      "question_text": "Housing and transit policy should explicitly account for unequal displacement and commute burdens.",
+      "concept_cluster": "equity_inclusion",
+      "source_issue_ids": [
+        "issue_1",
+        "issue_95",
+        "issue_172"
+      ]
+    },
+    {
+      "question_id": "iq_017",
+      "question_text": "Health policy should prioritize preventing financial and geographic exclusion from essential care.",
+      "concept_cluster": "equity_inclusion",
+      "source_issue_ids": [
+        "issue_11",
+        "issue_71",
+        "issue_176"
+      ]
+    },
+    {
+      "question_id": "iq_018",
+      "question_text": "Public spending decisions should include distributional impact analysis across demographic and neighborhood groups.",
+      "concept_cluster": "equity_inclusion",
+      "source_issue_ids": [
+        "issue_100",
+        "issue_103",
+        "issue_197"
+      ]
+    },
+    {
+      "question_id": "iq_019",
+      "question_text": "Program eligibility design should avoid sharp benefit cliffs that penalize incremental economic progress.",
+      "concept_cluster": "equity_inclusion",
+      "source_issue_ids": [
+        "issue_165",
+        "issue_200",
+        "issue_74"
+      ]
+    },
+    {
+      "question_id": "iq_020",
+      "question_text": "Equity-oriented procurement and grant rules are justified when baseline market outcomes reproduce exclusion.",
+      "concept_cluster": "equity_inclusion",
+      "source_issue_ids": [
+        "issue_102",
+        "issue_104",
+        "issue_195"
+      ]
+    },
+    {
+      "question_id": "iq_021",
+      "question_text": "Irreversible policy actions should require stronger evidence thresholds than reversible pilot actions.",
+      "concept_cluster": "procedural_caution",
+      "source_issue_ids": [
+        "issue_4",
+        "issue_80",
+        "issue_193"
+      ]
+    },
+    {
+      "question_id": "iq_022",
+      "question_text": "Governments should prefer staged pilots before scaling interventions system-wide.",
+      "concept_cluster": "procedural_caution",
+      "source_issue_ids": [
+        "issue_29",
+        "issue_108",
+        "issue_199"
+      ]
+    },
+    {
+      "question_id": "iq_023",
+      "question_text": "Uncertainty should be explicitly disclosed in public decisions rather than hidden behind certainty language.",
+      "concept_cluster": "procedural_caution",
+      "source_issue_ids": [
+        "issue_26",
+        "issue_109",
+        "issue_196"
+      ]
+    },
+    {
+      "question_id": "iq_024",
+      "question_text": "Emergency powers should include automatic sunset and review mechanisms.",
+      "concept_cluster": "procedural_caution",
+      "source_issue_ids": [
+        "issue_107",
+        "issue_129",
+        "issue_174"
+      ]
+    },
+    {
+      "question_id": "iq_025",
+      "question_text": "Regulatory acceleration is acceptable only when safety and accountability checks remain auditable.",
+      "concept_cluster": "procedural_caution",
+      "source_issue_ids": [
+        "issue_110",
+        "issue_116",
+        "issue_179"
+      ]
+    },
+    {
+      "question_id": "iq_026",
+      "question_text": "High-stakes algorithmic or AI systems should undergo adversarial testing before deployment.",
+      "concept_cluster": "procedural_caution",
+      "source_issue_ids": [
+        "issue_42",
+        "issue_152",
+        "issue_187"
+      ]
+    },
+    {
+      "question_id": "iq_027",
+      "question_text": "Large fiscal and infrastructure commitments should be justified with lifecycle and downside-risk analysis.",
+      "concept_cluster": "procedural_caution",
+      "source_issue_ids": [
+        "issue_171",
+        "issue_194",
+        "issue_190"
+      ]
+    },
+    {
+      "question_id": "iq_028",
+      "question_text": "Policy should favor reversible, monitored adaptation over one-shot permanent redesigns.",
+      "concept_cluster": "procedural_caution",
+      "source_issue_ids": [
+        "issue_18",
+        "issue_39",
+        "issue_175"
+      ]
+    },
+    {
+      "question_id": "iq_029",
+      "question_text": "When evidence quality is weak, governments should default to cautious implementation with periodic review.",
+      "concept_cluster": "procedural_caution",
+      "source_issue_ids": [
+        "issue_24",
+        "issue_67",
+        "issue_132"
+      ]
+    },
+    {
+      "question_id": "iq_030",
+      "question_text": "Institutional learning from failures should be mandatory for major programs and incidents.",
+      "concept_cluster": "procedural_caution",
+      "source_issue_ids": [
+        "issue_14",
+        "issue_139",
+        "issue_196"
+      ]
+    },
+    {
+      "question_id": "iq_031",
+      "question_text": "Complex social problems generally require strong public coordination rather than fragmented voluntary action.",
+      "concept_cluster": "state_capacity",
+      "source_issue_ids": [
+        "issue_9",
+        "issue_70",
+        "issue_173"
+      ]
+    },
+    {
+      "question_id": "iq_032",
+      "question_text": "Government should maintain strategic industrial and infrastructure capabilities for long-run resilience.",
+      "concept_cluster": "state_capacity",
+      "source_issue_ids": [
+        "issue_41",
+        "issue_166",
+        "issue_190"
+      ]
+    },
+    {
+      "question_id": "iq_033",
+      "question_text": "Public institutions should play a central role in setting standards for critical digital and physical systems.",
+      "concept_cluster": "state_capacity",
+      "source_issue_ids": [
+        "issue_45",
+        "issue_149",
+        "issue_179"
+      ]
+    },
+    {
+      "question_id": "iq_034",
+      "question_text": "Essential service reliability should be treated as a core public obligation, even when market solutions exist.",
+      "concept_cluster": "state_capacity",
+      "source_issue_ids": [
+        "issue_90",
+        "issue_154",
+        "issue_198"
+      ]
+    },
+    {
+      "question_id": "iq_035",
+      "question_text": "State capacity should include proactive planning for low-frequency but high-impact crises.",
+      "concept_cluster": "state_capacity",
+      "source_issue_ids": [
+        "issue_9",
+        "issue_35",
+        "issue_171"
+      ]
+    },
+    {
+      "question_id": "iq_036",
+      "question_text": "Public agencies should coordinate cross-jurisdiction policy to reduce inconsistent implementation outcomes.",
+      "concept_cluster": "state_capacity",
+      "source_issue_ids": [
+        "issue_50",
+        "issue_121",
+        "issue_197"
+      ]
+    },
+    {
+      "question_id": "iq_037",
+      "question_text": "Administrative simplification and centralized standards can improve fairness when local discretion creates inequality.",
+      "concept_cluster": "state_capacity",
+      "source_issue_ids": [
+        "issue_93",
+        "issue_147",
+        "issue_188"
+      ]
+    },
+    {
+      "question_id": "iq_038",
+      "question_text": "Governments should invest in public data infrastructure to improve policy responsiveness and accountability.",
+      "concept_cluster": "state_capacity",
+      "source_issue_ids": [
+        "issue_46",
+        "issue_55",
+        "issue_182"
+      ]
+    },
+    {
+      "question_id": "iq_039",
+      "question_text": "State intervention is justified to correct persistent coordination failures in housing, health, and labor systems.",
+      "concept_cluster": "state_capacity",
+      "source_issue_ids": [
+        "issue_16",
+        "issue_63",
+        "issue_79"
+      ]
+    },
+    {
+      "question_id": "iq_040",
+      "question_text": "Public capacity building should be prioritized over short-term outsourcing when institutional memory is critical.",
+      "concept_cluster": "state_capacity",
+      "source_issue_ids": [
+        "issue_60",
+        "issue_127",
+        "issue_177"
+      ]
+    },
+    {
+      "question_id": "iq_041",
+      "question_text": "Individual rights protections should constrain policy even when collective efficiency gains are possible.",
+      "concept_cluster": "rights_liberties",
+      "source_issue_ids": [
+        "issue_115",
+        "issue_119",
+        "issue_131"
+      ]
+    },
+    {
+      "question_id": "iq_042",
+      "question_text": "Government access to personal location or biometric data should require strict legal safeguards.",
+      "concept_cluster": "rights_liberties",
+      "source_issue_ids": [
+        "issue_44",
+        "issue_117",
+        "issue_184"
+      ]
+    },
+    {
+      "question_id": "iq_043",
+      "question_text": "Freedom of expression should remain broad unless speech directly and credibly risks imminent harm.",
+      "concept_cluster": "rights_liberties",
+      "source_issue_ids": [
+        "issue_112",
+        "issue_125",
+        "issue_161"
+      ]
+    },
+    {
+      "question_id": "iq_044",
+      "question_text": "Protest and political participation rights should be limited only under narrowly defined emergency conditions.",
+      "concept_cluster": "rights_liberties",
+      "source_issue_ids": [
+        "issue_123",
+        "issue_157",
+        "issue_196"
+      ]
+    },
+    {
+      "question_id": "iq_045",
+      "question_text": "Administrative convenience is not sufficient justification for reducing due-process protections.",
+      "concept_cluster": "rights_liberties",
+      "source_issue_ids": [
+        "issue_87",
+        "issue_130",
+        "issue_192"
+      ]
+    },
+    {
+      "question_id": "iq_046",
+      "question_text": "Digital identity and age-verification systems should minimize retained personal data by design.",
+      "concept_cluster": "rights_liberties",
+      "source_issue_ids": [
+        "issue_184",
+        "issue_191",
+        "issue_172"
+      ]
+    },
+    {
+      "question_id": "iq_047",
+      "question_text": "Policy should preserve equal civic participation rights across geography and language groups.",
+      "concept_cluster": "rights_liberties",
+      "source_issue_ids": [
+        "issue_58",
+        "issue_66",
+        "issue_180"
+      ]
+    },
+    {
+      "question_id": "iq_048",
+      "question_text": "Public-order enforcement should avoid broad surveillance or blanket restrictions on lawful activity.",
+      "concept_cluster": "rights_liberties",
+      "source_issue_ids": [
+        "issue_113",
+        "issue_123",
+        "issue_129"
+      ]
+    },
+    {
+      "question_id": "iq_049",
+      "question_text": "Institutional neutrality rules should protect viewpoint diversity in publicly funded forums.",
+      "concept_cluster": "rights_liberties",
+      "source_issue_ids": [
+        "issue_118",
+        "issue_126",
+        "issue_189"
+      ]
+    },
+    {
+      "question_id": "iq_050",
+      "question_text": "Civil liberties review should be embedded in the design of security and emergency-response policy.",
+      "concept_cluster": "rights_liberties",
+      "source_issue_ids": [
+        "issue_151",
+        "issue_174",
+        "issue_195"
+      ]
+    },
+    {
+      "question_id": "iq_051",
+      "question_text": "Public policy should prioritize long-term resilience even when immediate political rewards are limited.",
+      "concept_cluster": "sustainability_resilience",
+      "source_issue_ids": [
+        "issue_4",
+        "issue_33",
+        "issue_171"
+      ]
+    },
+    {
+      "question_id": "iq_052",
+      "question_text": "Climate adaptation and risk-reduction investments should be treated as essential infrastructure, not optional add-ons.",
+      "concept_cluster": "sustainability_resilience",
+      "source_issue_ids": [
+        "issue_16",
+        "issue_35",
+        "issue_176"
+      ]
+    },
+    {
+      "question_id": "iq_053",
+      "question_text": "Environmental and health externalities should be priced or regulated rather than shifted to vulnerable communities.",
+      "concept_cluster": "sustainability_resilience",
+      "source_issue_ids": [
+        "issue_95",
+        "issue_120",
+        "issue_156"
+      ]
+    },
+    {
+      "question_id": "iq_054",
+      "question_text": "Urban planning should integrate heat, flood, and air-quality protections into core development decisions.",
+      "concept_cluster": "sustainability_resilience",
+      "source_issue_ids": [
+        "issue_132",
+        "issue_153",
+        "issue_198"
+      ]
+    },
+    {
+      "question_id": "iq_055",
+      "question_text": "Resource policy should favor conservation and reliability safeguards under scarcity conditions.",
+      "concept_cluster": "sustainability_resilience",
+      "source_issue_ids": [
+        "issue_15",
+        "issue_94",
+        "issue_177"
+      ]
+    },
+    {
+      "question_id": "iq_056",
+      "question_text": "Disaster recovery funding should require resilience upgrades to reduce repeated losses.",
+      "concept_cluster": "sustainability_resilience",
+      "source_issue_ids": [
+        "issue_39",
+        "issue_92",
+        "issue_174"
+      ]
+    },
+    {
+      "question_id": "iq_057",
+      "question_text": "Infrastructure planning should prioritize maintenance and system durability before capacity expansion.",
+      "concept_cluster": "sustainability_resilience",
+      "source_issue_ids": [
+        "issue_170",
+        "issue_190",
+        "issue_200"
+      ]
+    },
+    {
+      "question_id": "iq_058",
+      "question_text": "Public institutions should use forward-looking risk models rather than only historical averages in planning.",
+      "concept_cluster": "sustainability_resilience",
+      "source_issue_ids": [
+        "issue_128",
+        "issue_175",
+        "issue_197"
+      ]
+    },
+    {
+      "question_id": "iq_059",
+      "question_text": "Transport and land-use strategy should explicitly reduce cumulative environmental burdens in dense corridors.",
+      "concept_cluster": "sustainability_resilience",
+      "source_issue_ids": [
+        "issue_10",
+        "issue_134",
+        "issue_172"
+      ]
+    },
+    {
+      "question_id": "iq_060",
+      "question_text": "Government should sustain preparedness capacity for compound crises across climate, health, and infrastructure systems.",
+      "concept_cluster": "sustainability_resilience",
+      "source_issue_ids": [
+        "issue_64",
+        "issue_171",
+        "issue_196"
+      ]
+    }
+  ]
+}

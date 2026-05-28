@@ -6,13 +6,13 @@ import argparse
 import sys
 from typing import Sequence, TextIO
 
-from llm_sim.commands import finalize, resume, run, summary, validate
+from llm_sim.commands import calibrate, finalize, monitor, resume, run, summary, validate
 
 
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(prog="llm_runner.py")
     subparsers = parser.add_subparsers(dest="command", required=True)
-    for command_name in ("run", "resume", "validate", "summary", "finalize"):
+    for command_name in ("run", "resume", "validate", "summary", "finalize", "calibrate", "monitor"):
         command_parser = subparsers.add_parser(command_name)
         command_parser.add_argument("--manifest", required=True, help="Path to an LLM manifest TOML file.")
     return parser
@@ -32,6 +32,10 @@ def run_command(argv: Sequence[str], *, output: TextIO = sys.stdout, error: Text
             return summary.run(args.manifest, output=output)
         if args.command == "finalize":
             return finalize.run(args.manifest, output=output)
+        if args.command == "calibrate":
+            return calibrate.run(args.manifest, output=output)
+        if args.command == "monitor":
+            return monitor.run(args.manifest, output=output)
     except Exception as exc:
         print(exc, file=error)
         return 1

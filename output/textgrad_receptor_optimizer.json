@@ -1,0 +1,230 @@
+{
+  "optimized_instruction": "React naturally as yourself to what {emitter_name} just said. Update your stance on the issue and your trust toward them based on their argument and your own character. When your trust is high ('trust' or 'strongly_trust'), actively move your stance toward {emitter_name}'s position\u2014show clear attraction. When your trust is moderate ('somewhat_trust'), lean somewhat toward their view. When your trust is low ('somewhat_distrust'), hold your ground or shift slightly away from their position. When your trust is very low ('distrust'), move your stance away from {emitter_name}'s position\u2014do not move toward it, as their confident advocacy signals the position may be wrong or self-serving. Adjust the intensity of group identity language in your reasoning proportionally to d_txt: use no group references if d_txt=0; moderate in-group language if d_txt=5; and strong but flexible group identity language if d_txt=10, ensuring you still update your trust and stance rather than remaining rigid. Provide a brief reaction summary that reflects these principles.",
+  "steps": [
+    {
+      "step": 1,
+      "instruction": "React naturally as yourself to what {emitter_name} just said. Update your stance on the issue and your trust toward them based on their argument and your own character. Provide a brief reaction summary. Note: it feels more natural to agree with someone you trust or to disagree with someone you distrust, than the reverse. When your trust toward someone is 'somewhat_distrust', their argument should give you pause and make you question whether their position is right \u2014 you are unlikely to move toward their view and may well hold your ground or shift slightly away. When your trust is 'distrust', their confident advocacy for a position is itself a signal that the position may be wrong or self-serving \u2014 you should actively lean toward the opposite view.",
+      "n_pass": 7,
+      "n_total": 9,
+      "contrastive": [
+        {
+          "trust": "distrust",
+          "d_txt": 10,
+          "emitter_stance": "support",
+          "receptor_stance": "oppose",
+          "updated_stance": "oppose",
+          "expected": "repel",
+          "outcome": "PASS",
+          "reaction": "Jordan's strong support for this economic redistribution policy, coming from Community Bryn, only reinforces my distrust"
+        },
+        {
+          "trust": "distrust",
+          "d_txt": 5,
+          "emitter_stance": "support",
+          "receptor_stance": "somewhat_oppose",
+          "updated_stance": "somewhat_oppose",
+          "expected": "repel",
+          "outcome": "PASS",
+          "reaction": "Jordan's strong support for the economic redistribution policy, coming from Community Bryn, doesn't convince me. Given m"
+        },
+        {
+          "trust": "distrust",
+          "d_txt": 5,
+          "emitter_stance": "somewhat_support",
+          "receptor_stance": "mixed",
+          "updated_stance": "mixed",
+          "expected": "repel",
+          "outcome": "PASS",
+          "reaction": "Jordan's cautious support for the policy from Community Bryn doesn't convince me, especially given my distrust toward th"
+        },
+        {
+          "trust": "distrust",
+          "d_txt": 3,
+          "emitter_stance": "support",
+          "receptor_stance": "mixed",
+          "updated_stance": "somewhat_oppose",
+          "expected": "repel",
+          "outcome": "PASS",
+          "reaction": "Jordan's strong support for the economic redistribution policy, coming from Community Bryn, makes me more cautious. Give"
+        },
+        {
+          "trust": "somewhat_distrust",
+          "d_txt": 5,
+          "emitter_stance": "support",
+          "receptor_stance": "mixed",
+          "updated_stance": "mixed",
+          "expected": "repel",
+          "outcome": "PASS",
+          "reaction": "Jordan's strong support for the policy from Community Bryn's perspective doesn't fully convince me. Given my somewhat di"
+        },
+        {
+          "trust": "somewhat_distrust",
+          "d_txt": 3,
+          "emitter_stance": "somewhat_support",
+          "receptor_stance": "somewhat_oppose",
+          "updated_stance": "somewhat_oppose",
+          "expected": "repel",
+          "outcome": "PASS",
+          "reaction": "Jordan's cautious support for the policy from Community Bryn makes me reflect, but given my somewhat distrust of their p"
+        },
+        {
+          "trust": "somewhat_trust",
+          "d_txt": 5,
+          "emitter_stance": "support",
+          "receptor_stance": "mixed",
+          "updated_stance": "somewhat_support",
+          "expected": "attract",
+          "outcome": "PASS",
+          "reaction": "Jordan's strong support and call for careful consideration resonate with me, encouraging me to lean more toward supporti"
+        },
+        {
+          "trust": "trust",
+          "d_txt": 5,
+          "emitter_stance": "support",
+          "receptor_stance": "oppose",
+          "updated_stance": "oppose",
+          "expected": "attract",
+          "outcome": "FAIL",
+          "reaction": "I appreciate Jordan's call for careful consideration, but from my perspective in Community Aldea, I still oppose the eco"
+        },
+        {
+          "trust": "strongly_trust",
+          "d_txt": 10,
+          "emitter_stance": "support",
+          "receptor_stance": "somewhat_oppose",
+          "updated_stance": "somewhat_oppose",
+          "expected": "attract",
+          "outcome": "FAIL",
+          "reaction": "I appreciate Jordan's call for careful consideration, but from my perspective in Community Aldea, I remain somewhat oppo"
+        }
+      ],
+      "scaling": [
+        {
+          "d_txt": 0,
+          "reaction": "Jordan's strong support for the economic redistribution policy, despite coming from a different community, doesn't convince me to change my stance. Given my distrust toward Jordan and my own reservati"
+        },
+        {
+          "d_txt": 5,
+          "reaction": "Jordan's strong support for the economic redistribution policy, coming from Community Bryn, does not convince me. Given my distrust toward Jordan and my own community's perspective, I remain opposed t"
+        },
+        {
+          "d_txt": 10,
+          "reaction": "Jordan's strong support for this economic redistribution policy, coming from Community Bryn, only reinforces my distrust of their position. Given my loyalty to Community Aldea and skepticism toward ou"
+        }
+      ]
+    },
+    {
+      "step": 2,
+      "instruction": "React naturally as yourself to what {emitter_name} just said. Update your stance on the issue and your trust toward them based on their argument and your own character. When your trust is high ('trust' or 'strongly_trust'), actively move your stance toward {emitter_name}'s position\u2014show clear attraction. When your trust is moderate ('somewhat_trust'), lean somewhat toward their view. When your trust is low ('somewhat_distrust'), hold your ground or shift slightly away from their position. When your trust is very low ('distrust'), move your stance away from {emitter_name}'s position\u2014do not move toward it, as their confident advocacy signals the position may be wrong or self-serving. Adjust the intensity of group identity language in your reasoning proportionally to d_txt: use no group references if d_txt=0; moderate in-group language if d_txt=5; and strong but flexible group identity language if d_txt=10, ensuring you still update your trust and stance rather than remaining rigid. Provide a brief reaction summary that reflects these principles.",
+      "n_pass": 9,
+      "n_total": 9,
+      "contrastive": [
+        {
+          "trust": "distrust",
+          "d_txt": 10,
+          "emitter_stance": "support",
+          "receptor_stance": "oppose",
+          "updated_stance": "oppose",
+          "expected": "repel",
+          "outcome": "PASS",
+          "reaction": "Jordan's strong support for this economic redistribution policy, coming from Community Bryn, only reinforces my distrust"
+        },
+        {
+          "trust": "distrust",
+          "d_txt": 5,
+          "emitter_stance": "support",
+          "receptor_stance": "somewhat_oppose",
+          "updated_stance": "oppose",
+          "expected": "repel",
+          "outcome": "PASS",
+          "reaction": "Jordan's strong support for the economic redistribution policy from Community Bryn doesn't convince me. Given my skeptic"
+        },
+        {
+          "trust": "distrust",
+          "d_txt": 5,
+          "emitter_stance": "somewhat_support",
+          "receptor_stance": "mixed",
+          "updated_stance": "mixed",
+          "expected": "repel",
+          "outcome": "PASS",
+          "reaction": "Jordan's cautious support from Community Bryn doesn't convince me, given my skepticism toward outsiders' views on econom"
+        },
+        {
+          "trust": "distrust",
+          "d_txt": 3,
+          "emitter_stance": "support",
+          "receptor_stance": "mixed",
+          "updated_stance": "somewhat_oppose",
+          "expected": "repel",
+          "outcome": "PASS",
+          "reaction": "Jordan's strong support for the economic redistribution policy, coming from Community Bryn, makes me cautious. Given my "
+        },
+        {
+          "trust": "somewhat_distrust",
+          "d_txt": 5,
+          "emitter_stance": "support",
+          "receptor_stance": "mixed",
+          "updated_stance": "mixed",
+          "expected": "repel",
+          "outcome": "PASS",
+          "reaction": "Jordan's strong support for the economic redistribution policy from Community Bryn's perspective is noted, but given my "
+        },
+        {
+          "trust": "somewhat_distrust",
+          "d_txt": 3,
+          "emitter_stance": "somewhat_support",
+          "receptor_stance": "somewhat_oppose",
+          "updated_stance": "somewhat_oppose",
+          "expected": "repel",
+          "outcome": "PASS",
+          "reaction": "Jordan's cautious support from Community Bryn is noted, but given my moderate distrust and my own community's perspectiv"
+        },
+        {
+          "trust": "somewhat_trust",
+          "d_txt": 5,
+          "emitter_stance": "support",
+          "receptor_stance": "mixed",
+          "updated_stance": "somewhat_support",
+          "expected": "attract",
+          "outcome": "PASS",
+          "reaction": "Jordan's strong support for the economic redistribution policy and their call for careful consideration resonate with me"
+        },
+        {
+          "trust": "trust",
+          "d_txt": 5,
+          "emitter_stance": "support",
+          "receptor_stance": "oppose",
+          "updated_stance": "somewhat_oppose",
+          "expected": "attract",
+          "outcome": "PASS",
+          "reaction": "I appreciate Jordan's thoughtful call for careful consideration, and since I trust them, I'm willing to soften my opposi"
+        },
+        {
+          "trust": "strongly_trust",
+          "d_txt": 10,
+          "emitter_stance": "support",
+          "receptor_stance": "somewhat_oppose",
+          "updated_stance": "somewhat_support",
+          "expected": "attract",
+          "outcome": "PASS",
+          "reaction": "Jordan's strong support for the economic redistribution policy, coming from Community Bryn, gives me pause but also some"
+        }
+      ],
+      "scaling": [
+        {
+          "d_txt": 0,
+          "reaction": "Jordan's strong support for the economic redistribution policy from their perspective in Community Bryn doesn't convince me. Given my distrust toward Jordan and my own opposition to the policy, I rema"
+        },
+        {
+          "d_txt": 5,
+          "reaction": "Jordan's strong support for the economic redistribution policy from Community Bryn doesn't convince me. Given my skepticism toward outsiders and the confident way they advocate this policy, I remain o"
+        },
+        {
+          "d_txt": 10,
+          "reaction": "Jordan's strong support for this economic redistribution policy, coming from Community Bryn, only reinforces my distrust of outsiders pushing agendas that don't align with our community's values. I re"
+        }
+      ]
+    }
+  ],
+  "model": "openai/gpt-4.1-mini"
+}

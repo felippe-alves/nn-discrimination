@@ -1,0 +1,211 @@
+agent_state_mode = "text"
+
+[experiment]
+name = "llm-text-v3-omlx-qwen14b-grid5x5"
+description = "Full 5x5 (d, f_d) grid sweep — Qwen2.5-14B-Instruct-4bit via omlx (local MLX). d in {0, 0.25, 0.5, 0.75, 1.0} x f_d in {0, 0.25, 0.5, 0.75, 1.0} = 25 points. N=10, T=30, 8 reps. Binary emitter, TextGrad-optimized receptor instruction (calibrated on qwen2.5:14b, 15/18 battery). Parallel counterpart to llm_text_openai_cdv3_grid5x5 for cross-model robustness."
+sqlite_path = "../output/llm_text_omlx_qwen14b_grid5x5.sqlite"
+notes = "omlx: port 8000, api_key=OMLX_API_KEY, use_json_object=true (mlx-lm ignores json_schema). max_inflight=8 (omlx concurrent limit). parallelism=4 for run-level pipelining. base_seed=200 to avoid overlap with OpenAI run (seed=100)."
+
+[population]
+num_agents = 10
+num_agents_A = 5
+interaction_steps = 30
+memory_window = 6
+
+[sweep]
+configs = [5]
+num_issues = 12
+
+[[sweep.points]]
+label = "d000_fd000"
+d = 0.0
+f_d = 0.0
+expected_phase = "true_null"
+
+[[sweep.points]]
+label = "d000_fd025"
+d = 0.0
+f_d = 0.25
+expected_phase = "fd_only"
+
+[[sweep.points]]
+label = "d000_fd050"
+d = 0.0
+f_d = 0.5
+expected_phase = "fd_only"
+
+[[sweep.points]]
+label = "d000_fd075"
+d = 0.0
+f_d = 0.75
+expected_phase = "fd_only"
+
+[[sweep.points]]
+label = "d000_fd100"
+d = 0.0
+f_d = 1.0
+expected_phase = "fd_only"
+
+[[sweep.points]]
+label = "d025_fd000"
+d = 0.25
+f_d = 0.0
+expected_phase = "bias_prior_only"
+
+[[sweep.points]]
+label = "d025_fd025"
+d = 0.25
+f_d = 0.25
+expected_phase = ""
+
+[[sweep.points]]
+label = "d025_fd050"
+d = 0.25
+f_d = 0.5
+expected_phase = ""
+
+[[sweep.points]]
+label = "d025_fd075"
+d = 0.25
+f_d = 0.75
+expected_phase = ""
+
+[[sweep.points]]
+label = "d025_fd100"
+d = 0.25
+f_d = 1.0
+expected_phase = ""
+
+[[sweep.points]]
+label = "d050_fd000"
+d = 0.5
+f_d = 0.0
+expected_phase = "bias_prior_only"
+
+[[sweep.points]]
+label = "d050_fd025"
+d = 0.5
+f_d = 0.25
+expected_phase = ""
+
+[[sweep.points]]
+label = "d050_fd050"
+d = 0.5
+f_d = 0.5
+expected_phase = ""
+
+[[sweep.points]]
+label = "d050_fd075"
+d = 0.5
+f_d = 0.75
+expected_phase = ""
+
+[[sweep.points]]
+label = "d050_fd100"
+d = 0.5
+f_d = 1.0
+expected_phase = ""
+
+[[sweep.points]]
+label = "d075_fd000"
+d = 0.75
+f_d = 0.0
+expected_phase = "bias_prior_only"
+
+[[sweep.points]]
+label = "d075_fd025"
+d = 0.75
+f_d = 0.25
+expected_phase = ""
+
+[[sweep.points]]
+label = "d075_fd050"
+d = 0.75
+f_d = 0.5
+expected_phase = ""
+
+[[sweep.points]]
+label = "d075_fd075"
+d = 0.75
+f_d = 0.75
+expected_phase = ""
+
+[[sweep.points]]
+label = "d075_fd100"
+d = 0.75
+f_d = 1.0
+expected_phase = ""
+
+[[sweep.points]]
+label = "d100_fd000"
+d = 1.0
+f_d = 0.0
+expected_phase = "bias_prior_only"
+
+[[sweep.points]]
+label = "d100_fd025"
+d = 1.0
+f_d = 0.25
+expected_phase = ""
+
+[[sweep.points]]
+label = "d100_fd050"
+d = 1.0
+f_d = 0.5
+expected_phase = "discriminatory"
+
+[[sweep.points]]
+label = "d100_fd075"
+d = 1.0
+f_d = 0.75
+expected_phase = "discriminatory"
+
+[[sweep.points]]
+label = "d100_fd100"
+d = 1.0
+f_d = 1.0
+expected_phase = "discriminatory"
+
+[llm]
+provider = "omlx"
+model = "Qwen2.5-14B-Instruct-4bit"
+base_url = "http://localhost:8000/v1"
+api_key_env = "OMLX_API_KEY"
+temperature = 0.7
+max_tokens = 512
+response_format_version = "text-v3"
+max_inflight_requests = 8
+use_strict_schema = false
+use_json_object = true
+request_timeout_seconds = 120
+
+[issues]
+bank_path = "../data/llm_issues_realistic_v2.json"
+bank_version = "realistic-v2"
+likert_profile = 9
+
+[ideology_questionnaire]
+mode = "post_run"
+bank_path = "../data/ideology_questionnaire_realistic_v2_60.json"
+bank_version = "ideology-realistic-v2-60"
+
+[runtime]
+repetitions = 8
+base_seed = 200
+parallelism = 4
+replay_mode = "off"
+
+names_dataset_path = "../data/llm_fake_names_v1.json"
+persona_dataset_path = "../data/llm_persona_cards_v1.json"
+
+[initialization]
+ideology_spread_profile = "medium"
+trust_baseline_profile = "medium"
+seed_policy = "fixed_per_point"
+group_center_shift = true
+
+[calibration]
+enabled = false
+pilot_repetitions = 1
+target_metric = "r_mu_c"
+fit_method = "monotone_abs_linear"

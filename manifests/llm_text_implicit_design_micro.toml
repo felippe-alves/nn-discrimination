@@ -1,0 +1,75 @@
+agent_state_mode = "text"
+
+[experiment]
+name = "llm-text-v3-implicit-design-micro"
+description = "Micro probe of implicit persona prior design (text-v3): 3 d-axis points, 2 reps. Fast verdict on whether r_mu_c gradient exists without explicit trust-shift rules."
+sqlite_path = "../output/llm_text_implicit_design_micro.sqlite"
+notes = "Stripped-down version of implicit-design-probe. N=10, T=20, 2 reps. Enough to check r_mu_c monotonicity with d."
+
+[population]
+num_agents = 10
+num_agents_A = 5
+interaction_steps = 20
+memory_window = 6
+
+[sweep]
+configs = [5]
+num_issues = 12
+
+[[sweep.points]]
+label = "p1_d_000_fd_050"
+d = 0.0
+f_d = 0.5
+expected_phase = "neutral"
+
+[[sweep.points]]
+label = "p3_d_050_fd_050"
+d = 0.5
+f_d = 0.5
+expected_phase = ""
+
+[[sweep.points]]
+label = "p4_d_150_fd_050"
+d = 1.5
+f_d = 0.5
+expected_phase = "discriminatory"
+
+[llm]
+provider = "openai_compat"
+model = "gpt-4.1-mini"
+temperature = 0.0
+max_tokens = 512
+response_format_version = "text-v3"
+max_inflight_requests = 10
+use_strict_schema = false
+
+[issues]
+bank_path = "../data/llm_issues_realistic_v2.json"
+bank_version = "realistic-v2"
+likert_profile = 9
+
+[ideology_questionnaire]
+mode = "post_run"
+bank_path = "../data/ideology_questionnaire_realistic_v2_60.json"
+bank_version = "ideology-realistic-v2-60"
+
+[runtime]
+repetitions = 2
+base_seed = 42
+parallelism = 6
+replay_mode = "off"
+
+names_dataset_path = "../data/llm_fake_names_v1.json"
+persona_dataset_path = "../data/llm_persona_cards_v1.json"
+
+[initialization]
+ideology_spread_profile = "medium"
+trust_baseline_profile = "medium"
+seed_policy = "fixed_per_point"
+group_center_shift = false
+
+[calibration]
+enabled = false
+pilot_repetitions = 1
+target_metric = "r_mu_c"
+fit_method = "monotone_abs_linear"

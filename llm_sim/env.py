@@ -7,7 +7,22 @@ loader supports the simple KEY=VALUE shape needed for provider credentials.
 from __future__ import annotations
 
 import os
+import re
 from pathlib import Path
+
+_ESCAPE_RE = re.compile(r"\\(.)")
+_ESCAPE_MAP: dict[str, str] = {
+    "\\": "\\",
+    "n": "\n",
+    "t": "\t",
+    "r": "\r",
+    '"': '"',
+    "'": "'",
+    "a": "\a",
+    "b": "\b",
+    "f": "\f",
+    "v": "\v",
+}
 
 
 def load_dotenv(path: str | Path | None = None, *, override: bool = False) -> Path | None:
@@ -65,7 +80,7 @@ def _strip_value(value: str) -> str:
     if len(value) >= 2 and value[0] == value[-1] and value[0] in {"'", '"'}:
         value = value[1:-1]
         if value:
-            value = value.encode("utf-8").decode("unicode_escape")
+            value = _ESCAPE_RE.sub(lambda m: _ESCAPE_MAP.get(m.group(1), m.group(0)), value)
         return value
     if " #" in value:
         value = value.split(" #", 1)[0].rstrip()

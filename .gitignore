@@ -1,3 +1,21 @@
 .env
 .env.*
 !.env.example
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+
+# SQLite WAL/SHM temp files
+*.sqlite-shm
+*.sqlite-wal
+
+# OS
+.DS_Store
+
+# Claude Code runtime
+.claude/scheduled_tasks.lock
+
+# Run logs (kept in output/ directly, not in logs/)
+logs/

@@ -1,69 +1,72 @@
 agent_state_mode = "text"
 
 [experiment]
-name = "llm-text-example"
-description = "Small deterministic fake-backed text-native LLM run."
+name = "llm-text-v2-example"
+description = "Text-first questionnaire-driven simulator v2 example"
 sqlite_path = "../output/llm_text_example.sqlite"
-notes = "One reduced point for local validation without live credentials."
+notes = "No latent state, no projection"
 
 [population]
-num_agents = 4
-num_agents_A = 2
-interaction_steps = 1
-memory_window = 3
+num_agents = 6
+num_agents_A = 3
+interaction_steps = 4
+memory_window = 6
 
 [sweep]
 configs = [5]
-num_issues = 6
+num_issues = 4
 
-[sweep.intensity_discrimination]
-start = 0.6
-stop = 0.6
-count = 1
+[[sweep.points]]
+label = "anchor_low"
+d = -0.5
+f_d = 0.25
+expected_phase = "I"
 
-[sweep.f_d]
-start = 0.5
-stop = 0.5
-count = 1
+[[sweep.points]]
+label = "anchor_mid"
+d = 0.0
+f_d = 0.5
+expected_phase = "II"
+
+[[sweep.points]]
+label = "anchor_high"
+d = 0.5
+f_d = 0.75
+expected_phase = "III"
 
 [llm]
 provider = "fake"
-model = "fake-text-model-v1"
+model = "fake-v2"
 temperature = 0.0
 max_tokens = 512
-response_format_version = "text-v1"
-retry_policy = { attempts = 1, backoff_seconds = 0 }
+response_format_version = "text-v2"
 
 [issues]
-bank_path = "../data/llm_issues_v1.json"
-bank_version = "v1"
+bank_path = "../data/llm_issues_balanced_v1.json"
+bank_version = "balanced-v1"
+likert_profile = 7
 
-[issues.stance_scale]
-strongly_disagree = -1.0
-disagree = -0.5
-neutral = 0.0
-agree = 0.5
-strongly_agree = 1.0
+[ideology_questionnaire]
+mode = "post_run"
+bank_path = "../data/ideology_questionnaire_realistic_v1_60.json"
+bank_version = "ideology-realistic-v1-60"
 
 [runtime]
 repetitions = 1
-base_seed = 20260425
-parallelism = 1
-chunk_size = 1
+base_seed = 42
+parallelism = 6
 replay_mode = "off"
-fatal_threshold = 0
 
-[text_persona]
-provider = "fake"
-model = "fake-persona-v1"
-profile_version = "v1"
-generation_mode = "fake"
-replay_path = ""
+names_dataset_path = "../data/llm_fake_names_v1.json"
+persona_dataset_path = "../data/llm_persona_cards_v1.json"
 
-[projection]
-method = "rubric"
-version = "v1"
-provider = "fake"
-model = "fake-projection-v1"
-replay_mode = "off"
-replay_path = ""
+[initialization]
+ideology_spread_profile = "medium"
+trust_baseline_profile = "medium"
+seed_policy = "fixed_per_run"
+
+[calibration]
+enabled = false
+pilot_repetitions = 1
+target_metric = "r_mu_c"
+fit_method = "monotone_abs_linear"

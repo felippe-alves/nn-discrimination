@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import threading
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Any, Literal
@@ -12,6 +13,18 @@ from .providers.base import JSONProvider, ProviderError, validate_json_object
 
 
 ReplayMode = Literal["off", "record", "replay"]
+
+# Per-path write locks so concurrent threads recording to the same file don't interleave.
+_path_locks: dict[str, threading.Lock] = {}
+_path_locks_meta: threading.Lock = threading.Lock()
+
+
+def _get_path_lock(path: Path) -> threading.Lock:
+    key = str(path.resolve())
+    with _path_locks_meta:
+        if key not in _path_locks:
+            _path_locks[key] = threading.Lock()
+        return _path_locks[key]
 
 
 @dataclass(frozen=True)
@@ -63,6 +76,7 @@ class ReplayStore:
         model: str,
         seed: int,
         metadata: dict[str, Any],
+        system_prompt: str | None = None,
     ) -> ReplayKey:
         role = str(metadata.get("turn") or metadata.get("agent_role") or "unknown")
         context = _stable_json(
@@ -72,8 +86,9 @@ class ReplayStore:
                 if key not in {"provider", "model", "fixture_key"}
             }
         )
+        combined_prompt = prompt if system_prompt is None else f"[SYS]{system_prompt}\n[USR]{prompt}"
         return ReplayKey(
-            prompt_hash=hash_text(prompt),
+            prompt_hash=hash_text(combined_prompt),
             provider=provider,
             model=model,
             seed=seed,
@@ -92,8 +107,9 @@ class ReplayStore:
         record = key.as_record()
         record["response"] = validated
         self.path.parent.mkdir(parents=True, exist_ok=True)
-        with self.path.open("a", encoding="utf-8") as handle:
-            handle.write(json.dumps(record, sort_keys=True, separators=(",", ":")) + "\n")
+        with _get_path_lock(self.path):
+            with self.path.open("a", encoding="utf-8") as handle:
+                handle.write(json.dumps(record, sort_keys=True, separators=(",", ":")) + "\n")
 
     def _records(self) -> list[dict[str, Any]]:
         if not self.path.exists():
@@ -142,6 +158,9 @@ class ReplayProvider(JSONProvider):
         schema: dict[str, Any],
         seed: int,
         metadata: dict[str, Any],
+        *,
+        system_prompt: str | None = None,
+        max_tokens: int | None = None,
     ) -> dict[str, Any]:
         key = self._store.build_key(
             prompt=prompt,
@@ -149,12 +168,16 @@ class ReplayProvider(JSONProvider):
             model=self.model,
             seed=seed,
             metadata=metadata,
+            system_prompt=system_prompt,
         )
         if self._mode == "replay":
             return self._store.load(key, schema)
 
         assert self._provider is not None
-        response = validate_json_object(self._provider.complete_json(prompt, schema, seed, metadata), schema)
+        response = validate_json_object(
+            self._provider.complete_json(prompt, schema, seed, metadata, system_prompt=system_prompt, max_tokens=max_tokens),
+            schema,
+        )
         if self._mode == "record":
             self._store.append(key, response, schema)
         return response

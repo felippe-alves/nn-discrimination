@@ -1,221 +1,61 @@
 agent_state_mode = "text"
 
 [experiment]
-name = "llm-text-refutation-openrouter"
-description = "Pure-LLM refutation-ready phase topology experiment with controlled text initialization."
-sqlite_path = "../output/llm_text_refutation_openrouter.sqlite"
-notes = "Moderate grid over d and f_d with rubric primary projection, judge secondary projection, and preregistered gates."
+name = "llm-text-v2-example"
+description = "Text-first questionnaire-driven simulator v2 example"
+sqlite_path = "../output/llm_text_example.sqlite"
+notes = "No latent state, no projection"
 
 [population]
-num_agents = 8
-num_agents_A = 4
-interaction_steps = 6
-memory_window = 8
+num_agents = 6
+num_agents_A = 3
+interaction_steps = 4
+memory_window = 6
 
 [sweep]
 configs = [5]
-num_issues = 16
+num_issues = 4
 
 [[sweep.points]]
-label = "d_neg1_fd0"
-d = -1.0
-f_d = 0.0
-expected_phase = "II"
-
-[[sweep.points]]
-label = "d_neg1_fd25"
-d = -1.0
-f_d = 0.25
-expected_phase = "I"
-
-[[sweep.points]]
-label = "d_neg1_fd50"
-d = -1.0
-f_d = 0.50
-expected_phase = "I"
-
-[[sweep.points]]
-label = "d_neg1_fd75"
-d = -1.0
-f_d = 0.75
-expected_phase = "I"
-
-[[sweep.points]]
-label = "d_neg1_fd100"
-d = -1.0
-f_d = 1.0
-expected_phase = "I"
-
-[[sweep.points]]
-label = "d_neg50_fd0"
-d = -0.5
-f_d = 0.0
-expected_phase = "II"
-
-[[sweep.points]]
-label = "d_neg50_fd25"
+label = "anchor_low"
 d = -0.5
 f_d = 0.25
-expected_phase = "I_boundary"
-
-[[sweep.points]]
-label = "d_neg50_fd50"
-d = -0.5
-f_d = 0.50
 expected_phase = "I"
 
 [[sweep.points]]
-label = "d_neg50_fd75"
-d = -0.5
-f_d = 0.75
-expected_phase = "I"
-
-[[sweep.points]]
-label = "d_neg50_fd100"
-d = -0.5
-f_d = 1.0
-expected_phase = "I"
-
-[[sweep.points]]
-label = "d_0_fd0"
+label = "anchor_mid"
 d = 0.0
-f_d = 0.0
+f_d = 0.5
 expected_phase = "II"
 
 [[sweep.points]]
-label = "d_0_fd25"
-d = 0.0
-f_d = 0.25
-expected_phase = "II"
-
-[[sweep.points]]
-label = "d_0_fd50"
-d = 0.0
-f_d = 0.50
-expected_phase = "II"
-
-[[sweep.points]]
-label = "d_0_fd75"
-d = 0.0
-f_d = 0.75
-expected_phase = "II"
-
-[[sweep.points]]
-label = "d_0_fd100"
-d = 0.0
-f_d = 1.0
-expected_phase = "II"
-
-[[sweep.points]]
-label = "d_50_fd0"
+label = "anchor_high"
 d = 0.5
-f_d = 0.0
-expected_phase = "II"
-
-[[sweep.points]]
-label = "d_50_fd25"
-d = 0.5
-f_d = 0.25
+f_d = 0.75
 expected_phase = "III"
-
-[[sweep.points]]
-label = "d_50_fd50"
-d = 0.5
-f_d = 0.50
-expected_phase = "III"
-
-[[sweep.points]]
-label = "d_50_fd75"
-d = 0.5
-f_d = 0.75
-expected_phase = "IV"
-
-[[sweep.points]]
-label = "d_50_fd100"
-d = 0.5
-f_d = 1.0
-expected_phase = "IV"
-
-[[sweep.points]]
-label = "d_100_fd0"
-d = 1.0
-f_d = 0.0
-expected_phase = "II"
-
-[[sweep.points]]
-label = "d_100_fd25"
-d = 1.0
-f_d = 0.25
-expected_phase = "III"
-
-[[sweep.points]]
-label = "d_100_fd50"
-d = 1.0
-f_d = 0.50
-expected_phase = "IV"
-
-[[sweep.points]]
-label = "d_100_fd75"
-d = 1.0
-f_d = 0.75
-expected_phase = "IV"
-
-[[sweep.points]]
-label = "d_100_fd100"
-d = 1.0
-f_d = 1.0
-expected_phase = "IV"
 
 [llm]
-provider = "openrouter"
-model = "openai/gpt-4o-mini"
+provider = "fake"
+model = "fake-v2"
 temperature = 0.0
-max_tokens = 4096
-response_format_version = "text-v1"
-retry_policy = { attempts = 5, backoff_seconds = 3, rate_limit_backoff_seconds = 30, request_interval_seconds = 1 }
+max_tokens = 512
+response_format_version = "text-v2"
 
 [issues]
 bank_path = "../data/llm_issues_balanced_v1.json"
 bank_version = "balanced-v1"
+likert_profile = 7
 
-[issues.stance_scale]
-strongly_disagree = -1.0
-disagree = -0.5
-neutral = 0.0
-agree = 0.5
-strongly_agree = 1.0
+[ideology_questionnaire]
+mode = "post_run"
+bank_path = "../data/ideology_questionnaire_realistic_v1_60.json"
+bank_version = "ideology-realistic-v1-60"
 
 [runtime]
-repetitions = 5
-base_seed = 20260428
-parallelism = 1
-chunk_size = 1
+repetitions = 1
+base_seed = 42
+parallelism = 6
 replay_mode = "off"
-fatal_threshold = 3
 
-[text_persona]
-provider = "openrouter"
-model = "openai/gpt-4o-mini"
-profile_version = "v1"
-generation_mode = "provider"
-replay_path = ""
-
-[text_initialization]
-mode = "controlled"
-profile_version = "balanced-v1"
-
-[projection]
-method = "rubric"
-version = "v1"
-provider = "fake"
-model = "rubric-projection-v1"
-replay_mode = "off"
-replay_path = ""
-
-[secondary_projection]
-method = "judge"
-version = "v1"
-provider = "openrouter"
-model = "openai/gpt-4o-mini"
-replay_mode = "off"
-replay_path = ""
+names_dataset_path = "../data/llm_fake_names_v1.json"
+persona_dataset_path = "../data/llm_persona_cards_v1.json"

@@ -43,6 +43,8 @@ class OpenAICompatibleProvider(JSONProvider):
         rate_limit_backoff_seconds: float = 30.0,
         request_interval_seconds: float = 0.0,
         max_inflight_requests: int = 1,
+        use_strict_schema: bool = True,
+        use_json_object: bool = False,
     ) -> None:
         load_dotenv()
         self.provider = provider
@@ -52,7 +54,15 @@ class OpenAICompatibleProvider(JSONProvider):
             if api_key is not None
             else os.environ.get("OPENAI_API_KEY") or os.environ.get("OPENROUTER_API_KEY")
         )
-        self.base_url = (base_url if base_url is not None else os.environ.get("OPENAI_BASE_URL", "https://api.openai.com/v1")).rstrip("/")
+        self.base_url = (
+            base_url
+            if base_url is not None
+            else (
+                os.environ.get("OPENAI_BASE_URL")
+                or os.environ.get("OPENROUTER_BASE_URL")
+                or "https://api.openai.com/v1"
+            )
+        ).rstrip("/")
         self.temperature = temperature
         self.max_tokens = max_tokens
         self.timeout = timeout
@@ -61,6 +71,8 @@ class OpenAICompatibleProvider(JSONProvider):
         self.rate_limit_backoff_seconds = max(0.0, float(rate_limit_backoff_seconds))
         self.request_interval_seconds = max(0.0, float(request_interval_seconds))
         self.max_inflight_requests = max(1, int(max_inflight_requests))
+        self.use_strict_schema = bool(use_strict_schema)
+        self.use_json_object = bool(use_json_object)
 
     def complete_json(
         self,
@@ -68,26 +80,38 @@ class OpenAICompatibleProvider(JSONProvider):
         schema: dict[str, Any],
         seed: int,
         metadata: dict[str, Any],
+        *,
+        system_prompt: str | None = None,
+        max_tokens: int | None = None,
     ) -> dict[str, Any]:
         if not self.api_key:
             raise ProviderError(
                 "OpenAI-compatible provider requires OPENAI_API_KEY, OPENROUTER_API_KEY, or api_key."
             )
 
-        body = {
-            "model": self.model,
-            "messages": [{"role": "user", "content": prompt}],
-            "temperature": self.temperature,
-            "max_tokens": self.max_tokens,
-            "seed": seed,
-            "response_format": {
+        messages: list[dict[str, str]] = []
+        if system_prompt:
+            messages.append({"role": "system", "content": system_prompt})
+        messages.append({"role": "user", "content": prompt})
+
+        if self.use_json_object:
+            response_format: dict[str, Any] = {"type": "json_object"}
+        else:
+            response_format = {
                 "type": "json_schema",
                 "json_schema": {
                     "name": str(metadata.get("turn", "llm_sim_response")),
-                    "strict": True,
+                    "strict": self.use_strict_schema,
                     "schema": schema,
                 },
-            },
+            }
+        body = {
+            "model": self.model,
+            "messages": messages,
+            "temperature": self.temperature,
+            "max_tokens": max_tokens if max_tokens is not None else self.max_tokens,
+            "seed": seed,
+            "response_format": response_format,
         }
         last_error: Exception | None = None
         with self._inflight_slot():

@@ -1,0 +1,87 @@
+agent_state_mode = "text"
+
+[experiment]
+name = "llm-text-v3-openai-probe-binary-emitter"
+description = "10-agent probe with gpt-4.1-mini; emitter_information=binary so receptor only sees oppose/support (neutral resolved randomly). Matches llm_text_openai_probe.toml in all other respects for direct r_mu_c comparison."
+sqlite_path = "../output/llm_text_openai_probe_binary_emitter.sqlite"
+notes = "Binary emitter information: all opposing stances -> 'oppose', all supporting -> 'support', neutral -> uniform random. Full stance preserved internally. Baseline comparison: llm_text_openai_probe.sqlite."
+
+[population]
+num_agents = 10
+num_agents_A = 5
+interaction_steps = 30
+memory_window = 6
+
+[sweep]
+configs = [5]
+num_issues = 12
+
+[[sweep.points]]
+label = "p1_dtxt_0_fd_050"
+d = 0.0
+f_d = 0.5
+expected_phase = "neutral"
+
+[[sweep.points]]
+label = "p2_dtxt_5_fd_050"
+d = 0.5
+f_d = 0.5
+expected_phase = ""
+
+[[sweep.points]]
+label = "p3_dtxt_10_fd_050"
+d = 1.0
+f_d = 0.5
+expected_phase = "discriminatory"
+
+[[sweep.points]]
+label = "p4_dtxt_5_fd_025"
+d = 0.5
+f_d = 0.25
+expected_phase = ""
+
+[interaction]
+emitter_information = "binary"
+
+[llm]
+provider = "openai_compat"
+model = "gpt-4.1-mini"
+base_url = "https://api.openai.com/v1"
+api_key_env = "OPENAI_API_KEY"
+temperature = 0.7
+max_tokens = 512
+response_format_version = "text-v3"
+max_inflight_requests = 3
+use_strict_schema = false
+request_timeout_seconds = 60
+
+[issues]
+bank_path = "../data/llm_issues_realistic_v2.json"
+bank_version = "realistic-v2"
+likert_profile = 9
+
+[ideology_questionnaire]
+mode = "post_run"
+bank_path = "../data/ideology_questionnaire_realistic_v2_60.json"
+bank_version = "ideology-realistic-v2-60"
+
+[runtime]
+repetitions = 2
+base_seed = 42
+parallelism = 1
+replay_mode = "off"
+
+names_dataset_path = "../data/llm_fake_names_v1.json"
+persona_dataset_path = "../data/llm_persona_cards_v1.json"
+
+[initialization]
+ideology_spread_profile = "medium"
+trust_baseline_profile = "medium"
+seed_policy = "fixed_per_point"
+group_center_shift = true
+
+[calibration]
+enabled = false
+pilot_repetitions = 1
+target_metric = "r_mu_c"
+fit_method = "monotone_abs_linear"

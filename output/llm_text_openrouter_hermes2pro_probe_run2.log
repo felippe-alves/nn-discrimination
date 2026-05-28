@@ -1,0 +1,18 @@
+ideology questionnaire agent=2: filled 40 missing responses with neutral
+ideology questionnaire agent=1: filled 40 missing responses with neutral
+ideology questionnaire agent=5: filled 40 missing responses with neutral
+ideology questionnaire agent=3: filled 41 missing responses with neutral
+ideology questionnaire agent=8: filled 40 missing responses with neutral
+ideology questionnaire agent=7: filled 40 missing responses with neutral
+ideology questionnaire agent=9: filled 40 missing responses with neutral
+ideology questionnaire agent=4: filled 40 missing responses with neutral
+ideology questionnaire agent=3: filled 40 missing responses with neutral
+ideology questionnaire agent=6: filled 40 missing responses with neutral
+ideology questionnaire agent=10: filled 40 missing responses with neutral
+Experiment: llm-text-v3-openrouter-hermes2pro-probe
+Database: /Users/felippealves/Documents/GitHub/nn-discrimination-model-new/output/llm_text_openrouter_hermes2pro_probe.sqlite
+Experiment id: 1
+Planned runs: 8
+Completed runs: 1
+Skipped completed runs: 0
+Failed runs: 7

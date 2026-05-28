@@ -1,0 +1,66 @@
+agent_state_mode = "text"
+
+[experiment]
+name = "smoke-openai-gpt4mini"
+description = "2-agent, 3-step smoke test for OpenAI gpt-4.1-mini"
+sqlite_path = "../output/smoke_openai_gpt4mini.sqlite"
+notes = "smoke test"
+
+[population]
+num_agents = 4
+num_agents_A = 2
+interaction_steps = 3
+memory_window = 3
+
+[sweep]
+configs = [5]
+num_issues = 3
+
+[[sweep.points]]
+label = "p1_smoke"
+d = 0.5
+f_d = 0.5
+expected_phase = ""
+
+[llm]
+provider = "openai_compat"
+model = "gpt-4.1-mini"
+base_url = "https://api.openai.com/v1"
+api_key_env = "OPENAI_API_KEY"
+temperature = 0.7
+max_tokens = 512
+response_format_version = "text-v3"
+max_inflight_requests = 4
+use_strict_schema = false
+request_timeout_seconds = 60
+
+[issues]
+bank_path = "../data/llm_issues_realistic_v2.json"
+bank_version = "realistic-v2"
+likert_profile = 9
+
+[ideology_questionnaire]
+mode = "post_run"
+bank_path = "../data/ideology_questionnaire_realistic_v2_60.json"
+bank_version = "ideology-realistic-v2-60"
+
+[runtime]
+repetitions = 1
+base_seed = 42
+parallelism = 1
+replay_mode = "off"
+
+names_dataset_path = "../data/llm_fake_names_v1.json"
+persona_dataset_path = "../data/llm_persona_cards_v1.json"
+
+[initialization]
+ideology_spread_profile = "medium"
+trust_baseline_profile = "medium"
+seed_policy = "fixed_per_point"
+group_center_shift = true
+
+[calibration]
+enabled = false
+pilot_repetitions = 1
+target_metric = "r_mu_c"
+fit_method = "monotone_abs_linear"

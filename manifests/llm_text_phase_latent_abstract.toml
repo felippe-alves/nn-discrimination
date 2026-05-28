@@ -1,105 +1,61 @@
 agent_state_mode = "text"
 
 [experiment]
-name = "llm-text-phase-latent-abstract"
-description = "Sparse abstract phase-topology benchmark using latent-state-first text simulation."
-sqlite_path = "../output/llm_text_phase_latent_abstract.sqlite"
-notes = "Abstract issue suite for latent-first sparse phase testing."
+name = "llm-text-v2-example"
+description = "Text-first questionnaire-driven simulator v2 example"
+sqlite_path = "../output/llm_text_example.sqlite"
+notes = "No latent state, no projection"
 
 [population]
 num_agents = 6
 num_agents_A = 3
-interaction_steps = 1
-memory_window = 4
+interaction_steps = 4
+memory_window = 6
 
 [sweep]
 configs = [5]
-num_issues = 12
+num_issues = 4
 
 [[sweep.points]]
-label = "neutral_empty"
-d = 0.0
-f_d = 0.0
-expected_phase = "II"
-
-[[sweep.points]]
-label = "negative_boundary"
-d = -0.10
-f_d = 0.75
-expected_phase = "I_boundary"
-
-[[sweep.points]]
-label = "positive_boundary"
-d = 0.10
-f_d = 0.75
-expected_phase = "III_boundary"
-
-[[sweep.points]]
-label = "spin_glass_strong"
-d = -0.75
-f_d = 0.75
+label = "anchor_low"
+d = -0.5
+f_d = 0.25
 expected_phase = "I"
 
 [[sweep.points]]
-label = "disc_ideology_mid"
-d = 0.50
+label = "anchor_mid"
+d = 0.0
+f_d = 0.5
+expected_phase = "II"
+
+[[sweep.points]]
+label = "anchor_high"
+d = 0.5
 f_d = 0.75
 expected_phase = "III"
 
-[[sweep.points]]
-label = "class_trust_high"
-d = 0.75
-f_d = 0.75
-expected_phase = "IV"
-
 [llm]
 provider = "fake"
-model = "fake-text-model-v2"
+model = "fake-v2"
 temperature = 0.0
-max_tokens = 4096
-response_format_version = "text-v1"
-retry_policy = { attempts = 1, backoff_seconds = 0, rate_limit_backoff_seconds = 0, request_interval_seconds = 0 }
+max_tokens = 512
+response_format_version = "text-v2"
 
 [issues]
-bank_path = "../data/llm_issues_v1.json"
-bank_version = "v1"
+bank_path = "../data/llm_issues_balanced_v1.json"
+bank_version = "balanced-v1"
+likert_profile = 7
 
-[issues.stance_scale]
-strongly_disagree = -1.0
-disagree = -0.5
-neutral = 0.0
-agree = 0.5
-strongly_agree = 1.0
+[ideology_questionnaire]
+mode = "post_run"
+bank_path = "../data/ideology_questionnaire_realistic_v1_60.json"
+bank_version = "ideology-realistic-v1-60"
 
 [runtime]
-repetitions = 2
-base_seed = 20260429
-parallelism = 1
-chunk_size = 1
+repetitions = 1
+base_seed = 42
+parallelism = 6
 replay_mode = "off"
-fatal_threshold = 0
 
-[text_persona]
-provider = "fake"
-model = "fake-persona-v2"
-profile_version = "v2"
-generation_mode = "fake"
-replay_path = ""
-
-[text_initialization]
-mode = "controlled"
-profile_version = "v1"
-
-[latent]
-archetype_family = "theory_minimal_v1"
-issue_suite = "abstract"
-interaction_evaluation = "structured_v1"
-metric_source = "latent_primary"
-
-[projection]
-method = "rubric"
-version = "v1"
-provider = "fake"
-model = "fake-projection-v1"
-replay_mode = "off"
-replay_path = ""
+names_dataset_path = "../data/llm_fake_names_v1.json"
+persona_dataset_path = "../data/llm_persona_cards_v1.json"
