@@ -1,0 +1,7 @@
+Experiment: llm-text-v3-openai-cdv3-grid5x5
+Database: /Users/felippealves/Documents/GitHub/nn-discrimination-model-new/output/llm_text_openai_cdv3_grid5x5.sqlite
+Experiment id: 1
+Planned runs: 200
+Completed runs: 85
+Skipped completed runs: 0
+Failed runs: 115

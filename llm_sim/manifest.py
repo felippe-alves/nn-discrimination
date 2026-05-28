@@ -52,6 +52,7 @@ class LLMConfig:
     response_format_version: str
     max_inflight_requests: int
     use_strict_schema: bool
+    use_json_object: bool
     base_url: str | None
     api_key_env: str | None
     request_timeout_seconds: float
@@ -200,6 +201,7 @@ def load_manifest(path: str | Path) -> LLMSimManifest:
             response_format_version=str(llm.get("response_format_version", "text-v2")),
             max_inflight_requests=int(llm.get("max_inflight_requests", 1)),
             use_strict_schema=bool(llm.get("use_strict_schema", True)),
+            use_json_object=bool(llm.get("use_json_object", False)),
             base_url=str(llm["base_url"]) if "base_url" in llm else None,
             api_key_env=str(llm["api_key_env"]) if "api_key_env" in llm else None,
             request_timeout_seconds=float(llm.get("request_timeout_seconds", 60.0)),

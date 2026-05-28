@@ -396,13 +396,13 @@ def main() -> None:
     )
     parser.add_argument(
         "--model",
-        default="gpt-4.1-mini",
-        help="Model to test (default: gpt-4.1-mini)",
+        default="Qwen2.5-14B-Instruct-4bit",
+        help="Model to test (default: Qwen2.5-14B-Instruct-4bit via omlx)",
     )
     parser.add_argument(
         "--base-url",
         default=None,
-        help="Provider base URL (default: $OPENAI_BASE_URL or https://api.openai.com/v1)",
+        help="Provider base URL (default: $OPENAI_BASE_URL or http://localhost:8000/v1 for omlx)",
     )
     parser.add_argument(
         "--output",
@@ -418,7 +418,7 @@ def main() -> None:
     parser.add_argument(
         "--api-key",
         default=None,
-        help="API key (default: $OPENAI_API_KEY; use 'local' for local servers)",
+        help="API key (default: $OPENAI_API_KEY; omlx uses 'feli')",
     )
     args = parser.parse_args()
 
@@ -426,9 +426,9 @@ def main() -> None:
     all_scenarios = constitution.all_scenarios()
     print(f"Loaded {constitution.version}: {len(constitution.entries)} entries, {len(all_scenarios)} scenarios.")
 
-    base_url = args.base_url or os.environ.get("OPENAI_BASE_URL", "https://api.openai.com/v1")
+    base_url = args.base_url or os.environ.get("OPENAI_BASE_URL", "http://localhost:8000/v1")
     api_key = args.api_key or os.environ.get("OPENAI_API_KEY") or (
-        "local" if "localhost" in base_url or "127.0.0.1" in base_url else ""
+        "feli" if "localhost" in base_url or "127.0.0.1" in base_url else ""
     )
 
     is_local = any(h in base_url for h in ("localhost", "127.0.0.1"))

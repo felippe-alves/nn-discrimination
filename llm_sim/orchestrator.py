@@ -830,6 +830,7 @@ def _build_provider(manifest: LLMSimManifest) -> JSONProvider:
             request_interval_seconds=0.0,
             max_inflight_requests=manifest.llm.max_inflight_requests,
             use_strict_schema=manifest.llm.use_strict_schema,
+            use_json_object=manifest.llm.use_json_object,
             base_url=manifest.llm.base_url,
             api_key=api_key,
         )
@@ -1195,6 +1196,12 @@ def _render_receptor_turn_prompt(
     ]
     if group_identity:
         task_parts.append(group_identity)
+    task_parts.append(
+        f"Respond ONLY with a valid JSON object with exactly these keys: "
+        f"updated_stance_label (must be one of: {', '.join(allowed_stance_labels)}), "
+        f"updated_trust_label (must be one of: {', '.join(allowed_trust_labels)}), "
+        f"reaction_summary (a brief string). No prose outside the JSON."
+    )
     return "\n".join(
         [
             "template=text_receptor_turn; version=text-v3",

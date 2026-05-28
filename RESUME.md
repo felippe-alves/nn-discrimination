@@ -6,6 +6,14 @@
 
 ---
 
+## Local omlx option (NOT viable for full grid)
+
+Tried running the full grid5x5 with `Qwen2.5-14B-Instruct-4bit` via omlx (local MLX server). Measured **~29s per interaction** due to long prompt prefill (~2000–3500 tokens per call). Full 200-run grid would take ~5 days. Not practical.
+
+Manifest exists at `manifests/llm_text_omlx_qwen14b_grid5x5.toml` but is parked. Resume with OpenAI instead.
+
+---
+
 ## Immediate next step
 
 Add OpenAI credits (≥ $30 to safely finish), then run:
